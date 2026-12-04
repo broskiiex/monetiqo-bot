@@ -211,7 +211,7 @@ ${t(102, legendY, `Выросли: ${d.up}`, { size: 30, weight: 700 })}
 <circle cx="338" cy="${legendY - 10}" r="12" fill="${C.red}"/>
 ${t(362, legendY, `Упали: ${d.down}`, { size: 30, weight: 700 })}
 ${t(1020, legendY, 'Топ-30 монет · 24 часа', { size: 26, weight: 600, color: C.muted, anchor: 'end' })}`;
-  return frame(`${header('КАРТА РЫНКА', d.date)}${out}${legend}${footer(brand)}`);
+  return frame(`${header('ИТОГИ ДНЯ', d.date)}${out}${legend}${footer(brand)}`);
 }
 
 export function alertSvg(d, brand) {
@@ -313,7 +313,39 @@ ${d.sub ? t(110, 900, d.sub, { size: 30, weight: 600, color: C.muted }) : ''}`;
   return frame(body + footer(brand), { glow: accent });
 }
 
+export function newsSvg(d, brand) {
+  let size = 74;
+  let lines = wrap(d.title, 20);
+  if (lines.length > 5) {
+    size = 62;
+    lines = wrap(d.title, 24);
+  }
+  const lh = Math.round(size * 1.16);
+  const blockH = lines.length * lh;
+  const areaBottom = d.coin ? 730 : 900;
+  const top = Math.round(160 + (areaBottom - 160 - blockH) / 2);
+  const text = lines.map((l, i) => t(110, top + size * 0.85 + i * lh, l, { size, weight: 800 })).join('');
+  let chip = '';
+  if (d.coin) {
+    const color = trendColor(d.coin.change24);
+    chip = `<rect x="60" y="760" width="960" height="130" rx="28" fill="${C.panel2}" stroke="${C.stroke}" stroke-width="2"/>
+${t(96, 818, d.coin.symbol, { size: 44, weight: 800 })}
+${t(96, 858, d.coin.name, { size: 24, weight: 600, color: C.muted })}
+${t(700, 838, d.coin.priceText, { size: 44, weight: 800, anchor: 'end' })}
+${t(984, 838, d.coin.changeText, { size: 40, weight: 800, color, anchor: 'end' })}
+${t(984, 870, 'за 24 ч', { size: 20, weight: 600, color: C.muted, anchor: 'end' })}`;
+  }
+  const src = d.sources?.length ? `Источники: ${d.sources.slice(0, 3).join(', ')}` : '';
+  const body = `${header('НОВОСТЬ', d.date)}
+<rect x="60" y="${top}" width="12" height="${blockH}" rx="6" fill="${C.gold}"/>
+${text}
+${chip}
+${src ? t(60, 950, src, { size: 26, weight: 600, color: C.muted }) : ''}`;
+  return frame(body + footer(brand));
+}
+
 const RENDER = {
+  news: newsSvg,
   board: boardSvg,
   heatmap: heatmapSvg,
   alert: alertSvg,

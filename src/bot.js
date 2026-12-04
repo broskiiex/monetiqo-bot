@@ -5,17 +5,19 @@ import {
 } from './config.js';
 import {
   marketFacts, heatmapFacts, whyFacts, trendingFacts, weekFacts, detectAlert, alertFacts,
-  detectAth, athFacts, topicFacts, pollFacts,
+  detectAth, athFacts, topicFacts, pollFacts, newsFacts,
 } from './facts.js';
+import { rankStories, storyLines } from './news.js';
+import { timeOfDayHint } from './prompts.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
-import { writePost, shortenPost, toCaption, fallbackText } from './writer.js';
+import { writePost, shortenPost, toCaption, fallbackText, pickEnding } from './writer.js';
 import { renderCard } from './cards.js';
 import { escapeHtml } from './format.js';
 import { pruneState } from './state.js';
 
-const MANUAL_RUBRICS = ['market', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll'];
-const SHORT_ALWAYS = new Set(['alert', 'ath', 'heatmap']);
-const SHORT_SOMETIMES = new Set(['market', 'plain', 'why']);
+const MANUAL_RUBRICS = ['market', 'news', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll'];
+const SHORT_ALWAYS = new Set(['alert', 'ath']);
+const SHORT_SOMETIMES = new Set(['market', 'plain', 'why', 'trending']);
 
 export function draftKeyboard(id) {
   return {
@@ -45,6 +47,7 @@ function autoList(ctx) {
 
 function pickLength(rubric, rnd = Math.random) {
   if (SHORT_ALWAYS.has(rubric)) return 'short';
+  if (rubric === 'news') return rnd() < 0.6 ? 'long' : 'normal';
   if (SHORT_SOMETIMES.has(rubric) && rnd() < 0.3) return 'short';
   return 'normal';
 }
@@ -80,8 +83,17 @@ async function buildContent(ctx, rubric, extra = {}) {
   switch (rubric) {
     case 'market':
       return { ...marketFacts({ markets: await d.markets(), extra: await d.extra(), global: await d.global(), fng: await d.fng(), now }), mode: 'strict' };
-    case 'heatmap':
-      return { ...heatmapFacts({ markets: await d.markets(), now }), mode: 'strict' };
+    case 'heatmap': {
+      const markets = await d.markets();
+      const stories = rankStories({ headlines: await d.headlines(), markets, now }).slice(0, 3);
+      return { ...heatmapFacts({ markets, now }), news: stories.flatMap((st) => storyLines(st, 2)), mode: 'strict' };
+    }
+    case 'news': {
+      const markets = await d.markets();
+      const [story] = rankStories({ headlines: await d.headlines(), markets, used: ctx.state.newsUsed, now });
+      if (!story) throw new Error('нет свежих новостей, которые ещё не разбирали');
+      return { ...newsFacts({ story, now }), mode: 'strict' };
+    }
     case 'why':
       return { ...whyFacts({ markets: await d.markets(), headlines: await d.headlines(), recentMovers: ctx.state.recentMovers, now }), mode: 'strict' };
     case 'trending':
@@ -115,6 +127,7 @@ function applyMeta(state, meta = {}) {
   }
   if (meta.alert) state.alerts[meta.alert.id] = meta.alert.at;
   if (meta.ath) state.ath[meta.ath.id] = meta.ath.at;
+  if (meta.story) state.newsUsed = [...(state.newsUsed || []), meta.story];
 }
 
 function markSlot(state, job, status) {
@@ -152,15 +165,22 @@ export async function produce(ctx, job) {
     }
 
     const length = job.length || pickLength(rubric, ctx.random);
+    const ending = pickEnding(rubric, state.lastEndings, ctx.random);
+    const k = kyivNow(ctx.now);
     let text;
     try {
-      text = await writePost({ llm: ctx.llm, rubric, length, facts: built.facts, newsAboutCoin: built.newsAboutCoin, otherNews: built.otherNews, mode: built.mode });
+      text = await writePost({
+        llm: ctx.llm, rubric, length, ending, facts: built.facts, mode: built.mode,
+        newsAboutCoin: built.newsAboutCoin, otherNews: built.otherNews, news: built.news,
+        timeHint: timeOfDayHint(k.hour, k.weekday),
+      });
     } catch (e) {
       const fb = fallbackText(rubric, built.facts);
       if (!fb) throw e;
       log(`Нейросеть не справилась (${e.message}), беру запасной текст`);
-      text = { ...fb, original: '', allowed: [] };
+      text = { ...fb, original: '', allowed: [], ending: 'punch' };
     }
+    if (built.card.needsTitle) built.card.data.title = text.cardTitle || text.hooks[0];
     const png = await renderCard(built.card, brand(cfg));
     const hook = text.hooks[0];
     const caption = toCaption(hook, text.body);
@@ -181,6 +201,7 @@ export async function produce(ctx, job) {
         original: text.original,
         allowed: text.allowed,
         mode: built.mode,
+        ending: text.ending,
         photoFileId: msg.photo.at(-1).file_id,
         ownerMessageId: msg.message_id,
         status: 'pending',
@@ -188,6 +209,7 @@ export async function produce(ctx, job) {
       };
     }
     applyMeta(state, built.meta);
+    state.lastEndings = [...(state.lastEndings || []), text.ending].slice(-5);
     markSlot(state, job, 'done');
     if (rubric === 'alert' || rubric === 'ath') state.counters[counterKey(ctx, rubric)] = (state.counters[counterKey(ctx, rubric)] || 0) + 1;
     return true;
@@ -211,7 +233,8 @@ export async function produce(ctx, job) {
 const HELP = `<b>Пульт бота «Крипто Факты»</b>
 
 /post market — рынок за ночь
-/post heatmap — карта рынка
+/post news — разбор главной новости
+/post heatmap — итоги дня
 /post why — почему это случилось
 /post trending — что сейчас ищут
 /post plain — простыми словами
@@ -321,7 +344,7 @@ async function handleCallback(ctx, cq) {
     await tg.answer(cq.id, `Заголовок ${draft.hookIdx + 1} из ${draft.hooks.length}`);
   } else if (action === 's' && draft.kind === 'post') {
     try {
-      const res = await shortenPost({ llm: ctx.llm, original: draft.original, hook: draft.hooks[draft.hookIdx], body: draft.body, allowed: draft.allowed, mode: draft.mode });
+      const res = await shortenPost({ llm: ctx.llm, original: draft.original, hook: draft.hooks[draft.hookIdx], body: draft.body, allowed: draft.allowed, mode: draft.mode, ending: draft.ending });
       draft.body = res.body;
       draft.hooks = res.hooks;
       draft.hookIdx = 0;

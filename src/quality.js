@@ -22,6 +22,15 @@ const BANNED = [
   [/гарантированн/i, 'обещание гарантий'],
   [/(^|[^\p{L}])(покупай|продавай|закупайся|скупай)/iu, 'призыв покупать/продавать'],
   [/рекомендую\s+(купить|продать)/i, 'рекомендация купить/продать'],
+  [/(стоит\s+помнить|не\s+стоит\s+забывать)/i, '«стоит помнить / не стоит забывать»'],
+  [/(время|будущее)\s+покажет/i, '«время покажет»'],
+  [/таким\s+образом/i, '«таким образом»'],
+  [/(^|[.!?]\s+|\n)(в\s+итоге|итого)[,\s]/i, 'вывод «в итоге»'],
+  [/игра\S*\s+ключев\S*\s+рол/i, '«играет ключевую роль»'],
+  [/свидетельству\S*\s+о\s/i, '«свидетельствует о»'],
+  [/(эксперты|аналитики)\s+(считают|отмечают|говорят|полагают|уверены)|по\s+мнению\s+(экспертов|аналитиков)/i, 'безымянные «эксперты»'],
+  [/(^|[\s,.!?])это\s+не\s+[^.,!?\n]{1,30},\s*а\s/i, 'шаблон «это не …, а …»'],
+  [/перспективы\s+огромн|светл\S*\s+будущ/i, 'утешительный финал'],
 ];
 
 const BAD_HOOK_START = /^(сегодня|новости|внимание|друзья|итак)([^\p{L}]|$)/iu;
@@ -119,13 +128,25 @@ export function checkHook(hook, { allowed, mode }) {
   return p;
 }
 
-export function checkBody(body, { allowed, mode, length }) {
+const MAX_LEN = { short: 380, normal: 760, long: 900 };
+
+export function checkBody(body, { allowed, mode, length, ending }) {
   const p = [];
-  const max = length === 'short' ? 380 : 760;
-  if (!body || body.length < 60) p.push('текст слишком короткий');
-  if (body.length > max) p.push(`текст длиннее ${max} символов (${body.length}) — сократи`);
-  if ((body.match(EMOJI) || []).length > 1) p.push('больше одного эмодзи');
-  if (length === 'normal' && !/\?\s*$/.test(body.trim())) p.push('нет вопроса к читателю в конце');
+  const max = MAX_LEN[length] || 760;
+  const text = String(body || '').trim();
+  const emoji = (text.match(EMOJI) || []).length;
+  if (text.length < 60) p.push('текст слишком короткий');
+  if (text.length > max) p.push(`текст длиннее ${max} символов (${text.length}) — сократи`);
+  if (emoji > 2) p.push('больше двух эмодзи');
+  if ((text.match(/—|\s–\s/g) || []).length > 3) p.push('слишком много тире — перестрой фразы через союзы');
+  if (/^\s*([-•*]|\d+[.)])\s/m.test(text)) p.push('списки со значками — пиши обычными абзацами');
+  if (ending) {
+    const endsWithQuestion = /\?\s*\S{0,3}\s*$/.test(text);
+    if (ending === 'question' && !endsWithQuestion) p.push('концовка должна быть вопросом с вариантами');
+    if (ending !== 'question' && endsWithQuestion) p.push('не заканчивай вопросом — нужна другая концовка');
+    if (ending === 'vote' && emoji < 2) p.push('в голосовании реакциями нужны два варианта с эмодзи');
+    if (ending === 'more' && !text.includes('🔥')) p.push('в концовке попроси поставить 🔥');
+  }
   p.push(...bannedIn(body));
   p.push(...checkNumbers(body, allowed, mode));
   return [...new Set(p)];
@@ -141,7 +162,8 @@ export function parseLlmJson(raw) {
   const obj = JSON.parse(s.slice(a, b + 1));
   const hooks = (Array.isArray(obj.hooks) ? obj.hooks : [obj.hook]).map(cleanHook).filter(Boolean);
   const body = cleanText(obj.body);
-  return { hooks, body };
+  const cardTitle = cleanHook(obj.cardTitle || '');
+  return { hooks, body, cardTitle };
 }
 
 // Проверяем весь ответ: оставляем годные заголовки, возвращаем проблемы
@@ -156,5 +178,5 @@ export function review(parsed, opts) {
   const bodyProblems = checkBody(parsed.body, opts);
   const problems = [...bodyProblems];
   if (!goodHooks.length) problems.push(...hookProblems);
-  return { ok: problems.length === 0, hooks: goodHooks, body: parsed.body, problems };
+  return { ok: problems.length === 0, hooks: goodHooks, body: parsed.body, cardTitle: parsed.cardTitle, problems };
 }

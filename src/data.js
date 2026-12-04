@@ -3,10 +3,13 @@
 const CG = 'https://api.coingecko.com/api/v3';
 
 export const RSS_FEEDS = [
-  { name: 'ForkLog', url: 'https://forklog.com/feed' },
-  { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
-  { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
-  { name: 'Decrypt', url: 'https://decrypt.co/feed' },
+  { name: 'ForkLog', url: 'https://forklog.com/feed', lang: 'ru' },
+  { name: 'Bits.media', url: 'https://bits.media/rss2/', lang: 'ru' },
+  { name: 'Incrypted', url: 'https://incrypted.com/feed/', lang: 'ru' },
+  { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss', lang: 'en' },
+  { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', lang: 'en' },
+  { name: 'Decrypt', url: 'https://decrypt.co/feed', lang: 'en' },
+  { name: 'The Block', url: 'https://www.theblock.co/rss.xml', lang: 'en' },
 ];
 
 async function getJson(url, headers = {}, tries = 3) {
@@ -78,8 +81,9 @@ export function parseRss(xml, source) {
         .trim();
     };
     const title = pick('title');
-    const date = Date.parse(pick('pubDate'));
-    if (title) items.push({ title, source, time: Number.isFinite(date) ? date : null });
+    const date = Date.parse(pick('pubDate') || pick('dc:date'));
+    const summary = pick('description').slice(0, 400);
+    if (title) items.push({ title, summary, source, time: Number.isFinite(date) ? date : null });
   }
   return items;
 }

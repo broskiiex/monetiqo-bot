@@ -45,13 +45,16 @@ test('заголовок: штампы и длина', () => {
   assert.ok(checkHook('Солана 🚀 летит вверх на всех парах', opts).length > 0);
 });
 
-test('текст: штампы, призывы, вопрос в конце', () => {
-  const opts = { allowed: [], mode: 'evergreen', length: 'normal' };
-  const good = 'Биржа хранит твои монеты у себя, как банк хранит деньги. Удобно, но ключи не у тебя.\n\nСвой кошелёк — как сейф дома: никто не заморозит, но и потерять ключ можно только самому.\n\nА ты где держишь крипту?';
+test('текст: штампы, призывы и концовки', () => {
+  const opts = { allowed: [], mode: 'evergreen', length: 'normal', ending: 'share' };
+  const good = 'Биржа хранит твои монеты у себя, как банк хранит деньги. Удобно, но ключи не у тебя.\n\nСвой кошелёк похож на сейф дома: никто не заморозит, но и потерять ключ можно только самому.\n\nСохрани и перешли тому, кто держит всё на бирже.';
   assert.deepEqual(checkBody(good, opts), []);
   assert.ok(checkBody(good.replace('Удобно', 'Важно отметить, удобно'), opts).some((p) => p.includes('отметить')));
-  assert.ok(checkBody(good + ' Покупай, пока не поздно?', opts).some((p) => p.includes('покупать')));
-  assert.ok(checkBody(good.replace('А ты где держишь крипту?', 'Вот так.'), opts).some((p) => p.includes('вопроса')));
+  assert.ok(checkBody(good + ' Покупай, пока не поздно.', opts).some((p) => p.includes('покупать')));
+  assert.ok(checkBody(good.replace('Сохрани и перешли тому, кто держит всё на бирже.', 'А ты что думаешь?'), opts).some((p) => p.includes('не заканчивай вопросом')));
+  assert.ok(checkBody(good, { ...opts, ending: 'vote' }).some((p) => p.includes('два варианта')));
+  assert.ok(checkBody(good + '\n\nТаким образом, время покажет.', opts).some((p) => p.includes('таким образом')));
+  assert.ok(checkBody('Эксперты считают, что рынок вырастет, и это не баг, а фича. ' + good, opts).length >= 2);
 });
 
 test('разбор ответа нейросети', () => {
@@ -65,7 +68,7 @@ test('review оставляет только годные заголовки', (
   const allowed = allowedNumbers({ a: '−6,8%', b: '231,60 $' });
   const r = review(
     { hooks: ['Сегодня Solana упала', 'Минус 6,8% за час: Solana просела', 'Solana минус 15% за час'], body: 'Цена сейчас 231,60 $. Причину пока никто не знает, в первые минуты её не видно — следим.' },
-    { allowed, mode: 'strict', length: 'short' },
+    { allowed, mode: 'strict', length: 'short', ending: 'punch' },
   );
   assert.equal(r.ok, true);
   assert.deepEqual(r.hooks, ['Минус 6,8% за час: Solana просела']);
@@ -78,5 +81,7 @@ test('расписание по киевскому времени', () => {
   assert.deepEqual(dueSlot({ slots: {} }, now), { rubric: 'market', slotKey: '2026-12-04:market', source: 'schedule' });
   assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done' } }, now), null);
   // 16:10 UTC = 18:10 Киев, пятница — «Почему это случилось»
-  assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done', '2026-12-04:plain': 'done' } }, new Date('2026-12-04T16:10:00Z')).rubric, 'why');
+  assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done', '2026-12-04:plain': 'done', '2026-12-04:news2': 'done' } }, new Date('2026-12-04T16:10:00Z')).rubric, 'why');
+  // 08:35 UTC = 10:35 Киев — разбор новости
+  assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done' } }, new Date('2026-12-04T08:35:00Z')).rubric, 'news');
 });

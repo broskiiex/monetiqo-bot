@@ -16,6 +16,8 @@ export function emptyState() {
     counters: {},
     lastAlertCheck: null,
     lastPlanDate: null,
+    newsUsed: [],
+    lastEndings: [],
     settings: { paused: false, auto: null, alerts: true },
     nextId: 1,
   };
@@ -53,6 +55,8 @@ export function pruneState(state, now = new Date()) {
     if (Date.parse(d.createdAt) < now.getTime() - 4 * 864e5) delete state.drafts[id];
   }
   state.recentMovers = state.recentMovers.filter((m) => Date.parse(m.at) > now.getTime() - 3 * 864e5);
+  state.newsUsed = (state.newsUsed || []).filter((m) => Date.parse(m.at) > now.getTime() - 2 * 864e5);
+  state.lastEndings = (state.lastEndings || []).slice(-5);
   for (const map of [state.alerts, state.ath]) {
     for (const [id, at] of Object.entries(map)) if (Date.parse(at) < cutoff) delete map[id];
   }

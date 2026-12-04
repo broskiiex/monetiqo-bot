@@ -142,8 +142,14 @@ export const TRENDING = [
 ];
 
 export const RSS = `<?xml version="1.0"?><rss><channel>
-<item><title><![CDATA[Hyperliquid hits record as trading volume surges]]></title><pubDate>Fri, 04 Dec 2026 04:00:00 GMT</pubDate></item>
-<item><title>Bitcoin holds above $97K as ETF inflows continue</title><pubDate>Fri, 04 Dec 2026 03:00:00 GMT</pubDate></item>
-<item><title>Solana network sees outage &amp; validators restart</title><pubDate>Fri, 04 Dec 2026 05:30:00 GMT</pubDate></item>
+<item><title><![CDATA[SEC approves first spot Solana ETF, trading starts next week]]></title><description><![CDATA[<p>The U.S. Securities and Exchange Commission approved the first spot Solana exchange-traded fund on Thursday. Trading is expected to begin next week.</p>]]></description><pubDate>Fri, 04 Dec 2026 04:00:00 GMT</pubDate></item>
+<item><title>Bitcoin holds above $97K as ETF inflows continue</title><description>Spot bitcoin ETFs recorded a fifth day of inflows.</description><pubDate>Fri, 04 Dec 2026 03:00:00 GMT</pubDate></item>
+<item><title>DeFi protocol drained in exploit, attacker moves funds through mixer</title><description>An attacker drained a lending protocol on Ethereum; the team paused contracts.</description><pubDate>Fri, 04 Dec 2026 05:30:00 GMT</pubDate></item>
+<item><title>Hyperliquid hits record as trading volume surges</title><description>HYPE token reached a new all-time high.</description><pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate></item>
 <item><title>Old news</title><pubDate>Mon, 01 Dec 2025 03:00:00 GMT</pubDate></item>
+</channel></rss>`;
+
+export const RSS_RU = `<?xml version="1.0"?><rss><channel>
+<item><title>SEC одобрила первый спотовый Solana-ETF</title><description>Комиссия по ценным бумагам США одобрила спотовый биржевой фонд на Solana. Торги начнутся на следующей неделе.</description><pubDate>Fri, 04 Dec 2026 04:20:00 GMT</pubDate></item>
+<item><title>Хакеры вывели средства из DeFi-протокола на Ethereum</title><description>Злоумышленник воспользовался уязвимостью в протоколе кредитования.</description><pubDate>Fri, 04 Dec 2026 05:45:00 GMT</pubDate></item>
 </channel></rss>`;

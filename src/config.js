@@ -4,9 +4,11 @@ export const TZ = 'Europe/Kyiv';
 // days: 0 — воскресенье, 1 — понедельник … 6 — суббота
 export const SLOTS = [
   { rubric: 'market', time: '08:00', days: [0, 1, 2, 3, 4, 5, 6] },
+  { rubric: 'news', time: '10:30', days: [0, 1, 2, 3, 4, 5, 6] },
   { rubric: 'poll', time: '11:00', days: [6] },
   { rubric: 'week', time: '12:00', days: [0] },
   { rubric: 'plain', time: '13:00', days: [0, 1, 2, 3, 4, 5, 6] },
+  { rubric: 'news', time: '15:30', days: [0, 1, 2, 3, 4, 5, 6], key: 'news2' },
   { rubric: 'why', time: '18:00', days: [1, 3, 5] },
   { rubric: 'trending', time: '18:00', days: [2, 6] },
   { rubric: 'scam', time: '18:00', days: [4] },
@@ -51,7 +53,8 @@ export const RUBRIC_NAMES = {
   trending: 'Что сейчас ищут',
   scam: 'Как разводят',
   week: 'Неделя в цифрах',
-  heatmap: 'Карта рынка',
+  heatmap: 'Итоги дня',
+  news: 'Разбор новости',
   poll: 'Опрос недели',
   alert: 'Молния',
   ath: 'Новый рекорд',
@@ -133,7 +136,7 @@ export function dueSlot(state, date = new Date(), slots = SLOTS) {
     if (!slot.days.includes(now.weekday)) continue;
     const start = toMinutes(slot.time);
     if (now.minutes < start || now.minutes >= start + SLOT_WINDOW_MIN) continue;
-    const key = `${now.date}:${slot.rubric}`;
+    const key = `${now.date}:${slot.key || slot.rubric}`;
     if (state.slots?.[key]) continue;
     return { rubric: slot.rubric, slotKey: key, source: 'schedule' };
   }

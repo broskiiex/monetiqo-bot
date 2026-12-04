@@ -3,6 +3,7 @@
 import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
 import { fngColor as fngColorHex } from './cards.js';
+import { storyLines, storyMark } from './news.js';
 import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ } from './config.js';
 
 const RU_NAMES = {
@@ -384,4 +385,30 @@ export function pollFacts({ markets }) {
     },
     meta: {},
   };
+}
+
+// ——— Разбор новости ———
+export function newsFacts({ story, now = new Date() }) {
+  const coin = story.items.flatMap((i) => i.coins)[0];
+  const sources = [...new Set(story.items.map((i) => i.source))];
+  const facts = { дата: ruDate(now), 'сколько изданий написали об этом': `${sources.length}` };
+  if (coin) {
+    Object.assign(facts, {
+      'монета в новости': label(coin),
+      'цена сейчас': fmtPrice(coin.current_price),
+      'за 24 часа': fmtPct(ch24(coin)),
+      'за 7 дней': fmtPct(ch7d(coin)),
+    });
+  }
+  const card = {
+    type: 'news',
+    needsTitle: true,
+    data: {
+      date: ruDate(now),
+      title: '',
+      sources,
+      coin: coin ? { symbol: sym(coin), name: coinName(coin), priceText: fmtPrice(coin.current_price), changeText: fmtPct(ch24(coin)), change24: ch24(coin) } : null,
+    },
+  };
+  return { facts, card, news: storyLines(story), meta: { story: storyMark(story, now) } };
 }

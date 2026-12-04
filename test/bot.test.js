@@ -5,7 +5,7 @@ import { run } from '../src/bot.js';
 import { emptyState } from '../src/state.js';
 import { loadEnv } from '../src/config.js';
 import { parseRss } from '../src/data.js';
-import { makeMarkets, GLOBAL, FNG, TRENDING, RSS } from './fixtures.js';
+import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU } from './fixtures.js';
 
 function fakeTg() {
   const log = [];
@@ -37,21 +37,32 @@ function fakeTg() {
   };
 }
 
-// Поддельная нейросеть: собирает пост только из цифр, которые есть в ДАННЫХ
+// Поддельная нейросеть: собирает пост только из цифр, которые есть в ДАННЫХ, и делает нужную концовку
+function endingFor(user) {
+  if (user.includes('голосованием реакциями')) return '🔥 — держу, 🐳 — уже продал.';
+  if (user.includes('предложением продолжить')) return 'Если тема зашла, накидай 🔥, разберу подробнее, кто за этим стоит.';
+  if (user.includes('сохранить пост')) return 'Сохрани и перешли тому, кто только заходит в крипту.';
+  if (user.includes('пожеланием')) return 'Спокойного вечера и ровных графиков.';
+  if (user.includes('конкретным вопросом')) return 'BTC или ETH на эту неделю?';
+  return 'Рынок, как обычно, никого не спрашивает.';
+}
+
 function fakeLlm(calls) {
   return async (system, user) => {
     calls.push(user);
+    const end = endingFor(user);
     if (user.includes('Сократи')) {
-      return JSON.stringify({ hooks: ['Короткий заголовок про рынок крипты'], body: 'Коротко: рынок спокоен, без резких движений, крупные монеты стоят на месте.' });
+      return JSON.stringify({ hooks: ['Короткий заголовок про рынок крипты'], body: `Коротко: рынок спокоен, крупные монеты стоят на месте.\n\n${end}` });
     }
     const pct = (user.match(/[+−]\d+,\d%/) || ['+1,0%'])[0];
     const evergreen = user.includes('Простыми словами') || user.includes('Как разводят');
-    const hook = evergreen ? 'Твои монеты лежат не в телефоне — вот где' : `${pct} за сутки: рынок снова удивил`;
+    const hook = evergreen ? 'Твои монеты лежат не в телефоне, и вот где' : `${pct} за сутки: рынок снова удивил`;
     return JSON.stringify({
       hooks: [hook, 'Пока все спали, рынок не стоял на месте', 'Кто сегодня главный герой рынка?'],
+      cardTitle: 'Главное за сутки на крипторынке',
       body: evergreen
-        ? 'Кошелёк в телефоне — это ключ, а не сейф. Сами монеты записаны в блокчейне, а приложение лишь даёт доступ.\n\nПотерял ключ — потерял доступ. Поэтому секретную фразу хранят на бумаге, а не в заметках.\n\nА ты где хранишь свою фразу?'
-        : `Главное за ночь: ${pct} — и это не случайность, а настроение толпы.\n\nРынок качает, но без паники. Следим за тем, удержится ли движение.\n\nКак тебе такое утро?`,
+        ? `Кошелёк в телефоне хранит ключ, а не сами монеты. Монеты записаны в блокчейне, приложение только открывает к ним доступ.\n\nПотерял ключ, значит потерял доступ. Поэтому секретную фразу пишут на бумаге, а не в заметках.\n\n${end}`
+        : `Главное за ночь: ${pct}, и это настроение толпы, которое легко развернуть.\n\nРынок качает без паники. Следим, удержится ли движение.\n\n${end}`,
     });
   };
 }
@@ -71,7 +82,7 @@ function ctxFor(now, state, tg, llmCalls) {
       coinsByIds: async () => [],
       global: async () => GLOBAL,
       fng: async () => FNG,
-      headlines: async () => parseRss(RSS, 'Test'),
+      headlines: async () => [...parseRss(RSS, 'CoinDesk'), ...parseRss(RSS_RU, 'ForkLog')],
       trending: async () => TRENDING.map((t) => ({ ...t })),
     },
   };
@@ -144,6 +155,7 @@ test('опрос недели приходит на утверждение и п
   state.lastAlertCheck = new Date('2026-12-05T09:00:00Z').toISOString();
   state.lastPlanDate = '2026-12-05';
   state.slots['2026-12-05:market'] = 'done';
+  state.slots['2026-12-05:news'] = 'done';
   const tg = fakeTg();
   // Суббота 11:05 по Киеву
   await run(ctxFor(new Date('2026-12-05T09:05:00Z'), state, tg, []));
@@ -167,4 +179,36 @@ test('все рубрики собираются без ошибок', async () 
     assert.ok(tg.log.some((l) => l.m === 'photo'), `рубрика ${r} дала черновик`);
     assert.ok(!tg.log.some((l) => l.m === 'text' && l.text.includes('⚠️')), `рубрика ${r} без ошибок`);
   }
+});
+
+test('разбор новости: берёт историю из нескольких источников и не повторяет её', async () => {
+  const state = emptyState();
+  state.lastAlertCheck = new Date('2026-12-04T13:00:00Z').toISOString();
+  state.lastPlanDate = '2026-12-04';
+  state.queue.push({ rubric: 'news', source: 'manual' });
+  const calls = [];
+  const tg = fakeTg();
+  await run(ctxFor(new Date('2026-12-04T06:20:00Z'), state, tg, calls));
+  assert.ok(calls[0].includes('Solana'), 'главная история — Solana ETF из двух источников');
+  assert.ok(calls[0].includes('ForkLog') && calls[0].includes('CoinDesk'));
+  assert.equal(state.newsUsed.length, 1);
+  state.queue.push({ rubric: 'news', source: 'manual' });
+  await run(ctxFor(new Date('2026-12-04T06:30:00Z'), state, tg, calls));
+  assert.ok(!calls.at(-1).includes('SEC одобрила'), 'вторая новость — другая история');
+});
+
+test('концовки чередуются и не повторяются подряд', async () => {
+  const state = emptyState();
+  state.lastAlertCheck = new Date('2026-12-04T13:00:00Z').toISOString();
+  state.lastPlanDate = '2026-12-04';
+  const seq = [0.05, 0.4, 0.75, 0.95, 0.2, 0.6];
+  let i = 0;
+  for (const r of ['market', 'plain', 'why', 'trending', 'week', 'scam']) {
+    state.queue.push({ rubric: r, source: 'manual' });
+    const ctx = ctxFor(new Date('2026-12-04T13:05:00Z'), state, fakeTg(), []);
+    ctx.random = () => seq[i++ % seq.length];
+    await run(ctx);
+  }
+  const e = state.lastEndings;
+  for (let k = 1; k < e.length; k++) assert.notEqual(e[k], e[k - 1]);
 });
