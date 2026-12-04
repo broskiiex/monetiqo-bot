@@ -248,7 +248,7 @@ export function weekFacts({ markets, fng, now = new Date() }) {
       spark7d: spark7(btc),
       stats: [
         { label: 'Эфир за неделю', value: fmtPct(ch7d(eth)), color: ch7d(eth) >= 0 ? '#16C784' : '#EA3943' },
-        { label: 'Лидер недели', value: fmtPct(ch7d(gainer)), color: '#16C784', sub: `${coinName(gainer)} (${sym(gainer)})`.slice(0, 22) },
+        { label: 'Лидер недели', value: fmtPct(ch7d(gainer)), color: '#16C784', sub: coinName(gainer).length <= 12 ? `${coinName(gainer)} (${sym(gainer)})` : sym(gainer) },
         { label: 'Настроение рынка', value: capitalize(fngLabel(fNow)), color: fngColorHex(fNow.value), sub: `неделю назад: ${fngLabel(fWeek)}` },
       ],
     },
