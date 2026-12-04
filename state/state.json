@@ -1,5 +1,5 @@
 {
- "offset": 542303709,
+ "offset": 542303712,
  "slots": {
   "2026-12-04:flex2": "done"
  },
@@ -60,20 +60,26 @@
   "number": {
    "green": "2026-12-04T19:53:15.843Z"
   },
-  "ifbought": {}
+  "ifbought": {},
+  "photos": []
  },
  "recentMovers": [],
  "alerts": {
   "bitcoin": "2026-12-04T19:45:06.252Z"
  },
- "ath": {},
- "counters": {},
- "lastAlertCheck": "2026-12-04T19:45:06.252Z",
+ "ath": {
+  "bitway": "2026-12-04T20:15:24.229Z"
+ },
+ "counters": {
+  "2026-12-04:ath": 1
+ },
+ "lastAlertCheck": "2026-12-04T20:15:24.229Z",
  "lastPlanDate": null,
  "newsUsed": [],
  "lastEndings": [
   "punch",
-  "question"
+  "question",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -81,16 +87,36 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 5,
- "channelId": null,
+ "nextId": 6,
+ "channelId": -1005952009708,
  "groupId": null,
- "posts": {},
+ "posts": {
+  "5": {
+   "rubric": "ath",
+   "kind": "post",
+   "title": "3,22 $ за монету — Bitway обновил исторический максимум",
+   "hookType": "number",
+   "ending": "more",
+   "at": "2026-12-04T20:15:24.229Z",
+   "hour": 22,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitway",
+   "coinSymbol": "BTW",
+   "price": 3.19
+  }
+ },
  "polls": {},
  "history": [
   {
    "rubric": "number",
    "at": "2026-12-04T19:53:15.843Z",
    "title": "Цифра дня: 61 из 77 крупнейших монет упали за сутки"
+  },
+  {
+   "rubric": "ath",
+   "at": "2026-12-04T20:15:24.229Z",
+   "title": "Новый рекорд: Bitway (BTW)"
   }
  ],
  "plan": {
