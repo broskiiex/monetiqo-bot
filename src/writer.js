@@ -58,7 +58,8 @@ export async function writePost({ llm, rubric, length, facts, newsAboutCoin = []
   const types = hookTypes || pickHookTypes(mode, rnd, learnedHooks);
   const original = buildUserPrompt({ rubric, length, facts, newsAboutCoin, otherNews, news, ending, hookTypes: types, timeHint, note });
   const allowed = allowedNumbers(facts, newsAboutCoin, news);
-  const res = await runWithChecks({ llm, original, prompt: original, allowed, mode, length, ending, exempt, maxTries });
+  const sources = [...newsAboutCoin, ...otherNews, ...news].map((x) => (typeof x === 'string' ? x : x.title || ''));
+  const res = await runWithChecks({ llm, original, prompt: original, allowed, mode, length, ending, exempt, maxTries, sources });
   return { ...res, hookTypes: res.hookIdx.map((i) => types[i] || null), ending, exempt };
 }
 
@@ -69,7 +70,7 @@ export async function shortenPost({ llm, original, hook, body, allowed, mode, en
   return res;
 }
 
-async function runWithChecks({ llm, original, prompt, allowed, mode, length, ending, exempt, maxTries }) {
+async function runWithChecks({ llm, original, prompt, allowed, mode, length, ending, exempt, maxTries, sources = [] }) {
   let problems = [];
   for (let i = 0; i < maxTries; i++) {
     const raw = await llm(SYSTEM, prompt);
@@ -81,7 +82,7 @@ async function runWithChecks({ llm, original, prompt, allowed, mode, length, end
       prompt = buildFixPrompt(original, String(raw).slice(0, 2000), problems);
       continue;
     }
-    const r = review(parsed, { allowed, mode, length, ending, exempt });
+    const r = review(parsed, { allowed, mode, length, ending, exempt, sources });
     if (r.ok) return { hooks: r.hooks.slice(0, 3), hookIdx: r.hookIdx.slice(0, 3), body: r.body, cardTitle: r.cardTitle, original, allowed };
     problems = r.problems;
     prompt = buildFixPrompt(original, JSON.stringify(parsed, null, 1), problems);

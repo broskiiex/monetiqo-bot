@@ -131,7 +131,24 @@ export function checkHook(hook, { allowed, mode, exempt = [] }) {
 
 const MAX_LEN = { short: 380, normal: 760, long: 900 };
 
-export function checkBody(body, { allowed, mode, length, ending, exempt = [] }) {
+// Пересказ, а не копия: 6 слов подряд из заголовка или описания новости — уже списано
+const words = (t) => String(t).toLowerCase().replace(/ё/g, 'е').match(/[\p{L}\d]+/gu) || [];
+export function copiedFrom(body, sources = [], n = 6) {
+  const src = new Set();
+  for (const s of sources) {
+    const w = words(s);
+    for (let i = 0; i + n <= w.length; i++) src.add(w.slice(i, i + n).join(' '));
+  }
+  if (!src.size) return null;
+  const b = words(body);
+  for (let i = 0; i + n <= b.length; i++) {
+    const g = b.slice(i, i + n).join(' ');
+    if (src.has(g)) return g;
+  }
+  return null;
+}
+
+export function checkBody(body, { allowed, mode, length, ending, exempt = [], sources = [] }) {
   const p = [];
   const max = MAX_LEN[length] || 760;
   const text = String(body || '').trim();
@@ -152,6 +169,8 @@ export function checkBody(body, { allowed, mode, length, ending, exempt = [] }) 
   }
   p.push(...bannedIn(body, exempt));
   p.push(...checkNumbers(body, allowed, mode));
+  const copied = copiedFrom(body, sources);
+  if (copied) p.push(`кусок списан из источника («${copied}…») — перескажи своими словами`);
   return [...new Set(p)];
 }
 

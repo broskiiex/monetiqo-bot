@@ -50,9 +50,11 @@ ${t(textX, 94, label, { size: 26, weight: 800, color, anchor: 'middle', spacing:
 ${right ? t(1020, 94, right, { size: 28, weight: 600, color: C.muted, anchor: 'end' }) : ''}`;
 }
 
-function footer(brand) {
+// Бесплатный план CoinGecko требует указывать источник данных — пишем его на каждой карточке с ценами
+function footer(brand, source = 'Данные: CoinGecko') {
   return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
 ${t(60, 1040, brand.title, { size: 30, weight: 800 })}
+${source ? t(540, 1040, source, { size: 22, weight: 600, color: C.muted, anchor: 'middle' }) : ''}
 ${t(1020, 1040, brand.handle, { size: 28, weight: 600, color: C.muted, anchor: 'end' })}`;
 }
 
@@ -310,7 +312,7 @@ ${t(925, 290, glyph, { size: 128, weight: 800, color: accent, anchor: 'middle', 
 <rect x="60" y="${startY - size * 0.85}" width="12" height="${blockH}" rx="6" fill="${accent}"/>
 ${text}
 ${d.sub ? t(110, 900, d.sub, { size: 30, weight: 600, color: C.muted }) : ''}`;
-  return frame(body + footer(brand), { glow: accent });
+  return frame(body + footer(brand, null), { glow: accent });
 }
 
 export function newsSvg(d, brand) {

@@ -118,3 +118,10 @@ test('состояние: старые записи чистятся, новые
   assert.equal(s.questions.length, 1);
   assert.equal(s.history.length, 1);
 });
+
+test('новости: пересказ проходит, кусок из источника — нет', async () => {
+  const { copiedFrom } = await import('../src/quality.js');
+  const src = ['SEC одобрила первый спотовый биржевой фонд на Solana, торги начнутся на следующей неделе (ForkLog)'];
+  assert.equal(copiedFrom('Комиссия по ценным бумагам США дала зелёный свет фонду на Solana. Торговать им можно будет уже скоро.', src), null);
+  assert.ok(copiedFrom('Новость дня: SEC одобрила первый спотовый биржевой фонд на Solana, и рынок зевнул.', src));
+});
