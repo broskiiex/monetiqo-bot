@@ -9,8 +9,9 @@ import { run } from './bot.js';
 const cfg = loadEnv();
 const missing = validateEnv(cfg);
 if (missing.length) {
-  console.error(`Не заданы секреты: ${missing.join(', ')}. Добавь их в Settings → Secrets and variables → Actions.`);
-  process.exit(1);
+  // Пока секретов нет, выходим спокойно: иначе GitHub каждые 5 минут шлёт письма об упавшем запуске
+  console.log(`::warning::Не заданы секреты: ${missing.join(', ')}. Добавь их в Settings → Secrets and variables → Actions — бот запустится сам.`);
+  process.exit(0);
 }
 
 const state = loadState(cfg.statePath);
