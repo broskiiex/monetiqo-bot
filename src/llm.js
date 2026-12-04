@@ -43,6 +43,7 @@ async function gemini(cfg, system, user) {
     let thinking = thinkingFor(model);
     let timeouts = 0;
     for (let attempt = 0; attempt < 3; attempt++) {
+      const t0 = Date.now();
       const r = await post(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
         { 'x-goog-api-key': cfg.geminiKey },
@@ -66,6 +67,7 @@ async function gemini(cfg, system, user) {
         lastErr = `${model}: ${r.text}`;
         break; // модель не уложилась во время — берём следующую
       }
+      console.log(`Gemini ${model}${thinking ? ` ${JSON.stringify(thinking)}` : ''}: ответ ${r.status} за ${((Date.now() - t0) / 1000).toFixed(1)} с`);
       if (r.status === 200) {
         const parts = r.json?.candidates?.[0]?.content?.parts || [];
         const out = parts.filter((p) => !p.thought).map((p) => p.text || '').join('');
