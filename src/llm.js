@@ -6,6 +6,8 @@
 // Свою модель можно задать переменной GEMINI_MODEL.
 const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-3.6-flash', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite'];
 let discovered = null;
+// Модель, которая в этом запуске не уложилась во время, больше не ждём — сразу берём следующую
+const slow = new Set();
 
 const versionOf = (name) => (name.match(/(\d+(?:\.\d+)?)/) || [0, '0'])[1] * 1;
 async function discoverModels(cfg) {
@@ -70,7 +72,7 @@ async function gemini(cfg, system, user) {
   let discoveredAdded = false;
   for (let i = 0; i < models.length; i++) {
     const model = models[i];
-    if (tried.has(model)) continue;
+    if (tried.has(model) || (slow.has(model) && i < models.length - 1)) continue;
     tried.add(model);
     let thinking = thinkingFor(model);
     let temperature = true;
@@ -90,6 +92,7 @@ async function gemini(cfg, system, user) {
             ...(thinking ? { thinkingConfig: thinking } : {}),
           },
         },
+        cfg.llmTimeoutMs ?? 75000,
       );
       if (r.status === 400 && thinking && /think/i.test(r.text)) {
         thinking = null;
@@ -103,6 +106,7 @@ async function gemini(cfg, system, user) {
       }
       if (r.status === 599) {
         lastErr = `${model}: ${r.text}`;
+        slow.add(model);
         console.log(`Gemini ${model}: ${r.text}`);
         break; // модель не уложилась во время — берём следующую
       }
