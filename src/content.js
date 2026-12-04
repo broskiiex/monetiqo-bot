@@ -7,12 +7,39 @@ import {
   slangFacts, numberCandidates, numberFacts, pickIfBought, ifboughtFacts, followupFacts, calendarFacts, answerFacts, ideaFacts,
   resultFacts, bestPost, quizContent, voteContent, termContext, followupCandidates,
 } from './facts-live.js';
-import { rankStories, storyLines } from './news.js';
+import { rankStories, storyLines, storyMark, storyMemory, coinMemory, findSequels } from './news.js';
+import { kyivNow } from './config.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { termById, pickTerm } from './glossary.js';
 import { upcomingEvents } from './events.js';
 
 export class SkipError extends Error {}
+
+// ——— Продолжение истории: ответ на свой же старый пост, когда по ней появились новости ———
+const sequelsToday = (state, now) => (state.history || []).filter((h) => h.rubric === 'sequel' && kyivNow(new Date(h.at)).date === kyivNow(now).date).length;
+
+function sequelContent(s, now) {
+  const { post, story } = s;
+  const when = new Date(post.at);
+  const time = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(when);
+  const coin = story.items.flatMap((i) => i.coins)[0];
+  return {
+    rubric: 'sequel',
+    facts: {
+      'наш прошлый пост': { когда: time, заголовок: post.title, 'что мы тогда писали': post.gist || 'только заголовок' },
+      'что нужно сделать': 'рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)',
+    },
+    news: storyLines(story),
+    mode: 'strict',
+    kind: 'text',
+    card: null,
+    replyTo: Number(s.mid),
+    title: `Продолжение: ${post.title}`,
+    memory: storyMemory(story, post.memory),
+    meta: { story: storyMark(story, now), sequelOf: String(s.mid) },
+    track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null,
+  };
+}
 
 // Что искать на фото: по теме новости, иначе по монете. Только предметы и места — без имён людей.
 const TOPIC_PHOTO = {
@@ -62,6 +89,11 @@ export async function buildContent(ctx, job) {
     }
     case 'news': {
       const markets = await d.markets();
+      // Есть развитие истории, о которой мы уже писали, — вместо новой новости отвечаем на свой пост (не чаще раза в день)
+      if (job.source === 'schedule' && !sequelsToday(state, now)) {
+        const s = findSequels({ headlines: await d.headlines(), markets, posts: state.posts, used: state.newsUsed, now })[0];
+        if (s && (s.sim >= 0.25 || new Set(s.story.items.map((i) => i.source)).size >= 2)) return sequelContent(s, now);
+      }
       const [story] = rankStories({ headlines: await d.headlines(), markets, used: state.newsUsed, now });
       if (!story) throw new Error('нет свежих новостей, которые ещё не разбирали');
       const built = newsFacts({ story, now });
@@ -72,12 +104,19 @@ export async function buildContent(ctx, job) {
         built.card.photo = photo;
         built.meta = { ...built.meta, photo: photo.id };
       }
-      return { ...built, mode: 'strict', title: story.items[0].title, track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
+      return { ...built, mode: 'strict', title: story.items[0].title, memory: storyMemory(story), track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
+    }
+    case 'sequel': {
+      const list = findSequels({ headlines: await d.headlines(), markets: await d.markets(), posts: state.posts, used: state.newsUsed, now });
+      const s = (job.postMid && list.find((x) => String(x.mid) === String(job.postMid))) || list[0];
+      if (!s) throw new SkipError('по прошлым постам канала пока ничего нового — продолжать нечего');
+      return sequelContent(s, now);
     }
     case 'why': {
       const built = whyFacts({ markets: await d.markets(), headlines: await d.headlines(), recentMovers: state.recentMovers, now });
       const coin = (await d.markets()).find((c) => c.id === built.meta.mover.id);
-      return { ...built, mode: 'strict', title: `Почему ${built.card.data.name} ${built.card.data.change24 > 0 ? 'вырос' : 'упал'}`, track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
+      const title = `Почему ${built.card.data.name} ${built.card.data.change24 > 0 ? 'вырос' : 'упал'}`;
+      return { ...built, mode: 'strict', title, memory: coin ? coinMemory(coin.id, title) : null, track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
     }
     case 'trending':
       return { ...trendingFacts({ trending: await d.trending(), headlines: await d.headlines(), now }), mode: 'strict', title: 'Что сейчас ищут' };
@@ -92,7 +131,7 @@ export async function buildContent(ctx, job) {
     }
     case 'alert': {
       const built = alertFacts({ coin: job.coin, markets: await d.markets(), now });
-      return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['изменение за последний час']} за час`, track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
+      return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['изменение за последний час']} за час`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
     }
     case 'ath': {
       const built = athFacts({ coin: job.coin, now });
@@ -200,6 +239,11 @@ export function applyMeta(state, meta = {}, now = new Date()) {
   if (meta.photo) state.used.photos = [...(state.used.photos || []), meta.photo].slice(-60);
   if (meta.ifbought) state.used.ifbought[meta.ifbought] = at;
   if (meta.followed) state.followed[meta.followed] = at;
+  if (meta.sequelOf && state.posts?.[meta.sequelOf]) {
+    const p = state.posts[meta.sequelOf];
+    p.sequels = (p.sequels || 0) + 1;
+    p.lastSequelAt = at;
+  }
   if (meta.resultDone && state.polls[meta.resultDone]) state.polls[meta.resultDone].posted = at;
   if (meta.answered) {
     const q = state.questions.find((x) => x.id === meta.answered);

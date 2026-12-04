@@ -17,6 +17,7 @@ const ENDING_WEIGHTS = {
   number: { punch: 45, vote: 30, more: 25 },
   ifbought: { punch: 45, vote: 35, share: 20 },
   followup: { punch: 60, vote: 40 },
+  sequel: { punch: 50, more: 30, vote: 20 },
   calendar: { wish: 35, share: 35, punch: 30 },
   answer: { share: 35, punch: 30, more: 20, wish: 15 },
   idea: { punch: 35, more: 35, share: 30 },

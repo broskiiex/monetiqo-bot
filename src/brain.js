@@ -5,6 +5,7 @@ import { EDITOR_SYSTEM, WEEKLY_SYSTEM } from './prompts.js';
 import { weightsBy, summary, subsGrowth, engagement, ENDING_NAMES } from './stats.js';
 import { termContext, numberCandidates, pickIfBought, followupCandidates } from './facts-live.js';
 import { pickTerm, GLOSSARY } from './glossary.js';
+import { findSequels } from './news.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { regular, ch24, ch1y, label, coinName, sym, matchHeadlines } from './facts.js';
 import { fmtPct, groupInt } from './format.js';
@@ -37,7 +38,7 @@ function recencyFactor(state, rubric, now) {
 }
 
 // Рубрики, которые выходят по поводу, а не по очереди: им не нужны штрафы за недавность
-const EVENT_DRIVEN = new Set(['followup', 'result', 'answer', 'idea', 'best']);
+const EVENT_DRIVEN = new Set(['followup', 'sequel', 'result', 'answer', 'idea', 'best']);
 
 function cand(rubric, { title, why, score, job, must = false }) {
   return { rubric, title, why, score: Number(score.toFixed(3)), job: { rubric, ...job }, must };
@@ -126,6 +127,16 @@ export async function candidates(ctx, mc) {
     const c = pickIfBought(mc, state.used.ifbought, now);
     if (!c || Math.abs(ch1y(c)) < 30) return null;
     return cand('ifbought', { title: `Если бы купил ${coinName(c)} год назад`, why: `${label(c)} за год ${fmtPct(ch1y(c))}`, score: BASE_SCORE.ifbought * (Math.abs(ch1y(c)) >= 100 ? 1.3 : 1), job: { coinId: c.id } });
+  });
+  await safe(() => {
+    const s = findSequels({ headlines: ctx.headlinesCache || [], markets: mc.markets, posts: state.posts, used: state.newsUsed, now })[0];
+    if (!s) return null;
+    return cand('sequel', {
+      title: `Продолжение: ${s.post.title}`,
+      why: `по истории, о которой мы писали ${s.post.memory?.kind === 'coin' ? 'недавно' : 'раньше'}, появились новости (${new Set(s.story.items.map((i) => i.source)).size} источн.)`,
+      score: BASE_SCORE.sequel * Math.min(1.6, 0.8 + s.sim * 2),
+      job: { postMid: s.mid },
+    });
   });
   await safe(() => {
     const f = followupCandidates(state, mc.markets, now)[0];

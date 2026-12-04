@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { run } from '../src/bot.js';
 import { emptyState } from '../src/state.js';
-import { fakeTg, ctxFor } from './helpers.js';
+import { fakeTg, ctxFor, quietState } from './helpers.js';
 
 test('утренний слот: черновик приходит владельцу с кнопками', async () => {
   const state = emptyState();
@@ -158,4 +158,33 @@ test('картинка не всегда: текстовый пост с цен�
   const pub = tg.log.find((l) => l.m === 'photoId' && l.chat === '@MONETIQO');
   assert.ok(pub, 'в канал ушло с картинкой');
   assert.ok(!/🟢|🔴/.test(pub.caption), 'у поста с картинкой строчек с ценами нет');
+});
+
+test('продолжение истории: новостной слот отвечает на свой старый пост, если по нему есть новое', async () => {
+  const now = new Date('2026-12-04T08:31:00Z'); // 10:31 по Киеву — слот новостей
+  const state = quietState(emptyState(), '2026-12-04', now);
+  state.slots['2026-12-04:market'] = 'done';
+  state.posts[500] = {
+    rubric: 'news', kind: 'post', title: 'SEC снова отложила решение по ETF на Solana', at: '2026-12-03T18:00:00Z', reactions: 0, votes: 0,
+    gist: 'Регулятор перенёс срок решения по заявкам на спотовый ETF на Solana.',
+    memory: { kind: 'news', key: 'etf+sec+solana', tokens: ['delays', 'decision', 'spot', 'solana', 'applications'], entities: ['solana', 'sec', 'etf'] },
+  };
+  const tg = fakeTg();
+  const calls = [];
+  await run(ctxFor(now, state, tg, calls));
+  const draft = Object.values(state.drafts)[0];
+  assert.ok(draft, 'черновик есть');
+  assert.equal(draft.rubric, 'sequel');
+  assert.equal(draft.kind, 'text');
+  assert.equal(draft.replyTo, 500);
+  assert.ok(calls.some((c) => String(c).includes('Продолжение истории') && String(c).includes('отложила решение')), 'нейросеть знает, что писали раньше');
+  assert.ok(tg.log.some((l) => l.m === 'text' && l.chat === 42 && l.text.includes('Выйдет ответом на пост канала')));
+  assert.equal(state.posts[500].sequels, 1);
+
+  tg.updates.push({ update_id: 1, callback_query: { id: 'q', data: `p:${draft.id}`, from: { id: 42 } } });
+  await run(ctxFor(new Date('2026-12-04T08:35:00Z'), state, tg, []));
+  const pub = tg.log.find((l) => l.m === 'text' && l.chat === '@MONETIQO');
+  assert.equal(pub.reply?.message_id, 500, 'в канале — ответом на старый пост');
+  const rec = Object.values(state.posts).find((p) => p.rubric === 'sequel');
+  assert.ok(rec?.memory?.tokens.includes('solana'), 'продолжение тоже запомнено — у истории может быть следующая серия');
 });

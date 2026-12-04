@@ -127,3 +127,59 @@ export function storyLines(c, max = 5) {
 export function storyMark(c, now = new Date()) {
   return { key: c.key, tokens: [...c.items[0].tok], at: now.toISOString() };
 }
+
+// ——— Память канала ———
+// О каждой опубликованной новости бот запоминает, о чём она: слова заголовков, монеты и темы.
+// Если позже появляются свежие новости про ту же историю — это повод ответить на свой пост продолжением.
+const BROAD = new Set(['bitcoin', 'ethereum']);
+
+export function storyMemory(c, prev = null) {
+  const tok = new Set(prev?.tokens || []);
+  for (const i of c.items.slice(0, 6)) for (const w of i.tok) tok.add(w);
+  const ent = new Set([...(prev?.entities || []), ...c.entities]);
+  return { kind: 'news', key: c.key, tokens: [...tok].slice(0, 60), entities: [...ent].slice(0, 16) };
+}
+
+export function coinMemory(coinId, title = '') {
+  return { kind: 'coin', key: coinId, tokens: [...tokens(title)].slice(0, 20), entities: [coinId] };
+}
+
+export function findSequels({ headlines, markets, posts, used = [], now = new Date() }) {
+  const nowMs = now.getTime();
+  const mem = Object.entries(posts || {})
+    .filter(([, p]) => p.memory && (p.sequels || 0) < 3)
+    .map(([mid, p]) => ({ mid, p, at: Date.parse(p.at), tok: new Set(p.memory.tokens || []), ent: new Set(p.memory.entities || []) }))
+    .filter((m) => nowMs - m.at > 2 * 3600e3 && nowMs - m.at < (m.p.memory.kind === 'coin' ? 1.5 : 7) * 864e5)
+    .filter((m) => !m.p.lastSequelAt || nowMs - Date.parse(m.p.lastSequelAt) > 12 * 3600e3);
+  if (!mem.length) return [];
+  const usedTok = used.map((u) => new Set(u.tokens || []));
+  const fresh = headlines.filter((h) => h.time && nowMs - h.time <= 24 * 3600e3);
+  // Заголовки, которые мы уже разбирали, не считаются «новым»
+  const tagged = tagHeadlines(fresh, markets).filter((h) => !usedTok.some((u) => jaccard(h.tok, u) >= 0.55));
+  const stories = clusterHeadlines(tagged).map((c) => ({ ...c, score: scoreCluster(c, nowMs), key: clusterKey(c) }));
+  const out = [];
+  for (const st of stories) {
+    for (const m of mem) {
+      const newer = st.items.filter((i) => i.time > m.at + 30 * 60e3);
+      if (!newer.length) continue;
+      const sim = Math.max(...newer.map((i) => jaccard(i.tok, m.tok)));
+      const shared = [...st.entities].filter((e) => m.ent.has(e));
+      const specific = shared.filter((e) => !BROAD.has(e));
+      let related;
+      if (m.p.memory.kind === 'coin') {
+        // Пост про движение монеты: продолжение — если в заголовке есть эта монета и какое-то событие (тема)
+        const inTitle = newer.some((i) => i.coins.some((c) => m.ent.has(c.id)) && (i.topics.length || !BROAD.has([...m.ent][0])));
+        related = inTitle && nowMs - m.at < 36 * 3600e3;
+      } else {
+        related = (specific.length >= 1 && sim >= 0.18) || sim >= 0.34 || specific.length >= 2;
+        // почти дословно то же самое — это не развитие, а повтор
+        if (newer.every((i) => jaccard(i.tok, m.tok) >= 0.7)) related = false;
+      }
+      if (!related) continue;
+      const story = { ...st, items: [...newer, ...st.items.filter((i) => !newer.includes(i))] };
+      out.push({ mid: m.mid, post: { ...m.p, mid: m.mid }, story, sim, score: st.score + sim * 6 + specific.length * 1.5 + newer.length });
+    }
+  }
+  const seen = new Set();
+  return out.sort((a, b) => b.score - a.score).filter((x) => (seen.has(x.mid) ? false : seen.add(x.mid)));
+}

@@ -138,6 +138,8 @@ export async function publish(ctx, draft, png = null) {
       hookType: draft.hookTypes?.[idx] || null,
       ending: draft.ending || null,
       track: draft.track,
+      memory: draft.memory || null,
+      gist: draft.body ? String(draft.body).replace(/\s+/g, ' ').slice(0, 360) : null,
     },
     now,
   );

@@ -2,6 +2,7 @@
 // чтобы после сжатия Telegram текст и графики оставались резкими.
 import sharp from 'sharp';
 import { escapeXml as x } from './format.js';
+import { coinIcon } from './icons.js';
 
 export const OUT_SIZE = 2560; // максимум, который Telegram хранит у фото в HD
 const W = 1080;
@@ -235,9 +236,9 @@ export function squarify(items, x, y, w, h) {
 
 // Цвет плитки как у TradingView: около нуля — графит, дальше темнее-ярче по мере роста или падения
 const HEAT = {
-  zero: [58, 62, 74],
-  red: [[1.5, [142, 36, 48]], [5, [242, 54, 69]]],
-  green: [[1.5, [11, 107, 85]], [5, [18, 184, 134]]],
+  zero: [62, 68, 82],
+  red: [[0.6, [178, 40, 54]], [3.5, [255, 56, 76]]],
+  green: [[0.6, [12, 138, 96]], [3.5, [0, 210, 140]]],
 };
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 const hex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
@@ -269,9 +270,9 @@ function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
     const fits = (txt, size) => txt.length * size * 0.58 <= tw - 12;
     const blocks = [];
     // Логотип: в крупной плитке — над символом, в средней — слева от символа, в мелкой — без него
-    const logoSize = Math.min(symSize * 1.15, 120);
     const symW = sym.length * symSize * 0.68;
-    const stacked = tl.logo && tw >= 200 && th >= symSize * 3.6;
+    let logoSize = Math.min(symSize * 1.15, 120);
+    let stacked = Boolean(tl.logo && tw >= 200 && th >= symSize * 3.6);
     let inline = !stacked && tl.logo && symSize >= 18 ? symSize * 0.82 : 0;
     if (inline && symW + inline * 1.25 > tw - 14) {
       // символ чуть мельче, чтобы логотип влез рядом
@@ -280,6 +281,11 @@ function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
         symSize *= k;
         inline *= k;
       } else inline = 0;
+    }
+    // узкая высокая плитка: значок над символом
+    if (tl.logo && !stacked && !inline && th >= symSize * 3.2 && tw >= 40) {
+      stacked = true;
+      logoSize = Math.min(symSize * 1.1, tw * 0.55, 120);
     }
     if (stacked) blocks.push({ kind: 'logo', h: logoSize, gapAfter: symSize * 0.28 });
     blocks.push({ kind: 'text', text: sym, size: symSize, weight: 800, gapAfter: symSize * 0.12, logo: inline });
@@ -661,35 +667,10 @@ ${footer(brand, credit.slice(0, 56))}
 </svg>`;
 }
 
-// Логотипы монет для плиток: CoinGecko отдаёт ссылку на картинку, встраиваем её прямо в SVG.
-// Не скачался логотип — плитка просто без него.
-const logoCache = new Map();
-function logoData(url) {
-  if (!url) return Promise.resolve(null);
-  if (!logoCache.has(url)) {
-    logoCache.set(
-      url,
-      (async () => {
-        try {
-          const res = await fetch(url, { headers: { 'user-agent': 'monetiqo-bot/1.0' }, signal: AbortSignal.timeout(8000) });
-          if (!res.ok) return null;
-          const png = await sharp(Buffer.from(await res.arrayBuffer()))
-            .resize(128, 128, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-            .png()
-            .toBuffer();
-          return `data:image/png;base64,${png.toString('base64')}`;
-        } catch {
-          return null;
-        }
-      })(),
-    );
-  }
-  return logoCache.get(url);
-}
 export async function withLogos(card) {
   const tiles = card.data?.tiles;
-  if (!tiles?.some((tl) => tl.image && !tl.logo)) return card;
-  const logos = await Promise.all(tiles.map((tl) => (tl.logo ? tl.logo : logoData(tl.image))));
+  if (!tiles?.length || tiles.every((tl) => tl.logo)) return card;
+  const logos = await Promise.all(tiles.map((tl) => tl.logo || coinIcon(tl.symbol, tl.image).catch(() => null)));
   return { ...card, data: { ...card.data, tiles: tiles.map((tl, i) => ({ ...tl, logo: logos[i] })) } };
 }
 

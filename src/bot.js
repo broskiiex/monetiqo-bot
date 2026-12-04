@@ -108,11 +108,16 @@ function slimJob(job) {
 // ——— Создать пост: черновик владельцу или сразу в канал ———
 export async function produce(ctx, job) {
   const { state, cfg, tg, log, now } = ctx;
-  const rubric = job.rubric;
-  const name = RUBRIC_NAMES[rubric] || rubric;
+  let rubric = job.rubric;
+  let name = RUBRIC_NAMES[rubric] || rubric;
   try {
     const textOnly = wantsText(state, rubric, job, ctx.random);
     const built = await buildContent(ctx, { ...job, textOnly });
+    // Сборщик может решить иначе: например, вместо новой новости — продолжение старой истории
+    if (built.rubric && built.rubric !== rubric) {
+      rubric = built.rubric;
+      name = RUBRIC_NAMES[rubric] || rubric;
+    }
     const auto = autoList(ctx).includes(rubric) && job.source !== 'manual' && job.source !== 'redo';
     let kind = built.kind || (built.card ? 'post' : 'text');
     // Текстовый пост: картинку не рисуем, но описание карточки храним — вдруг владелец захочет её вернуть
@@ -128,11 +133,14 @@ export async function produce(ctx, job) {
       kind,
       job: slimJob(job),
       track: built.track || null,
+      memory: built.memory || null,
       replyTo: built.replyTo || null,
       title: built.title || name,
       status: 'pending',
       createdAt: now.toISOString(),
     };
+    // «♻️ Переписать» у продолжения должно снова делать продолжение того же поста
+    if (built.rubric === 'sequel') draft.job = { ...draft.job, rubric: 'sequel', postMid: String(built.replyTo) };
     let png = null;
     if (kind === 'poll' || kind === 'quiz') {
       draft.poll = built.poll;

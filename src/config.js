@@ -32,12 +32,12 @@ export const REPORT_TIME = '20:30';
 export const GROUPS = {
   // Словарь сленга убран по решению владельца: канал не обучающий. Объяснения слов остались только в комментариях.
   learn: ['plain', 'scam', 'quiz', 'vote', 'answer', 'idea', 'result'],
-  market: ['why', 'trending', 'number', 'ifbought', 'followup', 'calendar', 'best'],
+  market: ['sequel', 'why', 'trending', 'number', 'ifbought', 'followup', 'calendar', 'best'],
 };
 // Базовая ценность рубрики; дальше её двигают поводы, реакции подписчиков и то, как давно рубрика выходила
 export const BASE_SCORE = {
   slang: 1.0, plain: 0.85, scam: 0.75, quiz: 0.9, vote: 0.7, answer: 1.7, idea: 1.3,
-  why: 0.9, trending: 0.6, number: 0.9, ifbought: 0.8, followup: 2.0, calendar: 1.8, result: 3.0, best: 2.4,
+  why: 0.9, trending: 0.6, number: 0.9, ifbought: 0.8, followup: 2.0, sequel: 2.6, calendar: 1.8, result: 3.0, best: 2.4,
 };
 // Не чаще, чем столько раз за 7 дней
 export const WEEKLY_CAP = { quiz: 2, vote: 1, ifbought: 2, trending: 2, scam: 2, number: 3, calendar: 3, best: 1 };
@@ -94,6 +94,7 @@ export const RUBRIC_NAMES = {
   number: 'Цифра дня',
   ifbought: 'Если бы купил год назад',
   followup: 'Что было дальше',
+  sequel: 'Продолжение истории',
   calendar: 'Неделя впереди',
   answer: 'Ответ подписчику',
   idea: 'Разбор',

@@ -13,7 +13,8 @@ import { makeLlm } from '../src/llm.js';
 import { wantsText } from '../src/bot.js';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
-import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart } from './fixtures.js';
+import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart, RSS, RSS_RU } from './fixtures.js';
+import { findSequels } from '../src/news.js';
 
 test('словарь: ответы короткие, id уникальные, слова находятся в живой речи', () => {
   assert.ok(GLOSSARY.length >= 120, `слов: ${GLOSSARY.length}`);
@@ -214,4 +215,26 @@ test('картинка или текст: ритм ленты и настрой�
   assert.equal(wantsText(state, 'market', {}, () => 0), false);
   state.settings.pics = 0;
   assert.equal(wantsText(state, 'market', {}, () => 0.99), true);
+});
+
+test('память канала: новые новости по нашей старой истории — повод для продолжения', () => {
+  const now = new Date('2026-12-04T09:00:00Z');
+  const headlines = [...parseRss(RSS, 'CoinDesk'), ...parseRss(RSS_RU, 'ForkLog')];
+  const markets = makeMarkets({ now });
+  const posts = {
+    500: { rubric: 'news', title: 'SEC снова отложила решение по ETF на Solana', at: '2026-12-03T18:00:00Z', gist: 'Регулятор перенёс срок', memory: { kind: 'news', key: 'etf+sec+solana', tokens: ['delays', 'decision', 'spot', 'solana', 'applications'], entities: ['solana', 'sec', 'etf'] } },
+    501: { rubric: 'news', title: 'Суд над Дуровым', at: '2026-12-03T18:00:00Z', memory: { kind: 'news', key: 'telegram', tokens: ['durov', 'telegram', 'court'], entities: ['telegram'] } },
+  };
+  const list = findSequels({ headlines, markets, posts, used: [], now });
+  assert.equal(list[0]?.mid, '500', 'Solana ETF одобрили — продолжение истории про перенос решения');
+  assert.match(list[0].story.items[0].title, /Solana/);
+  assert.ok(!list.some((x) => x.mid === '501'), 'несвязанная история не трогается');
+
+  // Пост вышел уже после этих новостей — продолжать нечего
+  posts[500].at = '2026-12-04T06:30:00Z';
+  assert.ok(!findSequels({ headlines, markets, posts, used: [], now }).some((x) => x.mid === '500'));
+  // Больше трёх продолжений на один пост не бывает
+  posts[500].at = '2026-12-03T18:00:00Z';
+  posts[500].sequels = 3;
+  assert.ok(!findSequels({ headlines, markets, posts, used: [], now }).some((x) => x.mid === '500'));
 });

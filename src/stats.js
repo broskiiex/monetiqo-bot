@@ -31,6 +31,9 @@ export function recordPost(state, msg, info, now = new Date()) {
     p.price = info.track.price;
   }
   if (msg.poll?.id) p.pollId = msg.poll.id;
+  // Память канала: о чём был пост — чтобы потом ответить на него продолжением
+  if (info.memory) p.memory = info.memory;
+  if (info.gist) p.gist = info.gist;
   state.posts[msg.message_id] = p;
   return p;
 }

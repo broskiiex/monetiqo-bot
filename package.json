@@ -13,6 +13,7 @@
     "preview": "node scripts/preview.js"
   },
   "dependencies": {
+    "@web3icons/core": "^4.0.62",
     "sharp": "^0.34.0"
   }
 }
