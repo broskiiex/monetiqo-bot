@@ -104,6 +104,9 @@ export function marketFacts({ markets, extra = [], global, fng, now = new Date()
 }
 
 // ——— Карта рынка ———
+// Плитка для тепловой карты: символ, цена, изменение, капитализация (от неё размер)
+export const tileOf = (c) => ({ symbol: sym(c), change24: ch24(c), changeText: fmtPct(ch24(c)), priceText: fmtPrice(c.current_price), mcap: c.market_cap || 0 });
+
 export function heatmapFacts({ markets, now = new Date() }) {
   const top = regular(markets, 30);
   const up = top.filter((c) => ch24(c) > 0).length;
@@ -122,7 +125,7 @@ export function heatmapFacts({ markets, now = new Date() }) {
     type: 'heatmap',
     data: {
       date: ruDate(now),
-      tiles: top.map((c) => ({ symbol: sym(c), change24: ch24(c), changeText: fmtPct(ch24(c)) })),
+      tiles: top.map(tileOf),
       up,
       down: top.length - up,
     },

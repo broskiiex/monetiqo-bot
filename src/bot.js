@@ -21,7 +21,7 @@ import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList } fr
 export { draftKeyboard } from './drafts.js';
 
 const SHORT_ALWAYS = new Set(['alert', 'ath', 'followup', 'result']);
-const SHORT_SOMETIMES = new Set(['market', 'plain', 'why', 'trending', 'number', 'slang']);
+const SHORT_SOMETIMES = new Set(['market', 'plain', 'trending']);
 const LONG_OFTEN = new Set(['news', 'idea', 'answer']);
 
 function pickLength(rubric, rnd = Math.random) {

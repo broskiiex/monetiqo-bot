@@ -1,8 +1,8 @@
 // Нейросеть: Gemini (бесплатный ключ из Google AI Studio) или Claude.
 
-// 2.5 Flash без «обдумывания» отвечает за секунды; самая новая Flash пишет чуть живее, но на бесплатном ключе думает около минуты.
-// Поэтому основная — 2.5, новая — запасная. Свою модель можно задать переменной GEMINI_MODEL.
-const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
+// Самая новая Flash пишет заметно живее, хоть и думает до минуты; 2.5 — запасная, если новая не ответила.
+// Свою модель можно задать переменной GEMINI_MODEL.
+const GEMINI_MODELS = ['gemini-flash-latest', 'gemini-2.5-flash', 'gemini-2.0-flash'];
 const CLAUDE_MODELS = ['claude-haiku-5-5', 'claude-haiku-4-5'];
 
 async function post(url, headers, body, timeoutMs = 100000) {

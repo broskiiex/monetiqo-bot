@@ -8,7 +8,7 @@ import { upcomingEvents, halvingInfo, HALVING_BLOCK } from './events.js';
 import { GLOSSARY, pickTerm, contextTerms, slangQuiz } from './glossary.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { ruDate, TZ } from './config.js';
-import { regular, best, label, sym, coinName, ch24, ch7d, ch1y, fngLabel } from './facts.js';
+import { regular, best, label, sym, coinName, ch24, ch7d, ch1y, fngLabel, tileOf } from './facts.js';
 
 const MEME_IDS = ['dogecoin', 'shiba-inu', 'pepe', 'bonk', 'floki', 'dogwifhat', 'official-trump', 'brett', 'popcat', 'mog-coin', 'fartcoin'];
 const BTC_MAX = 21_000_000;
@@ -225,11 +225,29 @@ export function numberCandidates(mc, used = {}, now = new Date()) {
     .sort((a, b) => b.score - a.score);
 }
 
-export function numberFacts({ pick, now = new Date() }) {
+// Фон рынка: чтобы пост был не про одну голую цифру, а с контекстом
+export function marketBackground(mc) {
+  if (!mc?.top?.length) return {};
+  const with24 = mc.top.filter((c) => Number.isFinite(ch24(c)));
+  const gainers = [...with24].sort((a, b) => ch24(b) - ch24(a)).slice(0, 3);
+  const losers = [...with24].sort((a, b) => ch24(a) - ch24(b)).slice(0, 3);
+  const eth = mc.markets.find((c) => c.id === 'ethereum');
+  const bg = {};
+  if (mc.btc) bg['биткоин'] = `${fmtPrice(mc.btc.current_price)}, за сутки ${fmtPct(ch24(mc.btc))}, за неделю ${fmtPct(ch7d(mc.btc))}`;
+  if (eth) bg['эфир'] = `${fmtPrice(eth.current_price)}, за сутки ${fmtPct(ch24(eth))}, за неделю ${fmtPct(ch7d(eth))}`;
+  if (Number.isFinite(mc.cap24)) bg['весь рынок за сутки'] = `${fmtPct(mc.cap24)}, капитализация ${fmtBig(mc.global?.total_market_cap?.usd)}`;
+  if (Number.isFinite(mc.fng)) bg['индекс страха и жадности'] = `${mc.fng} из 100, ${mc.fngWord}`;
+  bg['сильнее всех выросли за сутки (топ-100)'] = gainers.map((c) => `${label(c)} ${fmtPct(ch24(c))}`).join('; ');
+  bg['сильнее всех упали за сутки (топ-100)'] = losers.map((c) => `${label(c)} ${fmtPct(ch24(c))}`).join('; ');
+  return bg;
+}
+
+export function numberFacts({ pick, mc = null, now = new Date() }) {
+  const bg = marketBackground(mc);
   return {
-    facts: { 'цифра дня': `${pick.big} — ${pick.caption}`, ...pick.facts },
+    facts: { 'цифра дня': `${pick.big} — ${pick.caption}`, ...pick.facts, ...(Object.keys(bg).length ? { 'фон рынка': bg } : {}) },
     mode: 'strict',
-    card: { type: 'number', data: { date: ruDate(now), big: pick.big, caption: pick.caption, line: pick.line, bar: pick.bar } },
+    card: { type: 'number', data: { date: ruDate(now), big: pick.big, caption: pick.caption, line: pick.line, bar: pick.bar, tiles: mc ? regular(mc.markets, 24).map(tileOf) : null } },
     meta: { number: pick.key },
     title: `Цифра дня: ${pick.big} ${pick.caption}`,
   };

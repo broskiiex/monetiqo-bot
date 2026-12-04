@@ -126,3 +126,14 @@ test('новости: пересказ проходит, кусок из ист�
   assert.equal(copiedFrom('Комиссия по ценным бумагам США дала зелёный свет фонду на Solana. Торговать им можно будет уже скоро.', src), null);
   assert.ok(copiedFrom('Новость дня: SEC одобрила первый спотовый биржевой фонд на Solana, и рынок зевнул.', src));
 });
+
+test('мораль и вопросы читателю не проходят проверку', async () => {
+  const { checkBody } = await import('../src/quality.js');
+  const opts = { allowed: [61, 77, 4.9], mode: 'strict', length: 'normal', ending: 'punch' };
+  const bad = '61 из 77 крупнейших монет пошли вниз за сутки. Сам биткоин потерял 4,9%.\n\nВ такие дни главное без суеты. Что делаешь при таком минусе: докупаешь, продаешь или закрываешь биржу?';
+  const p = checkBody(bad, opts);
+  assert.ok(p.some((x) => x.includes('без суеты')));
+  assert.ok(p.some((x) => x.includes('вопрос')));
+  const good = '61 из 77 крупнейших монет ушли в минус за сутки, биткоин потерял 4,9%.\n\nКрасный день, и красный он почти у всех.';
+  assert.deepEqual(checkBody(good, opts), []);
+});

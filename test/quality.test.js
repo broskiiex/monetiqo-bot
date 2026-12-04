@@ -51,7 +51,7 @@ test('текст: штампы, призывы и концовки', () => {
   assert.deepEqual(checkBody(good, opts), []);
   assert.ok(checkBody(good.replace('Удобно', 'Важно отметить, удобно'), opts).some((p) => p.includes('отметить')));
   assert.ok(checkBody(good + ' Покупай, пока не поздно.', opts).some((p) => p.includes('покупать')));
-  assert.ok(checkBody(good.replace('Сохрани и перешли тому, кто держит всё на бирже.', 'А ты что думаешь?'), opts).some((p) => p.includes('не заканчивай вопросом')));
+  assert.ok(checkBody(good.replace('Сохрани и перешли тому, кто держит всё на бирже.', 'А ты что думаешь?'), opts).some((p) => p.includes('вопрос')));
   assert.ok(checkBody(good, { ...opts, ending: 'vote' }).some((p) => p.includes('два варианта')));
   assert.ok(checkBody(good + '\n\nТаким образом, время покажет.', opts).some((p) => p.includes('таким образом')));
   assert.ok(checkBody('Эксперты считают, что рынок вырастет, и это не баг, а фича. ' + good, opts).length >= 2);

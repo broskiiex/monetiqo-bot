@@ -5,21 +5,21 @@ import { escapeHtml } from './format.js';
 
 // Веса концовок по рубрикам: чередуем, чтобы посты не звучали одинаково
 const ENDING_WEIGHTS = {
-  default: { punch: 30, vote: 18, more: 14, share: 10, wish: 14, question: 14 },
-  market: { punch: 25, wish: 25, vote: 20, question: 15, more: 15 },
+  default: { punch: 36, vote: 22, more: 16, share: 10, wish: 16 },
+  market: { punch: 30, wish: 25, vote: 25, more: 20 },
   heatmap: { wish: 35, punch: 30, vote: 20, more: 15 },
-  news: { punch: 30, more: 25, vote: 20, question: 15, share: 10 },
-  plain: { share: 35, punch: 25, more: 15, question: 10, wish: 10, vote: 5 },
-  scam: { share: 45, punch: 30, question: 15, more: 10 },
+  news: { punch: 35, more: 30, vote: 25, share: 10 },
+  plain: { share: 40, punch: 30, more: 15, wish: 10, vote: 5 },
+  scam: { share: 50, punch: 35, more: 15 },
   alert: { punch: 65, vote: 25, more: 10 },
   ath: { punch: 55, vote: 30, more: 15 },
-  slang: { share: 30, punch: 25, vote: 15, more: 15, question: 15 },
-  number: { punch: 35, vote: 25, more: 20, question: 20 },
-  ifbought: { punch: 35, vote: 30, question: 20, share: 15 },
+  slang: { share: 35, punch: 30, vote: 15, more: 20 },
+  number: { punch: 45, vote: 30, more: 25 },
+  ifbought: { punch: 45, vote: 35, share: 20 },
   followup: { punch: 60, vote: 40 },
   calendar: { wish: 35, share: 35, punch: 30 },
   answer: { share: 35, punch: 30, more: 20, wish: 15 },
-  idea: { punch: 30, more: 25, share: 25, question: 20 },
+  idea: { punch: 35, more: 35, share: 30 },
   result: { punch: 50, wish: 30, vote: 20 },
 };
 

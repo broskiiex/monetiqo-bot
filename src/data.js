@@ -34,7 +34,7 @@ function cgHeaders(key) {
 }
 
 export async function fetchMarkets(key) {
-  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
+  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=150&page=1&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
   return getJson(url, cgHeaders(key));
 }
 

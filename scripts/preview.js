@@ -27,7 +27,7 @@ const cards = {
   slang: slangFacts({ entry: termById('liquidation'), mc, now }).card,
   slang2: slangFacts({ entry: termById('dominance'), mc, now }).card,
   slang3: slangFacts({ entry: termById('buyrumor'), mc, now }).card,
-  number: numberFacts({ pick: numbers[0], now }).card,
+  number: numberFacts({ pick: numbers.find((n) => n.key === 'green') || numbers[0], mc, now }).card,
   number2: numberFacts({ pick: numbers.find((n) => n.key === 'supply'), now }).card,
   number3: numberFacts({ pick: numbers.find((n) => n.key === 'stables'), now }).card,
   ifbought: ifboughtFacts({ coin: sol, chart: makeChart({ now }), now }).card,

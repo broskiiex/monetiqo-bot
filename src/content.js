@@ -80,7 +80,7 @@ export async function buildContent(ctx, job) {
       const list = numberCandidates(mc, job.numberKey ? {} : state.used.number, now);
       const pick = list.find((c) => c.key === job.numberKey) || list[0];
       if (!pick) throw new Error('нет подходящей цифры дня');
-      return numberFacts({ pick, now });
+      return numberFacts({ pick, mc, now });
     }
     case 'ifbought': {
       const mc = await d.mc();

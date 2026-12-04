@@ -180,47 +180,110 @@ ${t(992, 960, 'жадность', { size: 18, weight: 600, color: C.muted, ancho
   return frame(`${header('РЫНОК ЗА НОЧЬ', d.date)}${tiles}${stats}${footer(brand)}`);
 }
 
-export function heatmapSvg(d, brand) {
-  const tiles = d.tiles.slice(0, 30);
-  const color = (ch) => {
-    if (!Number.isFinite(ch) || Math.abs(ch) < 0.15) return { fill: C.panel2, op: 1 };
-    const k = Math.min(1, Math.abs(ch) / 8);
-    return { fill: ch > 0 ? C.green : C.red, op: 0.22 + 0.68 * k };
+// ——— Тепловая карта как у Coin360: площадь плитки — капитализация, цвет — изменение за сутки ———
+// Squarified treemap: раскладываем плитки так, чтобы они были как можно ближе к квадрату
+export function squarify(items, x, y, w, h) {
+  const total = items.reduce((a, i) => a + i.value, 0);
+  if (!total) return [];
+  const scale = (w * h) / total;
+  const nodes = items.map((i) => ({ ...i, area: i.value * scale }));
+  const out = [];
+  let rect = { x, y, w, h };
+  const sum = (row) => row.reduce((a, n) => a + n.area, 0);
+  const worst = (row, side) => {
+    const s2 = sum(row) ** 2;
+    const areas = row.map((n) => n.area);
+    return Math.max((side * side * Math.max(...areas)) / s2, s2 / (side * side * Math.min(...areas)));
   };
+  const layoutRow = (row) => {
+    const s = sum(row);
+    if (rect.w >= rect.h) {
+      const colW = s / rect.h;
+      let cy = rect.y;
+      for (const n of row) {
+        const nh = n.area / colW;
+        out.push({ ...n, x: rect.x, y: cy, w: colW, h: nh });
+        cy += nh;
+      }
+      rect = { x: rect.x + colW, y: rect.y, w: rect.w - colW, h: rect.h };
+    } else {
+      const rowH = s / rect.w;
+      let cx = rect.x;
+      for (const n of row) {
+        const nw = n.area / rowH;
+        out.push({ ...n, x: cx, y: rect.y, w: nw, h: rowH });
+        cx += nw;
+      }
+      rect = { x: rect.x, y: rect.y + rowH, w: rect.w, h: rect.h - rowH };
+    }
+  };
+  let row = [];
+  let i = 0;
+  while (i < nodes.length) {
+    const side = Math.min(rect.w, rect.h);
+    if (!row.length || worst([...row, nodes[i]], side) <= worst(row, side)) {
+      row.push(nodes[i]);
+      i++;
+    } else {
+      layoutRow(row);
+      row = [];
+    }
+  }
+  if (row.length) layoutRow(row);
+  return out;
+}
+
+function heatFill(ch) {
+  if (!Number.isFinite(ch) || Math.abs(ch) < 0.1) return { fill: '#2A3140', op: 1 };
+  const k = Math.min(1, Math.abs(ch) / 7);
+  return { fill: ch > 0 ? C.green : C.red, op: 0.38 + 0.62 * k };
+}
+
+// Плитки монет: символ, цена, изменение. Чем больше плитка — тем крупнее текст.
+function treemapSvg(tiles, x0, y0, w, h, { power = 0.55, gap = 6 } = {}) {
+  const items = tiles.filter((tl) => tl.mcap > 0).map((tl) => ({ ...tl, value: tl.mcap ** power }));
   let out = '';
-  const top = 140;
-  // Первый ряд: две большие плитки
-  const bigW = (960 - 16) / 2;
-  tiles.slice(0, 2).forEach((c, i) => {
-    const tx = 60 + i * (bigW + 16);
-    const col = color(c.change24);
-    out += `<rect x="${tx}" y="${top}" width="${bigW}" height="210" rx="24" fill="${C.panel}"/>`;
-    out += `<rect x="${tx}" y="${top}" width="${bigW}" height="210" rx="24" fill="${col.fill}" fill-opacity="${col.op}"/>`;
-    out += t(tx + bigW / 2, top + 100, c.symbol, { size: 64, weight: 800, anchor: 'middle' });
-    out += t(tx + bigW / 2, top + 164, c.changeText, { size: 44, weight: 800, anchor: 'middle' });
-  });
-  const rest = tiles.slice(2);
-  const cols = 7;
-  const g = 12;
-  const sw = (960 - g * (cols - 1)) / cols;
-  const sh = 128;
-  rest.forEach((c, i) => {
-    const col = color(c.change24);
-    const tx = 60 + (i % cols) * (sw + g);
-    const ty = top + 210 + 16 + Math.floor(i / cols) * (sh + g);
-    out += `<rect x="${tx.toFixed(1)}" y="${ty}" width="${sw.toFixed(1)}" height="${sh}" rx="18" fill="${C.panel}"/>`;
-    out += `<rect x="${tx.toFixed(1)}" y="${ty}" width="${sw.toFixed(1)}" height="${sh}" rx="18" fill="${col.fill}" fill-opacity="${col.op}"/>`;
-    const sym = c.symbol.length > 6 ? c.symbol.slice(0, 6) : c.symbol;
-    out += t(tx + sw / 2, ty + 58, sym, { size: sym.length > 5 ? 21 : sym.length > 4 ? 25 : 30, weight: 800, anchor: 'middle' });
-    out += t(tx + sw / 2, ty + 98, c.changeText, { size: 23, weight: 700, anchor: 'middle' });
-  });
-  const legendY = 950;
+  for (const tl of squarify(items, x0, y0, w, h)) {
+    const x = tl.x + gap / 2;
+    const y = tl.y + gap / 2;
+    const tw = tl.w - gap;
+    const th = tl.h - gap;
+    if (tw < 8 || th < 8) continue;
+    const col = heatFill(tl.change24);
+    const r = Math.min(16, tw / 6, th / 6);
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${r.toFixed(1)}" fill="${C.bg1}"/>`;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${r.toFixed(1)}" fill="${col.fill}" fill-opacity="${col.op.toFixed(2)}"/>`;
+    const sym = tl.symbol.length > 6 ? tl.symbol.slice(0, 6) : tl.symbol;
+    const symSize = Math.max(12, Math.min(104, tw / (sym.length * 0.66 + 0.5), th * 0.3));
+    if (tw < 34 || th < 26) continue;
+    const small = symSize * 0.52;
+    const lines = [{ text: sym, size: symSize, weight: 800 }];
+    const price = tl.priceText || '';
+    const pct = tl.changeText || '';
+    const fits = (txt, size) => txt.length * size * 0.58 <= tw - 10;
+    if (th >= symSize * 2.75 && price && fits(price, small)) lines.push({ text: price, size: small, weight: 700, opacity: 0.92 });
+    if (th >= symSize * 1.75 && fits(pct, small)) lines.push({ text: pct, size: small, weight: 700, opacity: 0.92 });
+    const gapLine = symSize * 0.18;
+    const total = lines.reduce((a, l) => a + l.size, 0) + gapLine * (lines.length - 1);
+    let cy = y + th / 2 - total / 2;
+    for (const l of lines) {
+      cy += l.size;
+      out += t(x + tw / 2, cy - l.size * 0.12, l.text, { size: Number(l.size.toFixed(1)), weight: l.weight, anchor: 'middle', opacity: l.opacity });
+      cy += gapLine;
+    }
+  }
+  return out;
+}
+
+export function heatmapSvg(d, brand) {
+  const map = treemapSvg(d.tiles.slice(0, 30), 60, 132, 960, 790);
+  const legendY = 958;
   const legend = `<circle cx="78" cy="${legendY - 10}" r="12" fill="${C.green}"/>
 ${t(102, legendY, `Выросли: ${d.up}`, { size: 30, weight: 700 })}
 <circle cx="338" cy="${legendY - 10}" r="12" fill="${C.red}"/>
 ${t(362, legendY, `Упали: ${d.down}`, { size: 30, weight: 700 })}
-${t(1020, legendY, 'Топ-30 монет · 24 часа', { size: 26, weight: 600, color: C.muted, anchor: 'end' })}`;
-  return frame(`${header('ИТОГИ ДНЯ', d.date)}${out}${legend}${footer(brand)}`);
+${t(1020, legendY, 'Топ-30 · размер = капитализация', { size: 24, weight: 600, color: C.muted, anchor: 'end' })}`;
+  return frame(`${header('ИТОГИ ДНЯ', d.date)}${map}${legend}${footer(brand)}`);
 }
 
 export function alertSvg(d, brand) {
@@ -397,7 +460,26 @@ export function slangSvg(d, brand) {
 }
 
 // ——— Цифра дня ———
+// Сверху — цифра и что она значит, ниже — карта главных монет с ценами
 export function numberSvg(d, brand) {
+  if (!d.tiles?.length) return numberBigSvg(d, brand);
+  const big = d.big;
+  const size = big.length <= 6 ? 120 : big.length <= 9 ? 96 : 78;
+  const bigW = big.length * size * 0.6;
+  const capX = Math.min(60 + bigW + 36, 560);
+  const cap = wrap(d.caption, Math.max(16, Math.floor((1020 - capX) / 22))).slice(0, 3);
+  let out = header('ЦИФРА ДНЯ', d.date);
+  out += t(60, 150 + size * 0.82, big, { size, weight: 800, color: C.gold });
+  const capTop = 150 + size * 0.45 - ((cap.length - 1) * 42) / 2;
+  cap.forEach((l, i) => {
+    out += t(capX, capTop + i * 42 + 14, l, { size: 36, weight: 800 });
+  });
+  out += treemapSvg(d.tiles.slice(0, 24), 60, 312, 960, 618);
+  out += t(1020, 962, 'Топ-24 · размер = капитализация · 24 ч', { size: 22, weight: 600, color: C.muted, anchor: 'end' });
+  return frame(out + footer(brand));
+}
+
+function numberBigSvg(d, brand) {
   const big = d.big;
   const size = big.length <= 5 ? 250 : big.length <= 7 ? 200 : big.length <= 10 ? 150 : 118;
   const cap = wrap(d.caption, 26).slice(0, 3);
