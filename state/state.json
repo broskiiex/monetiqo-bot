@@ -1,7 +1,8 @@
 {
- "offset": 542303716,
+ "offset": 542303717,
  "slots": {
-  "2026-12-04:flex2": "done"
+  "2026-12-04:flex2": "done",
+  "2026-12-04:heatmap": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -60,7 +61,7 @@
    "track": null,
    "replyTo": null,
    "title": "Опрос: где будет биткоин",
-   "status": "pending",
+   "status": "published",
    "createdAt": "2026-12-04T20:51:27.750Z",
    "poll": {
     "question": "Где будет биткоин через неделю, 11 декабря? Сейчас 48 265 $",
@@ -86,6 +87,52 @@
     "resolveDate": "2026-12-11"
    },
    "ownerMessageId": 18
+  },
+  "7": {
+   "id": "7",
+   "rubric": "heatmap",
+   "kind": "post",
+   "job": {
+    "rubric": "heatmap"
+   },
+   "track": null,
+   "replyTo": null,
+   "title": "Итоги дня",
+   "status": "pending",
+   "createdAt": "2026-12-04T20:54:28.068Z",
+   "quotes": null,
+   "hooks": [
+    "26 монет из тридцати сегодня в минусе",
+    "Можно не следить за курсом — хватит одной цифры",
+    "Марк Кьюбан признался, что ошибался в крипте"
+   ],
+   "hookTypes": [
+    "number",
+    "calm",
+    "zinger"
+   ],
+   "hookIdx": 0,
+   "body": "Тепловая карта 4 декабря пылает красным: 26 монет из тридцати ушли вниз, а биткоин просел на 7,8%. Против течения идет только Bitway с рывком на 36,4%, пока Monero пробивает дно дня и теряет 11,5%.\n\nПоводом для распродаж стали страхи вокруг квантовых вычислений и безопасности искусственного интеллекта, которые грозят рынку фигурой продолжения падения, пишет Barron's.\n\nМасла в огонь подлил Марк Кьюбан: миллиардер признался Decrypt, что разочаровался в практической пользе крипты, но оставил часть монет просто на случай, если опять не угадал.\n\nВыключай терминал, ночь создана для сна, а не для созерцания красных свечей.",
+   "original": "Рубрика «Итоги дня» — вечерний пост к картинке с тепловой картой топ-30 монет (зелёные выросли, красные упали). Одной-двумя фразами — каким был день на рынке. Потом коротко 2–3 главные новости дня из блока НОВОСТИ, каждая одной фразой своими словами, с новой строки. Без списков со значками — просто короткие абзацы.\n\nДлина body: 2–4 абзаца, не больше 700 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра первым словом: самая сильная цифра из ДАННЫХ в начале строки.\n2) Спокойный разворот против хайпа: «Можно не следить за курсом — хватит одной цифры».\n3) Дерзкое утверждение, которое хочется проверить. Без лжи.\n\nКонцовка: Закончи коротким человеческим пожеланием к ситуации и времени суток: поздний вечер, ночь. Одной фразой, тепло и с иронией. Без советов и морали («без суеты», «холодной головы», «не паникуй») и без банальностей вроде «удачи всем».\n\nДАННЫЕ:\n{\n  \"дата\": \"4 декабря\",\n  \"монет из топ-30, которые выросли за сутки\": \"4 из 30\",\n  \"монет из топ-30, которые упали за сутки\": \"26 из 30\",\n  \"биткоин за 24 часа\": \"−7,8%\",\n  \"лучшая из топ-30\": \"Bitway (BTW) +36,4%\",\n  \"худшая из топ-30\": \"Monero (XMR) −11,5%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin breaks below $50,000 as quantum computing fears test investor confidence (Yahoo Finance)\n- Bitcoin Falls Below $50,000 and Is Near a ‘Death Cross’ Amid AI Security Fears (Barron's)\n- Mark Cuban speaks out amid crypto, Bitcoin price crash: 'I was wrong' (Fast Company)\n- Mark Cuban Turns Bearish on Bitcoin, But Holds Millions 'Just in Case' (Decrypt) — The billionaire investor says crypto never delivered the apps he expected, but he's keeping a smaller stake in case he's wrong.\n- Can Crypto Withstand Higher Interest Rates? What Another Fed Rate Hike Could Mean for Bitcoin, Ethereum and XRP (24/7 Wall St.)\n- Fed’s potential dovish pivot could boost Bitcoin prices amid AI, China concerns (Crypto Briefing)",
+   "allowed": [
+    4,
+    4,
+    30,
+    26,
+    30,
+    7.8,
+    36.4,
+    11.5,
+    50,
+    50,
+    24,
+    7
+   ],
+   "mode": "strict",
+   "ending": "wish",
+   "exempt": [],
+   "photoFileId": "AgACAgIAAxkDAAMUaxMpPKoTm8FT6HMAAeDponYJdpreAAJqKmsbd_yZSOdDbojIMpnkAQADAgADdwADPQQ",
+   "ownerMessageId": 20
   }
  },
  "queue": [],
@@ -110,13 +157,14 @@
  "counters": {
   "2026-12-04:ath": 1
  },
- "lastAlertCheck": "2026-12-04T20:15:24.229Z",
+ "lastAlertCheck": "2026-12-04T20:54:28.068Z",
  "lastPlanDate": null,
  "newsUsed": [],
  "lastEndings": [
   "punch",
   "question",
-  "more"
+  "more",
+  "wish"
  ],
  "settings": {
   "paused": false,
@@ -124,7 +172,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 7,
+ "nextId": 8,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -141,9 +189,38 @@
    "coin": "bitway",
    "coinSymbol": "BTW",
    "price": 3.19
+  },
+  "6": {
+   "rubric": "poll",
+   "kind": "poll",
+   "title": "Где будет биткоин через неделю, 11 декабря? Сейчас 48 265 $",
+   "hookType": null,
+   "ending": null,
+   "at": "2026-12-04T20:54:28.068Z",
+   "hour": 22,
+   "reactions": 0,
+   "votes": 0,
+   "pollId": "5231388484287076613"
   }
  },
- "polls": {},
+ "polls": {
+  "6": {
+   "kind": "predict",
+   "question": "Где будет биткоин через неделю, 11 декабря? Сейчас 48 265 $",
+   "options": [
+    "Ниже 46 000 $",
+    "От 46 000 до 51 000 $",
+    "Выше 51 000 $",
+    "Не угадываю, смотрю результаты 👀"
+   ],
+   "lo": 46000,
+   "hi": 51000,
+   "price": 48265,
+   "resolveDate": "2026-12-11",
+   "pollId": "5231388484287076613",
+   "at": "2026-12-04T20:54:28.068Z"
+  }
+ },
  "history": [
   {
    "rubric": "number",
@@ -159,6 +236,11 @@
    "rubric": "poll",
    "at": "2026-12-04T20:51:27.750Z",
    "title": "Опрос: где будет биткоин"
+  },
+  {
+   "rubric": "heatmap",
+   "at": "2026-12-04T20:54:28.068Z",
+   "title": "Итоги дня"
   }
  ],
  "plan": {
