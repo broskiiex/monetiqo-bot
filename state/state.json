@@ -1,11 +1,12 @@
 {
- "offset": 542303701,
+ "offset": 542303709,
  "slots": {
   "2026-12-04:flex2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
-  "2026-12-04:flex2": 1
+  "2026-12-04:flex2": 1,
+  "2026-12-04:number:redo": 1
  },
  "drafts": {
   "3": {
@@ -19,7 +20,7 @@
    "track": null,
    "replyTo": null,
    "title": "Цифра дня: 61 из 77 крупнейших монет упали за сутки",
-   "status": "pending",
+   "status": "replaced",
    "createdAt": "2026-12-04T19:53:15.843Z",
    "hooks": [
     "61 из 77 крупнейших монет упали за сутки",
@@ -80,7 +81,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 4,
+ "nextId": 5,
  "channelId": null,
  "groupId": null,
  "posts": {},
@@ -204,7 +205,8 @@
     "idx": 1,
     "why": "одна цифра, которая цепляет и легко пересылается"
    }
-  }
+  },
+  "messageId": 5
  },
  "questions": [],
  "ideas": [],
