@@ -4,17 +4,44 @@ import { escapeHtml } from './format.js';
 import { toCaption } from './writer.js';
 import { recordPost } from './stats.js';
 
-export function draftKeyboard(id, { shorten = true } = {}) {
+// pic: 'off' — пост с картинкой, можно убрать; 'on' — текстовый, картинку можно вернуть; null — кнопки нет
+export function draftKeyboard(id, { shorten = true, pic = null } = {}) {
   return {
     inline_keyboard: [
       [{ text: '✅ Опубликовать', callback_data: `p:${id}` }],
       [{ text: '🔄 Другой заголовок', callback_data: `h:${id}` }, ...(shorten ? [{ text: '✂️ Короче', callback_data: `s:${id}` }] : [])],
+      ...(pic ? [[{ text: pic === 'off' ? '📝 Без картинки' : '🖼 С картинкой', callback_data: `v:${id}` }]] : []),
       [
         { text: '♻️ Переписать', callback_data: `r:${id}` },
         { text: '🗑 Удалить', callback_data: `d:${id}` },
       ],
     ],
   };
+}
+
+export function picToggle(draft) {
+  if (draft.kind === 'post') return 'off';
+  if (draft.kind === 'text' && !draft.replyTo && !draft.html && (draft.photoFileId || draft.cardSpec)) return 'on';
+  return null;
+}
+const keyboardOf = (draft) => draftKeyboard(draft.id, { shorten: !draft.html, pic: picToggle(draft) });
+
+// Котировки в текстовом посте: картинки нет, поэтому главные цифры — строчками под заголовком
+export function quotesOf(card) {
+  if (!card) return null;
+  const d = card.data || {};
+  let coins = null;
+  if (card.type === 'board') coins = d.coins;
+  else if (d.coin) coins = [d.coin];
+  // Молния: в строке — изменение за час; рекорд, «почему»: за сутки
+  else if (['why', 'alert', 'ath'].includes(card.type) && d.symbol && d.priceText) {
+    coins = [{ symbol: d.symbol, priceText: d.priceText, changeText: card.type === 'alert' ? `${d.changeText} за час` : d.changeText ? `${d.changeText} за сутки` : '', change24: card.type === 'alert' ? d.change1h : d.change24 }];
+  }
+  if (!coins?.length) return null;
+  return coins.slice(0, 4).map((c) => ({ symbol: c.symbol, priceText: c.priceText, changeText: c.changeText || '', up: (c.change24 ?? 0) >= 0 }));
+}
+function quotesHtml(quotes) {
+  return quotes.map((q) => `${q.up ? '🟢' : '🔴'} <b>${escapeHtml(q.symbol)}</b> ${escapeHtml(q.priceText)}${q.changeText ? ` · ${escapeHtml(q.changeText)}` : ''}`).join('\n');
 }
 
 export const pollKeyboard = (id, quiz = false) => ({
@@ -32,7 +59,11 @@ export const doneKeyboard = (text) => ({ inline_keyboard: [[{ text, callback_dat
 // Текст поста так, как он выйдет в канал
 export function captionOf(draft) {
   if (draft.html) return draft.html;
-  return toCaption(draft.hooks[draft.hookIdx || 0], draft.body);
+  const hook = draft.hooks[draft.hookIdx || 0];
+  if (draft.kind === 'text' && draft.quotes?.length) {
+    return `<b>${escapeHtml(hook)}</b>\n\n${quotesHtml(draft.quotes)}\n\n${escapeHtml(draft.body)}`;
+  }
+  return toCaption(hook, draft.body);
 }
 
 // Что видит владелец: для ответов — пометка, к какому посту канала
@@ -54,10 +85,14 @@ export async function sendPreview(ctx, draft, png) {
   const { tg, cfg, state } = ctx;
   let msg;
   if (draft.kind === 'post') {
-    msg = await tg.sendPhotoBuffer(cfg.ownerId, png, { caption: captionOf(draft), replyMarkup: draftKeyboard(draft.id) });
-    draft.photoFileId = msg.photo?.at(-1)?.file_id;
+    if (png) {
+      msg = await tg.sendPhotoBuffer(cfg.ownerId, png, { caption: captionOf(draft), replyMarkup: keyboardOf(draft) });
+      draft.photoFileId = msg.photo?.at(-1)?.file_id;
+    } else {
+      msg = await tg.sendPhotoId(cfg.ownerId, draft.photoFileId, { caption: captionOf(draft), replyMarkup: keyboardOf(draft) });
+    }
   } else if (draft.kind === 'text') {
-    msg = await tg.sendText(cfg.ownerId, previewText(draft, state), { reply_markup: draftKeyboard(draft.id, { shorten: !draft.html }) });
+    msg = await tg.sendText(cfg.ownerId, previewText(draft, state), { reply_markup: keyboardOf(draft) });
   } else {
     msg = await tg.sendText(cfg.ownerId, pollPreview(draft), { reply_markup: pollKeyboard(draft.id, draft.kind === 'quiz') });
   }
@@ -68,8 +103,8 @@ export async function sendPreview(ctx, draft, png) {
 // Обновить черновик у владельца после смены заголовка или сокращения
 export async function refreshPreview(ctx, draft) {
   const { tg, cfg, state } = ctx;
-  if (draft.kind === 'post') return tg.editCaption(cfg.ownerId, draft.ownerMessageId, captionOf(draft), draftKeyboard(draft.id));
-  return tg.editText(cfg.ownerId, draft.ownerMessageId, previewText(draft, state), draftKeyboard(draft.id, { shorten: !draft.html }));
+  if (draft.kind === 'post') return tg.editCaption(cfg.ownerId, draft.ownerMessageId, captionOf(draft), keyboardOf(draft));
+  return tg.editText(cfg.ownerId, draft.ownerMessageId, previewText(draft, state), keyboardOf(draft));
 }
 
 // Публикация в канал + запись в статистику

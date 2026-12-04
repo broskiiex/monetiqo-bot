@@ -43,6 +43,7 @@ export function fakeTg() {
     editText: async (chat, id, text) => log.push({ m: 'editText', id, text }),
     editMarkup: async (chat, id, kb) => log.push({ m: 'editMarkup', id, kb }),
     answer: async (id, text) => log.push({ m: 'answer', text }),
+    deleteMessage: async (chat, id) => log.push({ m: 'delete', chat, id }),
   };
 }
 

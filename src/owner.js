@@ -4,7 +4,8 @@ import {
 } from './config.js';
 import { escapeHtml, groupInt, plural } from './format.js';
 import { shortenPost } from './writer.js';
-import { draftKeyboard, doneKeyboard, publish, refreshPreview } from './drafts.js';
+import { draftKeyboard, doneKeyboard, publish, refreshPreview, sendPreview, captionOf, quotesOf } from './drafts.js';
+import { renderCard } from './cards.js';
 import { makePlan, chosen, nextOption, resolvePolls, candidates, weeklyNumbers, weeklyThoughts, adjustmentsText, SLOT_TIME } from './brain.js';
 import { summary, weightsBy, subsGrowth, ENDING_NAMES } from './stats.js';
 import { findTerm, termAnswerHtml, GLOSSARY } from './glossary.js';
@@ -48,6 +49,7 @@ answer — ответ подписчику · idea — разбор идеи · 
 /auto number on — рубрика выходит без утверждения (off — вернуть утверждение)
 /alerts on или off — молнии и рекорды
 /replies on или off — ответы на «что такое …» в комментариях
+/pics — сколько постов с картинкой, а сколько просто текстом
 /word памп — проверить словарь
 
 Кнопки срабатывают в течение ~5 минут.`;
@@ -225,6 +227,21 @@ export async function handleCommand(ctx, text) {
       state.settings.alerts = on;
       return reply(on ? '⚡ Молнии и рекорды включены.' : 'Молнии и рекорды выключены.');
     }
+    case '/pics': {
+      const arg = (args[0] || '').toLowerCase();
+      if (!arg) {
+        const p = state.settings.pics;
+        return reply(`🖼 Картинки: ${p == null ? 'как решит бот (примерно половина новостей и обзоров — просто текстом)' : `${p}% постов с картинкой`}.\n\nКарта рынка, «Цифра дня», «Если бы купил», календарь и итоги недели всегда с картинкой.\n\n/pics 30 — с картинкой 30% постов, остальные текстом\n/pics 0 — все такие посты текстом\n/pics auto — снова на выбор бота`);
+      }
+      if (arg === 'auto') {
+        state.settings.pics = null;
+        return reply('🖼 Ок, картинку или текст снова выбирает бот.');
+      }
+      const n = Number(arg.replace('%', ''));
+      if (!Number.isFinite(n) || n < 0 || n > 100) return reply('Пример: /pics 40 (процент постов с картинкой) или /pics auto');
+      state.settings.pics = Math.round(n);
+      return reply(`🖼 Ок: ${Math.round(n)}% постов с картинкой, остальные — просто текстом. Под каждым черновиком можно переключить вручную.`);
+    }
     case '/replies': {
       const on = (args[0] || '').toLowerCase() !== 'off';
       state.settings.replies = on;
@@ -355,6 +372,30 @@ export async function handleCallback(ctx, cq) {
       ctx.log(`Не удалось сократить: ${e.message}`);
       await tg.sendText(chat, 'Не получилось сократить этот пост — попробуй «Переписать».');
     }
+  } else if (action === 'v') {
+    // Убрать или вернуть картинку: превью нельзя превратить из фото в текст, поэтому шлём новое и стираем старое
+    const old = draft.ownerMessageId;
+    let png = null;
+    if (draft.kind === 'post') {
+      draft.kind = 'text';
+      if (!draft.quotes && draft.cardSpec) draft.quotes = quotesOf(draft.cardSpec);
+    } else if (draft.kind === 'text' && (draft.photoFileId || draft.cardSpec)) {
+      const plain = captionOf({ ...draft, kind: 'post' }).replace(/<[^>]+>/g, '');
+      if (plain.length > 1024) {
+        await tg.answer(cq.id, 'Для подписи к картинке текст длинноват — сначала нажми «✂️ Короче»');
+        return;
+      }
+      if (!draft.photoFileId) png = await renderCard(draft.cardSpec, { title: ctx.cfg.channelTitle, handle: ctx.cfg.channelHandle });
+      draft.kind = 'post';
+    } else {
+      await tg.answer(cq.id, 'У этого поста нет картинки');
+      return;
+    }
+    // Запоминаем выбор: «♻️ Переписать» сохранит его
+    draft.job = { ...(draft.job || { rubric: draft.rubric }), picture: draft.kind === 'post' };
+    await sendPreview(ctx, draft, png);
+    await tg.deleteMessage(chat, old).catch(() => null);
+    await tg.answer(cq.id, draft.kind === 'post' ? 'Вернул картинку' : 'Убрал картинку');
   } else if (action === 'r') {
     draft.status = 'replaced';
     // Для опросов и викторин — новый вариант, для постов — та же тема заново

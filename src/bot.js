@@ -2,7 +2,7 @@
 // сделать пост по расписанию (свободные слоты заполняет «мозг»).
 import {
   dueSlot, kyivNow, isQuiet, MAX_SLOT_ATTEMPTS, DRAFT_TTL_HOURS, ALERT_CHECK_EVERY_MIN, ALERTS_PER_DAY, ATH_PER_DAY,
-  KEY_COINS, RUBRIC_NAMES,
+  KEY_COINS, RUBRIC_NAMES, TEXT_SHARE,
 } from './config.js';
 import { detectAlert, detectAth } from './facts.js';
 import { marketContext } from './facts-live.js';
@@ -15,7 +15,7 @@ import { pruneState } from './state.js';
 import { applyReactionCount, applyPollUpdate, weightsBy } from './stats.js';
 import { makePlan, chosen, nextOption } from './brain.js';
 import { handleGroupMessage, handleDm } from './community.js';
-import { sendPreview, publish, doneKeyboard } from './drafts.js';
+import { sendPreview, publish, doneKeyboard, quotesOf } from './drafts.js';
 import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList } from './owner.js';
 
 export { draftKeyboard } from './drafts.js';
@@ -71,11 +71,33 @@ function makeData(ctx) {
   return data;
 }
 
-const brand = (cfg) => ({ title: cfg.channelTitle, handle: cfg.channelHandle });
+export const brand = (cfg) => ({ title: cfg.channelTitle, handle: cfg.channelHandle });
 
 function markSlot(state, job, status) {
   if (job.slotKey) state.slots[job.slotKey] = status;
 }
+
+// Пост с картинкой или просто текстом. Владелец может закрепить выбор кнопкой (job.picture) или командой /pics.
+// Чтобы лента не была сплошь из картинок: после трёх картинок подряд — текст, после двух текстов подряд — картинка.
+export function wantsText(state, rubric, job, rnd = Math.random) {
+  if (job.picture === true) return false;
+  if (job.picture === false) return true;
+  if (!(rubric in TEXT_SHARE)) return false;
+  const pics = state.settings?.pics;
+  const share = pics == null ? TEXT_SHARE[rubric] : 1 - pics / 100;
+  if (share <= 0) return false;
+  if (share >= 1) return true;
+  const recent = Object.values(state.posts || {})
+    .filter((p) => p.kind === 'post' || p.kind === 'text')
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)))
+    .slice(-3)
+    .map((p) => p.kind);
+  if (recent.length === 3 && recent.every((k) => k === 'post')) return true;
+  if (recent.slice(-2).length === 2 && recent.slice(-2).every((k) => k === 'text')) return false;
+  return rnd() < share;
+}
+
+const TEXT_NOTE = 'Этот пост выйдет без картинки, просто текстом. Не упоминай картинку, плитки или карточку. Главные цены будут строчками над текстом, так что не перечисляй их все подряд.';
 
 // В черновике храним только то, что нужно, чтобы переписать пост на ту же тему
 function slimJob(job) {
@@ -89,9 +111,17 @@ export async function produce(ctx, job) {
   const rubric = job.rubric;
   const name = RUBRIC_NAMES[rubric] || rubric;
   try {
-    const built = await buildContent(ctx, job);
+    const textOnly = wantsText(state, rubric, job, ctx.random);
+    const built = await buildContent(ctx, { ...job, textOnly });
     const auto = autoList(ctx).includes(rubric) && job.source !== 'manual' && job.source !== 'redo';
-    const kind = built.kind || (built.card ? 'post' : 'text');
+    let kind = built.kind || (built.card ? 'post' : 'text');
+    // Текстовый пост: картинку не рисуем, но описание карточки храним — вдруг владелец захочет её вернуть
+    let cardSpec = null;
+    if (kind === 'post' && textOnly) {
+      kind = 'text';
+      const { photo, ...rest } = built.card;
+      cardSpec = rest;
+    }
     const draft = {
       id: String(state.nextId++),
       rubric,
@@ -125,7 +155,7 @@ export async function produce(ctx, job) {
           otherNews: built.otherNews,
           news: built.news,
           timeHint: timeOfDayHint(k.hour, k.weekday),
-          note: job.chosen ? CHOSEN_NOTE : '',
+          note: [job.chosen ? CHOSEN_NOTE : '', cardSpec ? TEXT_NOTE : ''].filter(Boolean).join('\n'),
           exempt: built.exempt || [],
           rnd: ctx.random,
           learnedHooks: weightsBy(state, 'hookType', now),
@@ -137,6 +167,9 @@ export async function produce(ctx, job) {
         text = { ...fb, hookTypes: [null], original: '', allowed: [], ending: 'punch', exempt: [] };
       }
       if (built.card?.needsTitle) built.card.data.title = text.cardTitle || text.hooks[0];
+      if (cardSpec) draft.cardSpec = cardSpec;
+      // Строчки с ценами нужны только текстовому посту, но храним всегда — на случай «📝 Без картинки»
+      if (built.card) draft.quotes = quotesOf(cardSpec || built.card);
       Object.assign(draft, {
         hooks: text.hooks,
         hookTypes: text.hookTypes || [],
@@ -149,7 +182,7 @@ export async function produce(ctx, job) {
         exempt: text.exempt || [],
       });
       state.lastEndings = [...(state.lastEndings || []), text.ending].slice(-5);
-      if (built.card) png = await renderCard(built.card, brand(cfg));
+      if (built.card && kind === 'post') png = await renderCard(built.card, brand(cfg));
     }
 
     if (auto) {

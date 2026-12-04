@@ -64,6 +64,7 @@ export function makeTelegram(token) {
       call('editMessageText', { chat_id: chatId, message_id: messageId, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true }, reply_markup: replyMarkup }),
     editCaption: (chatId, messageId, caption, replyMarkup) =>
       call('editMessageCaption', { chat_id: chatId, message_id: messageId, caption, parse_mode: 'HTML', reply_markup: replyMarkup }),
+    deleteMessage: (chatId, messageId) => call('deleteMessage', { chat_id: chatId, message_id: messageId }),
     editMarkup: (chatId, messageId, replyMarkup) =>
       call('editMessageReplyMarkup', { chat_id: chatId, message_id: messageId, reply_markup: replyMarkup }),
     answer: (id, text) => call('answerCallbackQuery', { callback_query_id: id, text }).catch(() => null),

@@ -67,7 +67,7 @@ export async function buildContent(ctx, job) {
       const built = newsFacts({ story, now });
       const coin = story.items.flatMap((i) => i.coins)[0];
       // Фото к новости из открытых лицензий; не нашлось — останется фирменная карточка
-      const photo = await d.photo(photoQueries(story), state.used.photos || []).catch(() => null);
+      const photo = job.textOnly ? null : await d.photo(photoQueries(story), state.used.photos || []).catch(() => null);
       if (photo) {
         built.card.photo = photo;
         built.meta = { ...built.meta, photo: photo.id };

@@ -10,6 +10,7 @@ import { photoQueries } from '../src/content.js';
 import { renderCard, newsPhotoSvg } from '../src/cards.js';
 import sharp from 'sharp';
 import { makeLlm } from '../src/llm.js';
+import { wantsText } from '../src/bot.js';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart } from './fixtures.js';
@@ -195,4 +196,22 @@ test('Gemini: перегруженная модель и выключенные 
   } finally {
     globalThis.fetch = orig;
   }
+});
+
+test('картинка или текст: ритм ленты и настройка /pics', () => {
+  const state = emptyState();
+  const post = (kind, i) => ({ kind, at: `2026-12-04T0${i}:00:00Z` });
+  assert.equal(wantsText(state, 'heatmap', {}, () => 0), false, 'карта рынка всегда с картинкой');
+  assert.equal(wantsText(state, 'news', { picture: true }, () => 0), false, 'выбор владельца важнее');
+  assert.equal(wantsText(state, 'news', {}, () => 0.1), true);
+  assert.equal(wantsText(state, 'news', {}, () => 0.9), false);
+  state.posts = { 1: post('post', 1), 2: post('post', 2), 3: post('post', 3) };
+  assert.equal(wantsText(state, 'news', {}, () => 0.99), true, 'после трёх картинок подряд — текст');
+  state.posts = { 1: post('post', 1), 2: post('text', 2), 3: post('text', 3) };
+  assert.equal(wantsText(state, 'news', {}, () => 0), false, 'после двух текстов подряд — картинка');
+  state.posts = {};
+  state.settings.pics = 100;
+  assert.equal(wantsText(state, 'market', {}, () => 0), false);
+  state.settings.pics = 0;
+  assert.equal(wantsText(state, 'market', {}, () => 0.99), true);
 });

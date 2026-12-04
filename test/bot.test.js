@@ -129,3 +129,33 @@ test('концовки чередуются и не повторяются по�
   const e = state.lastEndings;
   for (let k = 1; k < e.length; k++) assert.notEqual(e[k], e[k - 1]);
 });
+
+test('картинка не всегда: текстовый пост с ценами строчками, кнопка возвращает картинку', async () => {
+  const state = emptyState();
+  state.lastAlertCheck = new Date('2026-12-04T06:05:00Z').toISOString();
+  state.settings.pics = 0; // все необязательные картинки убраны
+  const tg = fakeTg();
+  const calls = [];
+  await run(ctxFor(new Date('2026-12-04T06:06:00Z'), state, tg, calls));
+  assert.ok(!tg.log.some((l) => l.m === 'photo' && l.chat === 42), 'картинку не рисовали');
+  const id = Object.keys(state.drafts)[0];
+  const draft = state.drafts[id];
+  assert.equal(draft.kind, 'text');
+  const prev = tg.log.find((l) => l.m === 'text' && l.chat === 42 && l.kb?.inline_keyboard[0][0].callback_data === `p:${id}`);
+  assert.match(prev.text, /^<b>.+<\/b>\n\n🟢|^<b>.+<\/b>\n\n🔴/, 'под заголовком — строчки с ценами');
+  assert.match(prev.text, /<b>BTC<\/b> \d/);
+  assert.ok(prev.kb.inline_keyboard.flat().some((b) => b.text === '🖼 С картинкой'));
+  assert.ok(calls.some((c) => c.user?.includes('без картинки') || c.system?.includes('без картинки') || JSON.stringify(c).includes('без картинки')), 'нейросеть знает, что картинки не будет');
+
+  // Владелец передумал — возвращает картинку, потом публикует
+  const cq = (n, data) => ({ update_id: n, callback_query: { id: `q${n}`, data, from: { id: 42 } } });
+  tg.updates.push(cq(1, `v:${id}`), cq(2, `p:${id}`));
+  await run(ctxFor(new Date('2026-12-04T06:11:00Z'), state, tg, []));
+  assert.ok(tg.log.some((l) => l.m === 'photo' && l.chat === 42 && l.size > 100000), 'картинка нарисована по сохранённой карточке');
+  assert.ok(tg.log.some((l) => l.m === 'delete' && l.id === prev.id || l.m === 'delete'), 'старое превью стёрто');
+  assert.equal(state.drafts[id].kind, 'post');
+  assert.equal(state.drafts[id].job.picture, true, 'выбор запомнен для «Переписать»');
+  const pub = tg.log.find((l) => l.m === 'photoId' && l.chat === '@MONETIQO');
+  assert.ok(pub, 'в канал ушло с картинкой');
+  assert.ok(!/🟢|🔴/.test(pub.caption), 'у поста с картинкой строчек с ценами нет');
+});
