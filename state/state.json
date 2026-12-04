@@ -1,5 +1,5 @@
 {
- "offset": 542303712,
+ "offset": 542303716,
  "slots": {
   "2026-12-04:flex2": "done"
  },
@@ -49,6 +49,43 @@
    "exempt": [],
    "photoFileId": "AgACAgIAAxkDAAMEaxMab7EO9fDwloIZNKPKyzhYNKoAAjkqaxt3_JlIVJedUfM3uoABAAMCAAN3AAM9BA",
    "ownerMessageId": 4
+  },
+  "6": {
+   "id": "6",
+   "rubric": "poll",
+   "kind": "poll",
+   "job": {
+    "rubric": "poll"
+   },
+   "track": null,
+   "replyTo": null,
+   "title": "Опрос: где будет биткоин",
+   "status": "pending",
+   "createdAt": "2026-12-04T20:51:27.750Z",
+   "poll": {
+    "question": "Где будет биткоин через неделю, 11 декабря? Сейчас 48 265 $",
+    "options": [
+     "Ниже 46 000 $",
+     "От 46 000 до 51 000 $",
+     "Выше 51 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ]
+   },
+   "pollMeta": {
+    "kind": "predict",
+    "question": "Где будет биткоин через неделю, 11 декабря? Сейчас 48 265 $",
+    "options": [
+     "Ниже 46 000 $",
+     "От 46 000 до 51 000 $",
+     "Выше 51 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ],
+    "lo": 46000,
+    "hi": 51000,
+    "price": 48265,
+    "resolveDate": "2026-12-11"
+   },
+   "ownerMessageId": 18
   }
  },
  "queue": [],
@@ -87,7 +124,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 6,
+ "nextId": 7,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -117,6 +154,11 @@
    "rubric": "ath",
    "at": "2026-12-04T20:15:24.229Z",
    "title": "Новый рекорд: Bitway (BTW)"
+  },
+  {
+   "rubric": "poll",
+   "at": "2026-12-04T20:51:27.750Z",
+   "title": "Опрос: где будет биткоин"
   }
  ],
  "plan": {
@@ -237,7 +279,9 @@
  "questions": [],
  "ideas": [],
  "subs": {},
- "replies": {},
+ "replies": {
+  "2026-12-04:dm:544850097": 2
+ },
  "followed": {},
  "lastReport": null,
  "calendarWarned": null
