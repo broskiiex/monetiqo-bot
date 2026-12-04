@@ -10,7 +10,7 @@ export function fakeTg() {
   let mid = 100;
   const updates = [];
   const pollResults = {};
-  const chatOf = (chat) => (chat === '@kriptafakty' ? { id: CHANNEL_ID, type: 'channel', username: 'kriptafakty' } : { id: chat, type: typeof chat === 'number' && chat < 0 ? 'supergroup' : 'private' });
+  const chatOf = (chat) => (chat === '@MONETIQO' ? { id: CHANNEL_ID, type: 'channel', username: 'MONETIQO' } : { id: chat, type: typeof chat === 'number' && chat < 0 ? 'supergroup' : 'private' });
   return {
     log,
     updates,

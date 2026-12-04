@@ -25,7 +25,7 @@ export function autoList(ctx) {
   return ctx.state.settings.auto ?? ctx.cfg.autoPublish;
 }
 
-const HELP = `<b>Пульт бота «Крипто Факты»</b>
+const HELP = `<b>Пульт бота MONETIQO</b>
 
 <b>Сделать пост сейчас</b> — /post и рубрика:
 market — рынок за ночь · news — разбор новости · heatmap — итоги дня

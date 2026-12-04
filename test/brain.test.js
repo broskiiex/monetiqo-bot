@@ -54,7 +54,7 @@ test('викторина: правильный ответ уходит в Telegr
   tg.updates.push(cq(1, `p:${d.id}`));
   await run(ctxFor(new Date('2026-12-04T11:10:00Z'), state, tg, []));
   const poll = tg.log.find((l) => l.m === 'poll');
-  assert.equal(poll.chat, '@kriptafakty');
+  assert.equal(poll.chat, '@MONETIQO');
   assert.equal(poll.options[poll.quiz.correct], d.poll.options[d.poll.correct]);
   const [mid, post] = Object.entries(state.posts)[0];
   assert.equal(post.rubric, 'quiz');
@@ -164,7 +164,7 @@ test('прогноз по биткоину: через неделю бот са�
   assert.ok(calls.at(-1).includes('верный вариант'));
   tg.updates.push(cq(2, `p:${r.id}`));
   await run(ctxFor(new Date('2026-12-13T11:10:00Z'), state, tg, []));
-  const sent = tg.log.filter((l) => l.m === 'text' && l.chat === '@kriptafakty').at(-1);
+  const sent = tg.log.filter((l) => l.m === 'text' && l.chat === '@MONETIQO').at(-1);
   assert.equal(sent.reply.message_id, mid, 'итоги вышли ответом на опрос');
   assert.ok(state.polls[mid].posted);
 });
@@ -264,7 +264,7 @@ test('недельный разбор: цифры, мысли редактора
   assert.ok(rep, 'разбор пришёл');
   assert.match(rep.text, /1\u00a0240 \(\+86 за неделю\)/);
   assert.match(rep.text, /Мысли редактора/);
-  assert.match(rep.text, /t\.me\/kriptafakty\/300/);
+  assert.match(rep.text, /t\.me\/MONETIQO\/300/);
   assert.equal(state.reportIdeas.length, 2, 'идея с суммой в долларах отсеяна');
   assert.equal(rep.kb.inline_keyboard[0].length, 2);
   tg.updates.push(cq(1, 'ia:0'));
@@ -288,7 +288,7 @@ test('лучшее за неделю: ссылки на посты канала 
   const d = lastDraft(state);
   assert.equal(d.kind, 'text');
   assert.equal(calls.length, 0, 'без нейросети');
-  assert.match(d.html, /🥇 <a href="https:\/\/t\.me\/kriptafakty\/600">Пост &lt;0&gt;<\/a> — 40 реакций/);
+  assert.match(d.html, /🥇 <a href="https:\/\/t\.me\/MONETIQO\/600">Пост &lt;0&gt;<\/a> — 40 реакций/);
 });
 
 test('все новые рубрики собираются без ошибок', async () => {

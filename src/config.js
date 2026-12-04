@@ -105,9 +105,9 @@ export function loadEnv(env = process.env) {
   return {
     token: env.TG_BOT_TOKEN || '',
     ownerId: Number(env.TG_OWNER_ID || 0),
-    channel: env.TG_CHANNEL || '@kriptafakty',
-    channelHandle: env.CHANNEL_HANDLE || env.TG_CHANNEL || '@kriptafakty',
-    channelTitle: env.CHANNEL_TITLE || 'Крипто Факты',
+    channel: env.TG_CHANNEL || '@MONETIQO',
+    channelHandle: env.CHANNEL_HANDLE || env.TG_CHANNEL || '@MONETIQO',
+    channelTitle: env.CHANNEL_TITLE || 'MONETIQO',
     llmProvider: env.LLM_PROVIDER || (env.GEMINI_API_KEY ? 'gemini' : env.ANTHROPIC_API_KEY ? 'claude' : ''),
     geminiKey: env.GEMINI_API_KEY || '',
     geminiModel: env.GEMINI_MODEL || '',

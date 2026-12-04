@@ -1,8 +1,8 @@
 {
-  "name": "kriptafakty-bot",
+  "name": "monetiqo-bot",
   "version": "1.0.0",
   "private": true,
-  "description": "Бот канала «Крипто Факты» (@kriptafakty): пишет посты по свежим данным рынка и присылает их на утверждение.",
+  "description": "Бот канала MONETIQO (@MONETIQO): пишет посты по свежим данным рынка и присылает их на утверждение.",
   "type": "module",
   "engines": {
     "node": ">=22"

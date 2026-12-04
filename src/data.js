@@ -109,7 +109,7 @@ export async function fetchHeadlines(maxAgeHours = 36, now = Date.now()) {
   await Promise.all(
     RSS_FEEDS.map(async (f) => {
       try {
-        const res = await fetch(f.url, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'kriptafakty-bot/1.0' } });
+        const res = await fetch(f.url, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'monetiqo-bot/1.0' } });
         if (!res.ok) return;
         all.push(...parseRss(await res.text(), f.name));
       } catch {

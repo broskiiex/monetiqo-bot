@@ -52,6 +52,13 @@ ${right ? t(1020, 94, right, { size: 28, weight: 600, color: C.muted, anchor: 'e
 
 // Бесплатный план CoinGecko требует указывать источник данных — пишем его на каждой карточке с ценами
 function footer(brand, source = 'Данные: CoinGecko') {
+  const bare = (x) => String(x || '').replace(/^@/, '').toLowerCase();
+  // Название канала совпадает с юзернеймом (MONETIQO / @MONETIQO) — слева юзернейм, справа источник данных
+  if (bare(brand.title) === bare(brand.handle)) {
+    return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
+${t(60, 1040, brand.handle, { size: 30, weight: 800 })}
+${source ? t(1020, 1040, source, { size: 24, weight: 600, color: C.muted, anchor: 'end' }) : ''}`;
+  }
   return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
 ${t(60, 1040, brand.title, { size: 30, weight: 800 })}
 ${source ? t(540, 1040, source, { size: 22, weight: 600, color: C.muted, anchor: 'middle' }) : ''}

@@ -33,7 +33,7 @@ test('кнопки: другой заголовок, короче, опубли�
   assert.ok(tg.log.some((l) => l.m === 'editCaption' && l.caption.includes('Пока все спали')), 'заголовок сменился');
   assert.ok(tg.log.some((l) => l.m === 'editCaption' && l.caption.includes('Коротко')), 'сократил');
   const pub = tg.log.find((l) => l.m === 'photoId');
-  assert.equal(pub.chat, '@kriptafakty');
+  assert.equal(pub.chat, '@MONETIQO');
   assert.equal(state.drafts[id].status, 'published');
   assert.equal(state.offset, 4);
 });
@@ -43,13 +43,13 @@ test('молния публикуется сама и не повторяетс�
   const tg = fakeTg();
   const now = new Date('2026-12-04T10:00:00Z');
   await run(ctxFor(now, state, tg, []));
-  const pub = tg.log.find((l) => l.m === 'photo' && l.chat === '@kriptafakty');
+  const pub = tg.log.find((l) => l.m === 'photo' && l.chat === '@MONETIQO');
   assert.ok(pub, 'молния ушла в канал');
   assert.match(pub.caption, /6,8%/);
   assert.ok(state.alerts.solana);
   const tg2 = fakeTg();
   await run(ctxFor(new Date('2026-12-04T10:20:00Z'), state, tg2, []));
-  assert.ok(!tg2.log.some((l) => l.m === 'photo' && l.chat === '@kriptafakty' && /Solana/.test(l.caption || '')), 'повтора нет');
+  assert.ok(!tg2.log.some((l) => l.m === 'photo' && l.chat === '@MONETIQO' && /Solana/.test(l.caption || '')), 'повтора нет');
 });
 
 test('команды владельца и чужие сообщения', async () => {
@@ -81,7 +81,7 @@ test('опрос недели приходит на утверждение и п
   tg.updates.push({ update_id: 1, callback_query: { id: 'q', data: `p:${id}`, from: { id: 42 } } });
   await run(ctxFor(new Date('2026-12-05T09:10:00Z'), state, tg, []));
   const poll = tg.log.find((l) => l.m === 'poll');
-  assert.equal(poll.chat, '@kriptafakty');
+  assert.equal(poll.chat, '@MONETIQO');
   assert.equal(poll.options.length, 4);
 });
 

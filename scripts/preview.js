@@ -17,7 +17,7 @@ const headlines = [...parseRss(RSS, 'CoinDesk'), ...parseRss(RSS_RU, 'ForkLog')]
 const [story] = rankStories({ headlines, markets, now });
 const newsCard = newsFacts({ story, now }).card;
 newsCard.data.title = 'SEC одобрила первый спотовый ETF на Solana';
-const brand = { title: 'Крипто Факты', handle: '@kriptafakty' };
+const brand = { title: 'MONETIQO', handle: '@MONETIQO' };
 const sol = markets.find((c) => c.id === 'solana');
 const hype = markets.find((c) => c.id === 'hyperliquid');
 
