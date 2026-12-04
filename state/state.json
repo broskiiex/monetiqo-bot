@@ -1,0 +1,23 @@
+{
+ "offset": 0,
+ "slots": {},
+ "attempts": {},
+ "drafts": {},
+ "queue": [],
+ "used": {
+  "plain": [],
+  "scam": []
+ },
+ "recentMovers": [],
+ "alerts": {},
+ "ath": {},
+ "counters": {},
+ "lastAlertCheck": null,
+ "lastPlanDate": null,
+ "settings": {
+  "paused": false,
+  "auto": null,
+  "alerts": true
+ },
+ "nextId": 1
+}

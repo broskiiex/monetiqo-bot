@@ -1,0 +1,18 @@
+{
+  "name": "kriptafakty-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Бот канала «Крипто Факты» (@kriptafakty): пишет посты по свежим данным рынка и присылает их на утверждение.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "preview": "node scripts/preview.js"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

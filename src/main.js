@@ -1,0 +1,38 @@
+// Точка входа: запускается GitHub Actions каждые 5 минут.
+import { loadEnv, validateEnv } from './config.js';
+import { loadState, saveState } from './state.js';
+import { makeTelegram } from './telegram.js';
+import { makeLlm } from './llm.js';
+import { fetchMarkets, fetchCoinsByIds, fetchGlobal, fetchFearGreed, fetchHeadlines, fetchTrending } from './data.js';
+import { run } from './bot.js';
+
+const cfg = loadEnv();
+const missing = validateEnv(cfg);
+if (missing.length) {
+  console.error(`Не заданы секреты: ${missing.join(', ')}. Добавь их в Settings → Secrets and variables → Actions.`);
+  process.exit(1);
+}
+
+const state = loadState(cfg.statePath);
+try {
+  await run({
+    cfg,
+    state,
+    now: new Date(),
+    tg: makeTelegram(cfg.token),
+    llm: makeLlm(cfg),
+    fetchers: {
+      markets: () => fetchMarkets(cfg.coingeckoKey),
+      coinsByIds: (ids) => fetchCoinsByIds(ids, cfg.coingeckoKey),
+      global: () => fetchGlobal(cfg.coingeckoKey),
+      fng: () => fetchFearGreed(),
+      headlines: () => fetchHeadlines(),
+      trending: () => fetchTrending(cfg.coingeckoKey),
+    },
+  });
+} catch (e) {
+  console.error('Запуск упал:', e);
+  process.exitCode = 1;
+} finally {
+  saveState(cfg.statePath, state);
+}

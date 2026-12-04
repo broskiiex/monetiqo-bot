@@ -1,0 +1,323 @@
+// Картинки к постам. Рисуем вектором (SVG) в поле 1080×1080 и растеризуем в 2160×2160,
+// чтобы после сжатия Telegram текст и графики оставались резкими.
+import sharp from 'sharp';
+import { escapeXml as x } from './format.js';
+
+export const OUT_SIZE = 2160;
+const W = 1080;
+const H = 1080;
+
+const C = {
+  bg1: '#090C12',
+  bg2: '#121927',
+  panel: '#141B28',
+  panel2: '#1A2233',
+  stroke: '#243049',
+  text: '#F4F6FA',
+  muted: '#8D97AB',
+  gold: '#F5B300',
+  green: '#16C784',
+  red: '#EA3943',
+  grey: '#5B6578',
+};
+const FONT = "Inter, 'DejaVu Sans', sans-serif";
+
+export function trendColor(v) {
+  if (!Number.isFinite(v) || Math.abs(v) < 0.05) return C.grey;
+  return v > 0 ? C.green : C.red;
+}
+
+function t(xp, yp, str, { size = 32, weight = 400, color = C.text, anchor = 'start', spacing = 0, opacity = 1 } = {}) {
+  return `<text x="${xp}" y="${yp}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" letter-spacing="${spacing}" opacity="${opacity}">${x(str)}</text>`;
+}
+
+function frame(body, { glow = C.gold } = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="${C.bg2}"/><stop offset="1" stop-color="${C.bg1}"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="0.9" cy="0.05" r="0.75">
+    <stop offset="0" stop-color="${glow}" stop-opacity="0.16"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<rect width="${W}" height="${H}" fill="url(#glow)"/>
+${body}
+</svg>`;
+}
+
+function header(label, right = '', color = C.gold, icon = false) {
+  const iconW = icon ? 34 : 0;
+  const w = Math.round(label.length * 20.7 + 64 + iconW);
+  const textX = 60 + iconW + (w - iconW) / 2;
+  return `<rect x="60" y="56" width="${w}" height="56" rx="28" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-opacity="0.55" stroke-width="2"/>
+${icon ? bolt(88, 64, 0.92, color) : ''}
+${t(textX, 94, label, { size: 26, weight: 800, color, anchor: 'middle', spacing: 3 })}
+${right ? t(1020, 94, right, { size: 28, weight: 600, color: C.muted, anchor: 'end' }) : ''}`;
+}
+
+function footer(brand) {
+  return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
+${t(60, 1040, brand.title, { size: 30, weight: 800 })}
+${t(1020, 1040, brand.handle, { size: 28, weight: 600, color: C.muted, anchor: 'end' })}`;
+}
+
+// Линия с заливкой. values — массив цен.
+function chart(values, { x0, y0, w, h, color, id, dot = true, grid = true, markMax = false, strokeW = 6 }) {
+  const v = values.filter(Number.isFinite);
+  if (v.length < 2) return '';
+  const min = Math.min(...v);
+  const max = Math.max(...v);
+  const span = max - min || max * 0.01 || 1;
+  const pad = h * 0.08;
+  const px = (i) => x0 + (i / (v.length - 1)) * w;
+  const py = (val) => y0 + pad + (1 - (val - min) / span) * (h - pad * 2);
+  const pts = v.map((val, i) => `${px(i).toFixed(1)},${py(val).toFixed(1)}`);
+  const line = `M${pts.join(' L')}`;
+  const area = `${line} L${px(v.length - 1).toFixed(1)},${y0 + h} L${x0},${y0 + h} Z`;
+  let out = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="${color}" stop-opacity="0.38"/><stop offset="1" stop-color="${color}" stop-opacity="0"/>
+</linearGradient></defs>`;
+  if (grid) {
+    for (let k = 0; k <= 3; k++) {
+      const gy = y0 + (h / 3) * k;
+      out += `<line x1="${x0}" y1="${gy}" x2="${x0 + w}" y2="${gy}" stroke="${C.stroke}" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.7"/>`;
+    }
+  }
+  out += `<path d="${area}" fill="url(#${id})"/>`;
+  out += `<path d="${line}" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  if (markMax) {
+    const iMax = v.indexOf(max);
+    out += `<circle cx="${px(iMax)}" cy="${py(max)}" r="20" fill="${C.gold}" opacity="0.25"/><circle cx="${px(iMax)}" cy="${py(max)}" r="10" fill="${C.gold}"/>`;
+  }
+  if (dot) {
+    const lx = px(v.length - 1);
+    const ly = py(v[v.length - 1]);
+    out += `<circle cx="${lx}" cy="${ly}" r="22" fill="${color}" opacity="0.22"/><circle cx="${lx}" cy="${ly}" r="11" fill="${color}" stroke="${C.bg1}" stroke-width="4"/>`;
+  }
+  return out;
+}
+
+function pill(xp, yp, str, color, size = 30) {
+  const w = Math.round(str.length * size * 0.6 + 36);
+  const h = Math.round(size * 1.6);
+  return `<rect x="${xp}" y="${yp}" width="${w}" height="${h}" rx="${h / 2}" fill="${color}" fill-opacity="0.16"/>
+${t(xp + w / 2, yp + h / 2 + size * 0.36, str, { size, weight: 800, color, anchor: 'middle' })}`;
+}
+
+function bolt(xp, yp, s = 1, color = C.gold) {
+  const p = [[14, 0], [0, 26], [11, 26], [6, 44], [24, 16], [13, 16], [18, 0]]
+    .map(([a, b]) => `${xp + a * s},${yp + b * s}`)
+    .join(' ');
+  return `<polygon points="${p}" fill="${color}"/>`;
+}
+
+function wrap(text, maxChars) {
+  const words = String(text).split(/\s+/);
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    if (!cur) cur = w;
+    else if ((cur + ' ' + w).length <= maxChars) cur += ' ' + w;
+    else {
+      lines.push(cur);
+      cur = w;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+// ——— Карточки ———
+
+export function boardSvg(d, brand) {
+  const tw = 468;
+  const th = 226;
+  const gap = 24;
+  let tiles = '';
+  d.coins.slice(0, 6).forEach((c, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const tx = 60 + col * (tw + gap);
+    const ty = 140 + row * (th + gap);
+    const color = trendColor(c.change24);
+    tiles += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="28" fill="${C.panel}" stroke="${C.stroke}" stroke-width="2"/>`;
+    tiles += t(tx + 28, ty + 58, c.symbol, { size: 38, weight: 800 });
+    tiles += t(tx + 28, ty + 92, c.name, { size: 24, weight: 600, color: C.muted });
+    tiles += chart(c.spark || [], { x0: tx + 280, y0: ty + 26, w: 160, h: 78, color, id: `s${i}`, grid: false, dot: false, strokeW: 4 });
+    tiles += t(tx + 28, ty + 160, c.priceText, { size: 50, weight: 800 });
+    tiles += t(tx + 28, ty + 204, c.changeText, { size: 30, weight: 800, color });
+    tiles += t(tx + tw - 28, ty + 204, 'за 24 ч', { size: 22, weight: 600, color: C.muted, anchor: 'end' });
+  });
+  const capColor = trendColor(d.capChange);
+  const stats = `<rect x="60" y="880" width="960" height="86" rx="24" fill="${C.panel2}"/>
+${t(90, 935, 'Весь рынок', { size: 28, weight: 600, color: C.muted })}
+<text x="262" y="935" font-family="${FONT}" font-size="30" font-weight="800" fill="${C.text}">${x(d.capText)}<tspan fill="${capColor}" dx="16">${x(d.capChangeText)}</tspan></text>
+${t(990, 935, `Настроение ${d.fngText}`, { size: 28, weight: 700, color: C.text, anchor: 'end' })}`;
+  return frame(`${header('РЫНОК ЗА НОЧЬ', d.date)}${tiles}${stats}${footer(brand)}`);
+}
+
+export function heatmapSvg(d, brand) {
+  const tiles = d.tiles.slice(0, 30);
+  const color = (ch) => {
+    if (!Number.isFinite(ch) || Math.abs(ch) < 0.15) return { fill: C.panel2, op: 1 };
+    const k = Math.min(1, Math.abs(ch) / 8);
+    return { fill: ch > 0 ? C.green : C.red, op: 0.22 + 0.68 * k };
+  };
+  let out = '';
+  const top = 140;
+  // Первый ряд: две большие плитки
+  const bigW = (960 - 16) / 2;
+  tiles.slice(0, 2).forEach((c, i) => {
+    const tx = 60 + i * (bigW + 16);
+    const col = color(c.change24);
+    out += `<rect x="${tx}" y="${top}" width="${bigW}" height="210" rx="24" fill="${C.panel}"/>`;
+    out += `<rect x="${tx}" y="${top}" width="${bigW}" height="210" rx="24" fill="${col.fill}" fill-opacity="${col.op}"/>`;
+    out += t(tx + bigW / 2, top + 100, c.symbol, { size: 64, weight: 800, anchor: 'middle' });
+    out += t(tx + bigW / 2, top + 164, c.changeText, { size: 44, weight: 800, anchor: 'middle' });
+  });
+  const rest = tiles.slice(2);
+  const cols = 7;
+  const g = 12;
+  const sw = (960 - g * (cols - 1)) / cols;
+  const sh = 128;
+  rest.forEach((c, i) => {
+    const col = color(c.change24);
+    const tx = 60 + (i % cols) * (sw + g);
+    const ty = top + 210 + 16 + Math.floor(i / cols) * (sh + g);
+    out += `<rect x="${tx.toFixed(1)}" y="${ty}" width="${sw.toFixed(1)}" height="${sh}" rx="18" fill="${C.panel}"/>`;
+    out += `<rect x="${tx.toFixed(1)}" y="${ty}" width="${sw.toFixed(1)}" height="${sh}" rx="18" fill="${col.fill}" fill-opacity="${col.op}"/>`;
+    const sym = c.symbol.length > 6 ? c.symbol.slice(0, 6) : c.symbol;
+    out += t(tx + sw / 2, ty + 58, sym, { size: sym.length > 5 ? 21 : sym.length > 4 ? 25 : 30, weight: 800, anchor: 'middle' });
+    out += t(tx + sw / 2, ty + 98, c.changeText, { size: 23, weight: 700, anchor: 'middle' });
+  });
+  const legendY = 950;
+  const legend = `<circle cx="78" cy="${legendY - 10}" r="12" fill="${C.green}"/>
+${t(102, legendY, `Выросли: ${d.up}`, { size: 30, weight: 700 })}
+<circle cx="338" cy="${legendY - 10}" r="12" fill="${C.red}"/>
+${t(362, legendY, `Упали: ${d.down}`, { size: 30, weight: 700 })}
+${t(1020, legendY, 'Топ-30 монет · 24 часа', { size: 26, weight: 600, color: C.muted, anchor: 'end' })}`;
+  return frame(`${header('КАРТА РЫНКА', d.date)}${out}${legend}${footer(brand)}`);
+}
+
+export function alertSvg(d, brand) {
+  const color = trendColor(d.change1h);
+  const body = `${header('МОЛНИЯ', d.time || '', C.gold, true)}
+${t(60, 230, d.name, { size: 52, weight: 800 })}
+${t(60 + d.name.length * 31 + 20, 230, d.symbol, { size: 34, weight: 700, color: C.muted })}
+${t(60, 390, d.changeText, { size: 150, weight: 800, color })}
+${t(66, 478, 'за последний час', { size: 32, weight: 600, color: C.muted })}
+${t(1020, 330, d.priceText, { size: 56, weight: 800, anchor: 'end' })}
+${t(1020, 380, `за сутки ${d.change24Text}`, { size: 30, weight: 700, color: trendColor(d.change24), anchor: 'end' })}
+${chart(d.spark24 || [], { x0: 60, y0: 540, w: 960, h: 380, color, id: 'a1' })}
+${t(60, 950, 'График за 24 часа', { size: 24, weight: 600, color: C.muted })}`;
+  return frame(body + footer(brand), { glow: color });
+}
+
+export function athSvg(d, brand) {
+  const body = `${header('НОВЫЙ РЕКОРД', d.date, C.gold)}
+${t(60, 230, `${d.name} · ${d.symbol}`, { size: 48, weight: 800 })}
+${t(60, 370, d.priceText, { size: 130, weight: 800, color: C.gold })}
+${t(64, 428, 'исторический максимум цены', { size: 32, weight: 600, color: C.muted })}
+${t(1020, 428, `за неделю ${d.change7dText}`, { size: 32, weight: 800, color: trendColor(d.change7d), anchor: 'end' })}
+${chart(d.spark7d || [], { x0: 60, y0: 490, w: 960, h: 420, color: C.green, id: 'h1', markMax: true, dot: false })}
+${t(60, 950, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`;
+  return frame(body + footer(brand));
+}
+
+export function whySvg(d, brand) {
+  const color = trendColor(d.change24);
+  const body = `${header('ПОЧЕМУ ЭТО СЛУЧИЛОСЬ', d.date)}
+${t(60, 230, d.name, { size: 56, weight: 800 })}
+${t(60, 280, `${d.symbol} · №${d.rank} по капитализации`, { size: 30, weight: 600, color: C.muted })}
+${t(60, 440, d.changeText, { size: 150, weight: 800, color })}
+${t(66, 528, 'за сутки', { size: 32, weight: 600, color: C.muted })}
+${t(1020, 420, d.priceText, { size: 54, weight: 800, anchor: 'end' })}
+${t(1020, 470, `за неделю ${d.change7dText}`, { size: 30, weight: 700, color: trendColor(d.change7d), anchor: 'end' })}
+${chart(d.spark7d || [], { x0: 60, y0: 575, w: 960, h: 345, color, id: 'w1' })}
+${t(60, 958, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`;
+  return frame(body + footer(brand), { glow: color });
+}
+
+export function trendingSvg(d, brand) {
+  let rows = '';
+  d.items.slice(0, 7).forEach((it, i) => {
+    const y = 236 + i * 104;
+    const color = trendColor(it.change24);
+    rows += `<rect x="60" y="${y - 62}" width="960" height="88" rx="22" fill="${i % 2 ? C.panel : C.panel2}"/>`;
+    rows += `<circle cx="112" cy="${y - 18}" r="28" fill="${C.gold}" fill-opacity="${i < 3 ? 0.95 : 0.18}"/>`;
+    rows += t(112, y - 6, String(i + 1), { size: 30, weight: 800, color: i < 3 ? C.bg1 : C.gold, anchor: 'middle' });
+    rows += t(166, y - 6, it.symbol, { size: 36, weight: 800 });
+    rows += t(166 + Math.max(it.symbol.length, 3) * 24 + 24, y - 6, it.name.length > 20 ? it.name.slice(0, 19) + '…' : it.name, { size: 28, weight: 600, color: C.muted });
+    rows += t(1000, y - 6, it.changeText, { size: 34, weight: 800, color, anchor: 'end' });
+  });
+  const body = `${header('ЧТО СЕЙЧАС ИЩУТ', d.date, C.gold)}
+${t(60, 160, 'Самые популярные монеты в поиске CoinGecko', { size: 26, weight: 600, color: C.muted })}
+${rows}
+${t(1020, 960, 'Изменение цены за 24 часа', { size: 24, weight: 600, color: C.muted, anchor: 'end' })}`;
+  return frame(body + footer(brand));
+}
+
+export function weekSvg(d, brand) {
+  const color = trendColor(d.btcChange7);
+  let stats = '';
+  d.stats.slice(0, 3).forEach((s, i) => {
+    const sx = 60 + i * 328;
+    stats += `<rect x="${sx}" y="796" width="304" height="160" rx="24" fill="${C.panel}" stroke="${C.stroke}" stroke-width="2"/>`;
+    stats += t(sx + 26, 846, s.label, { size: 26, weight: 600, color: C.muted });
+    stats += t(sx + 26, 906, s.value, { size: s.value.length > 10 ? 34 : 42, weight: 800, color: s.color || C.text });
+    if (s.sub) stats += t(sx + 26, 940, s.sub, { size: 22, weight: 600, color: C.muted });
+  });
+  const body = `${header('НЕДЕЛЯ В ЦИФРАХ', d.range)}
+${t(60, 220, 'Биткоин за 7 дней', { size: 34, weight: 700, color: C.muted })}
+${t(60, 350, d.btcChange7Text, { size: 130, weight: 800, color })}
+${t(1020, 330, d.btcPriceText, { size: 54, weight: 800, anchor: 'end' })}
+${chart(d.spark7d || [], { x0: 60, y0: 400, w: 960, h: 360, color, id: 'k1' })}
+${stats}`;
+  return frame(body + footer(brand), { glow: color });
+}
+
+export function textSvg(d, brand) {
+  const accent = d.accent === 'red' ? C.red : C.gold;
+  let size = 78;
+  let lines = wrap(d.title, 19);
+  if (lines.length > 6) {
+    size = 64;
+    lines = wrap(d.title, 23);
+  }
+  const lh = Math.round(size * 1.18);
+  const blockH = lines.length * lh;
+  const startY = Math.max(380 + size * 0.85, 600 - blockH / 2 + size * 0.8);
+  const text = lines.map((l, i) => t(110, startY + i * lh, l, { size, weight: 800 })).join('');
+  const glyph = d.accent === 'red' ? '!' : '?';
+  const body = `${header(d.label, d.date || '', accent)}
+<circle cx="925" cy="245" r="92" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.45" stroke-width="4"/>
+${t(925, 290, glyph, { size: 128, weight: 800, color: accent, anchor: 'middle', opacity: 0.9 })}
+<rect x="60" y="${startY - size * 0.85}" width="12" height="${blockH}" rx="6" fill="${accent}"/>
+${text}
+${d.sub ? t(110, 900, d.sub, { size: 30, weight: 600, color: C.muted }) : ''}`;
+  return frame(body + footer(brand), { glow: accent });
+}
+
+const RENDER = {
+  board: boardSvg,
+  heatmap: heatmapSvg,
+  alert: alertSvg,
+  ath: athSvg,
+  why: whySvg,
+  trending: trendingSvg,
+  week: weekSvg,
+  text: textSvg,
+};
+
+export function cardSvg(card, brand) {
+  const fn = RENDER[card.type];
+  if (!fn) throw new Error(`Неизвестный тип картинки: ${card.type}`);
+  return fn(card.data, brand);
+}
+
+export async function renderCard(card, brand) {
+  const svg = cardSvg(card, brand);
+  return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
+}

@@ -1,0 +1,123 @@
+// Получение данных: CoinGecko (цены), alternative.me (индекс страха и жадности), RSS (заголовки новостей).
+
+const CG = 'https://api.coingecko.com/api/v3';
+
+export const RSS_FEEDS = [
+  { name: 'ForkLog', url: 'https://forklog.com/feed' },
+  { name: 'Cointelegraph', url: 'https://cointelegraph.com/rss' },
+  { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/' },
+  { name: 'Decrypt', url: 'https://decrypt.co/feed' },
+];
+
+async function getJson(url, headers = {}, tries = 3) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, { headers: { accept: 'application/json', ...headers }, signal: AbortSignal.timeout(20000) });
+      if (res.status === 429 || res.status >= 500) throw new Error(`HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+      return await res.json();
+    } catch (e) {
+      lastErr = e;
+      await new Promise((r) => setTimeout(r, 4000 * (i + 1)));
+    }
+  }
+  throw new Error(`Не удалось получить ${url}: ${lastErr?.message}`);
+}
+
+function cgHeaders(key) {
+  return key ? { 'x-cg-demo-api-key': key } : {};
+}
+
+export async function fetchMarkets(key) {
+  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d`;
+  return getJson(url, cgHeaders(key));
+}
+
+// Главные монеты, которых может не оказаться в топ-100 (например, TON)
+export async function fetchCoinsByIds(ids, key) {
+  if (!ids.length) return [];
+  const url = `${CG}/coins/markets?vs_currency=usd&ids=${ids.join(',')}&sparkline=true&price_change_percentage=1h,24h,7d`;
+  return getJson(url, cgHeaders(key));
+}
+
+// Монеты, которые сейчас чаще всего ищут на CoinGecko
+export async function fetchTrending(key) {
+  const j = await getJson(`${CG}/search/trending`, cgHeaders(key));
+  return (j.coins || []).map((c) => c.item);
+}
+
+export async function fetchGlobal(key) {
+  const j = await getJson(`${CG}/global`, cgHeaders(key));
+  return j.data;
+}
+
+export async function fetchFearGreed() {
+  const j = await getJson('https://api.alternative.me/fng/?limit=8');
+  return j.data; // [0] — сегодня, [7] — неделю назад
+}
+
+export function parseRss(xml, source) {
+  const items = [];
+  const blocks = xml.match(/<item[\s>][\s\S]*?<\/item>/g) || [];
+  for (const block of blocks) {
+    const pick = (tag) => {
+      const m = block.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`));
+      if (!m) return '';
+      return m[1]
+        .replace(/^<!\[CDATA\[/, '')
+        .replace(/\]\]>$/, '')
+        .replace(/<[^>]+>/g, '')
+        .replace(/&amp;/g, '&')
+        .replace(/&quot;/g, '"')
+        .replace(/&#039;|&#39;|&apos;/g, "'")
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&nbsp;/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+    const title = pick('title');
+    const date = Date.parse(pick('pubDate'));
+    if (title) items.push({ title, source, time: Number.isFinite(date) ? date : null });
+  }
+  return items;
+}
+
+export async function fetchHeadlines(maxAgeHours = 36, now = Date.now()) {
+  const all = [];
+  await Promise.all(
+    RSS_FEEDS.map(async (f) => {
+      try {
+        const res = await fetch(f.url, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'kriptafakty-bot/1.0' } });
+        if (!res.ok) return;
+        all.push(...parseRss(await res.text(), f.name));
+      } catch {
+        // Одна лента не открылась — не страшно, берём остальные
+      }
+    }),
+  );
+  return all
+    .filter((h) => !h.time || now - h.time <= maxAgeHours * 3600e3)
+    .sort((a, b) => (b.time || 0) - (a.time || 0));
+}
+
+const STABLE_SYMBOLS = new Set([
+  'usdt', 'usdc', 'dai', 'fdusd', 'tusd', 'usde', 'usds', 'pyusd', 'usdd', 'frax', 'busd', 'usd1', 'rlusd',
+  'usdtb', 'eurc', 'eurt', 'gusd', 'usdp', 'lusd', 'susd', 'bsc-usd', 'usdx', 'usd0', 'usdg', 'xaut', 'paxg',
+]);
+const WRAPPED_SYMBOLS = new Set([
+  'wbtc', 'weth', 'steth', 'wsteth', 'weeth', 'cbbtc', 'reth', 'wbeth', 'lbtc', 'solvbtc', 'jitosol', 'msol',
+  'bnsol', 'cbeth', 'ezeth', 'rseth', 'meth', 'wbnb', 'btcb', 'tbtc', 'susde', 'sdai', 'jupsol', 'hbtc',
+]);
+
+// Убираем стейблкоины и «обёрнутые» копии — они не интересны как движения рынка.
+export function isRegularCoin(c) {
+  const sym = String(c.symbol || '').toLowerCase();
+  const name = String(c.name || '');
+  if (STABLE_SYMBOLS.has(sym) || WRAPPED_SYMBOLS.has(sym)) return false;
+  if (/wrapped|staked|bridged|restaked|liquid staking/i.test(name)) return false;
+  const ch = c.price_change_percentage_24h;
+  if (Math.abs((c.current_price ?? 0) - 1) < 0.02 && Number.isFinite(ch) && Math.abs(ch) < 1) return false;
+  return true;
+}

@@ -1,0 +1,384 @@
+// Из сырых данных делаем «факты» для нейросети (уже отформатированные строки)
+// и данные для картинки. Нейросеть получает только эти строки — других цифр у неё нет.
+import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
+import { isRegularCoin } from './data.js';
+import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ } from './config.js';
+
+const RU_NAMES = {
+  bitcoin: 'Биткоин',
+  ethereum: 'Эфир',
+  solana: 'Solana',
+  binancecoin: 'Binance Coin',
+  ripple: 'Ripple',
+  'the-open-network': 'Toncoin',
+  dogecoin: 'Dogecoin',
+  cardano: 'Cardano',
+  tron: 'TRON',
+};
+
+export const coinName = (c) => RU_NAMES[c.id] || c.name;
+const sym = (c) => String(c.symbol || '').toUpperCase();
+const label = (c) => `${coinName(c)} (${sym(c)})`;
+const ch1h = (c) => c.price_change_percentage_1h_in_currency;
+const ch24 = (c) => c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h;
+const ch7d = (c) => c.price_change_percentage_7d_in_currency;
+export const spark7 = (c) => c.sparkline_in_7d?.price || [];
+export const spark24 = (c) => spark7(c).slice(-25);
+
+const FNG_RU = {
+  'Extreme Fear': 'сильный страх',
+  Fear: 'страх',
+  Neutral: 'нейтрально',
+  Greed: 'жадность',
+  'Extreme Greed': 'сильная жадность',
+};
+const fngLabel = (f) => FNG_RU[f?.value_classification] || 'нейтрально';
+
+function regular(markets, n = 100) {
+  return markets.filter(isRegularCoin).slice(0, n);
+}
+
+function best(list, fn, dir = 1) {
+  return [...list].filter((c) => Number.isFinite(fn(c))).sort((a, b) => dir * (fn(b) - fn(a)))[0];
+}
+
+function timeKyiv(date) {
+  return new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(date);
+}
+
+// ——— Рынок за ночь ———
+export function marketFacts({ markets, extra = [], global, fng, now = new Date() }) {
+  const byId = new Map([...markets, ...extra].map((c) => [c.id, c]));
+  const coins = KEY_COINS.map((id) => byId.get(id)).filter(Boolean);
+  for (const c of regular(markets)) {
+    if (coins.length >= 6) break;
+    if (!coins.includes(c)) coins.push(c);
+  }
+  const top = regular(markets);
+  const up = top.filter((c) => ch24(c) > 0).length;
+  const gainer = best(top, ch24, 1);
+  const loser = best(top, ch24, -1);
+  const capText = fmtBig(global.total_market_cap.usd);
+  const capCh = global.market_cap_change_percentage_24h_usd;
+  const fngNow = fng[0];
+
+  const facts = {
+    дата: ruDate(now),
+    'главные монеты': coins.map((c) => ({
+      монета: label(c),
+      цена: fmtPrice(c.current_price),
+      'за 24 часа': fmtPct(ch24(c)),
+      'за 7 дней': fmtPct(ch7d(c)),
+    })),
+    'весь крипторынок': { капитализация: capText, 'за 24 часа': fmtPct(capCh) },
+    'доля биткоина в рынке': fmtShare(global.market_cap_percentage.btc),
+    'индекс страха и жадности': `${fngNow.value} из 100 — ${fngLabel(fngNow)}`,
+    'монет из топ-100, которые выросли за сутки': `${up} из ${top.length}`,
+    'лидер роста топ-100': `${label(gainer)} ${fmtPct(ch24(gainer))} за 24 часа`,
+    'лидер падения топ-100': `${label(loser)} ${fmtPct(ch24(loser))} за 24 часа`,
+  };
+  const card = {
+    type: 'board',
+    data: {
+      date: ruDate(now),
+      coins: coins.map((c) => ({
+        symbol: sym(c),
+        name: coinName(c),
+        priceText: fmtPrice(c.current_price),
+        changeText: fmtPct(ch24(c)),
+        change24: ch24(c),
+        spark: spark24(c),
+      })),
+      capText,
+      capChangeText: fmtPct(capCh),
+      capChange: capCh,
+      fngText: `${fngNow.value}/100`,
+    },
+  };
+  return { facts, card, meta: {} };
+}
+
+// ——— Карта рынка ———
+export function heatmapFacts({ markets, now = new Date() }) {
+  const top = regular(markets, 30);
+  const up = top.filter((c) => ch24(c) > 0).length;
+  const gainer = best(top, ch24, 1);
+  const loser = best(top, ch24, -1);
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const facts = {
+    дата: ruDate(now),
+    'монет из топ-30, которые выросли за сутки': `${up} из ${top.length}`,
+    'монет из топ-30, которые упали за сутки': `${top.length - up} из ${top.length}`,
+    'биткоин за 24 часа': btc ? fmtPct(ch24(btc)) : '—',
+    'лучшая из топ-30': `${label(gainer)} ${fmtPct(ch24(gainer))}`,
+    'худшая из топ-30': `${label(loser)} ${fmtPct(ch24(loser))}`,
+  };
+  const card = {
+    type: 'heatmap',
+    data: {
+      date: ruDate(now),
+      tiles: top.map((c) => ({ symbol: sym(c), change24: ch24(c), changeText: fmtPct(ch24(c)) })),
+      up,
+      down: top.length - up,
+    },
+  };
+  return { facts, card, meta: {} };
+}
+
+// ——— Почему это случилось ———
+export function matchHeadlines(coin, headlines) {
+  const s = sym(coin);
+  const names = [coin.name, coinName(coin)].filter((n) => n && n.length > 2);
+  const re = new RegExp(`(^|[^\\p{L}\\d])(${[s, ...names].map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})([^\\p{L}\\d]|$)`, 'iu');
+  return headlines.filter((h) => re.test(h.title));
+}
+
+export function whyFacts({ markets, headlines = [], recentMovers = [], now = new Date() }) {
+  const recent = new Set(recentMovers.map((r) => r.id));
+  const candidates = regular(markets)
+    .filter((c) => Number.isFinite(ch24(c)) && !recent.has(c.id))
+    .sort((a, b) => Math.abs(ch24(b)) - Math.abs(ch24(a)))
+    .slice(0, 8);
+  if (!candidates.length) throw new Error('Нет монет для разбора');
+  let coin = candidates[0];
+  let matched = matchHeadlines(coin, headlines);
+  for (const c of candidates) {
+    const m = matchHeadlines(c, headlines);
+    if (m.length) {
+      coin = c;
+      matched = m;
+      break;
+    }
+  }
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const facts = {
+    монета: label(coin),
+    'место по капитализации': `№${coin.market_cap_rank}`,
+    'цена сейчас': fmtPrice(coin.current_price),
+    'за 24 часа': fmtPct(ch24(coin)),
+    'за 7 дней': fmtPct(ch7d(coin)),
+    'биткоин за 24 часа': btc ? fmtPct(ch24(btc)) : '—',
+  };
+  const card = {
+    type: 'why',
+    data: {
+      date: ruDate(now),
+      name: coinName(coin),
+      symbol: sym(coin),
+      rank: coin.market_cap_rank,
+      changeText: fmtPct(ch24(coin)),
+      change24: ch24(coin),
+      priceText: fmtPrice(coin.current_price),
+      change7dText: fmtPct(ch7d(coin)),
+      change7d: ch7d(coin),
+      spark7d: spark7(coin),
+    },
+  };
+  return {
+    facts,
+    card,
+    newsAboutCoin: matched.slice(0, 6).map((h) => `${h.title} (${h.source})`),
+    otherNews: headlines.filter((h) => !matched.includes(h)).slice(0, 8).map((h) => `${h.title} (${h.source})`),
+    meta: { mover: { id: coin.id, at: now.toISOString() } },
+  };
+}
+
+// ——— Что сейчас ищут ———
+export function trendingFacts({ trending, headlines = [], now = new Date() }) {
+  const items = trending.slice(0, 7).map((it) => {
+    const change = it.data?.price_change_percentage_24h?.usd;
+    return {
+      symbol: String(it.symbol || '').toUpperCase(),
+      name: it.name,
+      rank: it.market_cap_rank,
+      change24: change,
+      changeText: fmtPct(change),
+    };
+  });
+  if (!items.length) throw new Error('Пустой список трендов');
+  const facts = {
+    дата: ruDate(now),
+    'самые популярные монеты в поиске CoinGecko за сутки': items.map((it, i) => ({
+      место: `${i + 1}`,
+      монета: `${it.name} (${it.symbol})`,
+      'место по капитализации': it.rank ? `№${it.rank}` : 'нет данных',
+      'цена за 24 часа': it.changeText,
+    })),
+  };
+  const news = headlines
+    .filter((h) => items.some((it) => matchHeadlines({ symbol: it.symbol, name: it.name, id: '' }, [h]).length))
+    .slice(0, 6)
+    .map((h) => `${h.title} (${h.source})`);
+  return { facts, card: { type: 'trending', data: { date: ruDate(now), items } }, newsAboutCoin: news, meta: {} };
+}
+
+// ——— Неделя в цифрах ———
+export function weekFacts({ markets, fng, now = new Date() }) {
+  const top = regular(markets);
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const eth = markets.find((c) => c.id === 'ethereum');
+  const gainer = best(top, ch7d, 1);
+  const loser = best(top, ch7d, -1);
+  const up = top.filter((c) => ch7d(c) > 0).length;
+  const fNow = fng[0];
+  const fWeek = fng[Math.min(7, fng.length - 1)];
+  const weekAgo = new Date(now.getTime() - 6 * 864e5);
+  const range = `${ruDate(weekAgo)} — ${ruDate(now)}`;
+  const facts = {
+    период: range,
+    'биткоин за 7 дней': fmtPct(ch7d(btc)),
+    'цена биткоина сейчас': fmtPrice(btc.current_price),
+    'эфир за 7 дней': fmtPct(ch7d(eth)),
+    'лидер роста недели в топ-100': `${label(gainer)} ${fmtPct(ch7d(gainer))}`,
+    'лидер падения недели в топ-100': `${label(loser)} ${fmtPct(ch7d(loser))}`,
+    'монет из топ-100, которые выросли за неделю': `${up} из ${top.length}`,
+    'индекс страха и жадности неделю назад': `${fWeek.value} из 100 — ${fngLabel(fWeek)}`,
+    'индекс страха и жадности сейчас': `${fNow.value} из 100 — ${fngLabel(fNow)}`,
+  };
+  const card = {
+    type: 'week',
+    data: {
+      range,
+      btcChange7: ch7d(btc),
+      btcChange7Text: fmtPct(ch7d(btc)),
+      btcPriceText: fmtPrice(btc.current_price),
+      spark7d: spark7(btc),
+      stats: [
+        { label: 'Эфир за неделю', value: fmtPct(ch7d(eth)), color: ch7d(eth) >= 0 ? '#16C784' : '#EA3943' },
+        { label: 'Лидер недели', value: `${sym(gainer)} ${fmtPct(ch7d(gainer))}`, color: '#16C784' },
+        { label: 'Настроение', value: `${fWeek.value} → ${fNow.value}`, sub: fngLabel(fNow) },
+      ],
+    },
+  };
+  return { facts, card, meta: {} };
+}
+
+// ——— Молния: резкое движение за час ———
+export function detectAlert(markets, alertsState = {}, now = new Date()) {
+  const top = regular(markets, ALERT_RULES.topN);
+  const cooldown = ALERT_COIN_COOLDOWN_H * 3600e3;
+  let bestHit = null;
+  for (const c of top) {
+    const ch = ch1h(c);
+    if (!Number.isFinite(ch)) continue;
+    const limit = ALERT_RULES[c.id] ?? ALERT_RULES.other;
+    if (Math.abs(ch) < limit) continue;
+    const last = alertsState[c.id];
+    if (last && now.getTime() - Date.parse(last) < cooldown) continue;
+    const score = Math.abs(ch) / limit;
+    if (!bestHit || score > bestHit.score) bestHit = { coin: c, score };
+  }
+  return bestHit?.coin || null;
+}
+
+export function alertFacts({ coin, markets, now = new Date() }) {
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const facts = {
+    монета: label(coin),
+    'изменение за последний час': fmtPct(ch1h(coin)),
+    'изменение за 24 часа': fmtPct(ch24(coin)),
+    'цена сейчас': fmtPrice(coin.current_price),
+    'место по капитализации': `№${coin.market_cap_rank}`,
+  };
+  if (coin.id !== 'bitcoin' && btc) facts['биткоин за этот час'] = fmtPct(ch1h(btc));
+  const card = {
+    type: 'alert',
+    data: {
+      name: coinName(coin),
+      symbol: sym(coin),
+      change1h: ch1h(coin),
+      changeText: fmtPct(ch1h(coin)),
+      change24: ch24(coin),
+      change24Text: fmtPct(ch24(coin)),
+      priceText: fmtPrice(coin.current_price),
+      spark24: [...spark24(coin).slice(0, -1), coin.current_price],
+      time: timeKyiv(now),
+    },
+  };
+  return { facts, card, meta: { alert: { id: coin.id, at: now.toISOString() } } };
+}
+
+// ——— Новый рекорд (исторический максимум) ———
+export function detectAth(markets, athState = {}, now = new Date()) {
+  for (const c of regular(markets, ATH_TOP_N)) {
+    if (!c.ath_date || !Number.isFinite(c.ath_change_percentage)) continue;
+    const age = now.getTime() - Date.parse(c.ath_date);
+    if (age < 0 || age > 3 * 3600e3) continue;
+    if (c.ath_change_percentage < -1) continue;
+    const last = athState[c.id];
+    if (last && now.getTime() - Date.parse(last) < 24 * 3600e3) continue;
+    return c;
+  }
+  return null;
+}
+
+export function athFacts({ coin, now = new Date() }) {
+  const facts = {
+    монета: label(coin),
+    'новый исторический максимум цены': fmtPrice(coin.ath),
+    'цена сейчас': fmtPrice(coin.current_price),
+    'за 24 часа': fmtPct(ch24(coin)),
+    'за 7 дней': fmtPct(ch7d(coin)),
+    'место по капитализации': `№${coin.market_cap_rank}`,
+  };
+  const card = {
+    type: 'ath',
+    data: {
+      date: ruDate(now),
+      name: coinName(coin),
+      symbol: sym(coin),
+      priceText: fmtPrice(coin.ath),
+      change7d: ch7d(coin),
+      change7dText: fmtPct(ch7d(coin)),
+      spark7d: [...spark7(coin), coin.current_price],
+    },
+  };
+  return { facts, card, meta: { ath: { id: coin.id, at: now.toISOString() } } };
+}
+
+// ——— Вечные темы ———
+export function topicFacts({ topic, rubric, now = new Date() }) {
+  const isScam = rubric === 'scam';
+  return {
+    facts: { тема: topic },
+    card: {
+      type: 'text',
+      data: {
+        label: isScam ? 'КАК РАЗВОДЯТ' : 'ПРОСТЫМИ СЛОВАМИ',
+        title: topic,
+        accent: isScam ? 'red' : 'gold',
+        date: ruDate(now),
+        sub: isScam ? 'Сохрани, чтобы не попасться' : 'Объясняем без сложных слов',
+      },
+    },
+    meta: {},
+  };
+}
+
+// ——— Опрос недели ———
+function roundStep(p) {
+  if (p >= 20000) return 1000;
+  if (p >= 2000) return 100;
+  if (p >= 200) return 10;
+  return 1;
+}
+
+export function pollFacts({ markets }) {
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const p = btc.current_price;
+  const step = roundStep(p);
+  const lo = Math.round((p * 0.95) / step) * step;
+  const hi = Math.round((p * 1.05) / step) * step;
+  return {
+    poll: {
+      question: `Где будет биткоин в следующее воскресенье? Сейчас ${fmtPrice(p)}`,
+      options: [
+        `Ниже ${groupInt(lo)} $`,
+        `От ${groupInt(lo)} до ${groupInt(hi)} $`,
+        `Выше ${groupInt(hi)} $`,
+        'Не угадываю, смотрю результаты 👀',
+      ],
+    },
+    meta: {},
+  };
+}
