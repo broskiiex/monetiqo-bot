@@ -424,27 +424,35 @@ ${t(60, 945, d.periodText, { size: 24, weight: 600, color: C.muted })}`;
 // ——— Неделя впереди ———
 export function calendarSvg(d, brand) {
   let out = `${header('НЕДЕЛЯ ВПЕРЕДИ', d.date)}
-${t(60, 170, 'События, которые могут качнуть рынок · время киевское', { size: 26, weight: 600, color: C.muted })}`;
+${t(60, 170, 'События, которые могут качнуть рынок', { size: 26, weight: 600, color: C.muted })}`;
   const rows = d.rows.slice(0, 4);
-  const rh = 136;
+  const rh = 150;
   rows.forEach((r, i) => {
-    const y = 206 + i * (rh + 18);
-    const accent = r.today ? C.gold : C.stroke;
-    out += `<rect x="60" y="${y}" width="960" height="${rh}" rx="26" fill="${r.today ? C.panel2 : C.panel}" stroke="${accent}" stroke-width="${r.today ? 3 : 2}"/>`;
-    out += t(96, y + 52, r.today ? 'СЕГОДНЯ' : r.day, { size: 26, weight: 800, color: C.gold, spacing: 1 });
-    out += t(96, y + 108, r.time, { size: 50, weight: 800 });
-    const title = r.title.length > 30 ? wrap(r.title, 30)[0] + '…' : r.title;
-    out += t(330, y + 60, title, { size: 36, weight: 800 });
-    if (r.sub) out += t(330, y + 104, r.sub, { size: 26, weight: 600, color: C.muted });
+    const y = 200 + i * (rh + 16);
+    out += `<rect x="60" y="${y}" width="960" height="${rh}" rx="26" fill="${r.today ? C.panel2 : C.panel}" stroke="${r.today ? C.gold : C.stroke}" stroke-width="${r.today ? 3 : 2}"/>`;
+    const [wd, ...rest] = String(r.day).split(', ');
+    out += t(100, y + 62, r.today ? 'СЕГОДНЯ' : wd, { size: r.today ? 26 : 40, weight: 800, color: C.gold, spacing: 1 });
+    if (!r.today) out += t(100, y + 106, rest.join(', '), { size: 28, weight: 700, color: C.muted });
+    const title = r.title.length > 30 ? `${wrap(r.title, 30)[0]}…` : r.title;
+    out += t(290, y + 56, title, { size: 36, weight: 800 });
+    // Время сразу для трёх городов; если там уже следующий день — помечаем
+    let x = 290;
+    for (const z of r.times || []) {
+      out += t(x, y + 108, z.time, { size: 34, weight: 800, color: z.nextDay ? C.muted : C.text });
+      out += t(x + 112, y + 108, `${z.name}${z.nextDay ? '*' : ''}`, { size: 24, weight: 600, color: C.muted });
+      x += 112 + z.name.length * 14 + 40;
+    }
   });
+  const nightNote = rows.some((r) => (r.times || []).some((z) => z.nextDay));
   if (!rows.length) out += t(60, 300, 'Крупных событий по ставке и инфляции нет', { size: 40, weight: 800 });
+  else if (nightNote) out += t(60, 200 + rows.length * (rh + 16) + 34, '* уже следующий день', { size: 24, weight: 600, color: C.muted });
   if (d.halving) {
     const top = 838;
     out += t(60, top + 40, d.halving.text, { size: 34, weight: 800 });
     out += `<rect x="60" y="${top + 66}" width="960" height="24" rx="12" fill="${C.panel2}"/>`;
     out += `<rect x="60" y="${top + 66}" width="${(960 * Math.max(0.01, Math.min(1, d.halving.progress))).toFixed(1)}" height="24" rx="12" fill="${C.gold}"/>`;
   }
-  return frame(out + footer(brand));
+  return frame(out + footer(brand, 'Источники: ФРС, BLS, mempool.space'));
 }
 
 const RENDER = {

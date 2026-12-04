@@ -15,6 +15,14 @@ export const SLOTS = [
   { rubric: 'heatmap', time: '21:00', days: ALL },
 ];
 
+// Аудитория — всё СНГ: время событий в постах пишем сразу для трёх городов.
+// Астана живёт по UTC+5, как Ташкент (Asia/Tashkent — без перехода на летнее время).
+export const AUDIENCE_ZONES = [
+  { name: 'Киев', tz: 'Europe/Kyiv' },
+  { name: 'Москва', tz: 'Europe/Moscow' },
+  { name: 'Астана', tz: 'Asia/Tashkent' },
+];
+
 // Утренний план владельцу и недельный разбор канала (воскресенье)
 export const PLAN_TIME = '07:40';
 export const REPORT_TIME = '20:30';

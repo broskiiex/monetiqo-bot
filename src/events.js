@@ -1,8 +1,8 @@
 // Календарь событий, которые двигают крипту. Даты официальные:
 // ФРС — federalreserve.gov (пересмотренный график на 2027 от 12.11.2026), инфляция CPI — bls.gov.
-// Время в источниках — по Нью-Йорку; бот сам пересчитывает его в киевское с учётом перехода на летнее время.
+// Время в источниках — по Нью-Йорку; бот сам пересчитывает его для Киева, Москвы и Астаны с учётом летнего времени.
 // Когда список закончится, бот предупредит владельца — нужно будет дописать даты на следующий год.
-import { TZ } from './config.js';
+import { TZ, AUDIENCE_ZONES } from './config.js';
 
 // Решение по ставке объявляют во второй день заседания в 14:00 по Нью-Йорку
 const FOMC_DECISIONS = [
@@ -39,6 +39,26 @@ export function zonedToUtc(date, time, tz) {
 const kyivTime = (d) => new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(d);
 const kyivDay = (d) => new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(d);
 const kyivDate = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(d);
+const zoneDate = (d, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(d);
+const zoneTime = (d, tz) => new Intl.DateTimeFormat('ru-RU', { timeZone: tz, hour: '2-digit', minute: '2-digit' }).format(d);
+const zoneWeekday = (d, tz) => new Intl.DateTimeFormat('ru-RU', { timeZone: tz, weekday: 'long' }).format(d);
+const ACC = { среда: 'среду', пятница: 'пятницу', суббота: 'субботу' };
+
+// Время события для всего СНГ. Если в каком-то городе уже другой день — так и пишем.
+export function audienceTimes(at) {
+  const base = zoneDate(at, AUDIENCE_ZONES[0].tz);
+  return AUDIENCE_ZONES.map((z) => {
+    const other = zoneDate(at, z.tz) !== base;
+    const wd = zoneWeekday(at, z.tz);
+    return { name: z.name, time: zoneTime(at, z.tz), nextDay: other ? wd : null, nightOf: other ? `в ночь на ${ACC[wd] || wd}` : null };
+  });
+}
+
+export function timesText(at) {
+  return audienceTimes(at)
+    .map((x) => `${x.time} по ${x.name === 'Киев' ? 'Киеву' : x.name === 'Москва' ? 'Москве' : x.name === 'Астана' ? 'Астане' : x.name}${x.nightOf ? ` (${x.nightOf})` : ''}`)
+    .join(', ');
+}
 
 export function allEvents() {
   const ev = [];
@@ -54,7 +74,7 @@ export function allEvents() {
   return ev.sort((a, b) => a.at - b.at);
 }
 
-// События от сейчас до конца окна (по умолчанию 7 дней), с киевским временем
+// События от сейчас до конца окна (по умолчанию 7 дней). whenText — по Киеву (для владельца), allText — для постов на всё СНГ
 export function upcomingEvents(now = new Date(), days = 7) {
   const end = now.getTime() + days * 864e5;
   const today = kyivDate(now);
@@ -65,6 +85,8 @@ export function upcomingEvents(now = new Date(), days = 7) {
       const tomorrow = kyivDate(new Date(now.getTime() + 864e5)) === kyivDate(e.at);
       return {
         ...e,
+        times: audienceTimes(e.at),
+        allText: `${isToday ? 'сегодня' : tomorrow ? 'завтра' : kyivDay(e.at)}: ${timesText(e.at)}`,
         timeKyiv: kyivTime(e.at),
         dayKyiv: kyivDay(e.at),
         isToday,

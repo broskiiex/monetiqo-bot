@@ -51,6 +51,7 @@ test('календарь: время по Киеву с учётом перех�
   const ev = upcomingEvents(new Date('2026-12-07T08:00:00Z'), 7);
   assert.deepEqual(ev.map((e) => e.kind), ['fomc', 'cpi']);
   assert.match(ev[0].whenText, /9 декабря в 21:00/);
+  assert.equal(ev[0].allText, 'среда, 9 декабря: 21:00 по Киеву, 22:00 по Москве, 00:00 по Астане (в ночь на четверг)', 'время для всего СНГ');
   const today = upcomingEvents(new Date('2026-12-09T08:00:00Z'), 7)[0];
   assert.equal(today.whenText, 'сегодня в 21:00');
   assert.ok(allEvents().some((e) => e.kind === 'fomc-strategy' && e.date === '2027-10-27'), 'октябрьское заседание 2027 — без решения');

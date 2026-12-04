@@ -355,9 +355,9 @@ export function calendarFacts({ events, chain, now = new Date() }) {
   if (!events.length && !h) throw new Error('на неделе нет событий');
   const facts = {
     сегодня: ruDate(now),
-    'события на ближайшие 7 дней (время киевское)': events.map((e) => ({ событие: e.title, когда: e.whenText, 'почему важно': EVENT_WHY[e.kind] })),
+    'события на ближайшие 7 дней (время для Киева, Москвы и Астаны)': events.map((e) => ({ событие: e.title, когда: e.allText, 'почему важно': EVENT_WHY[e.kind] })),
   };
-  if (!events.length) facts['события на ближайшие 7 дней (время киевское)'] = 'крупных событий по ставке и инфляции нет';
+  if (!events.length) facts['события на ближайшие 7 дней (время для Киева, Москвы и Астаны)'] = 'крупных событий по ставке и инфляции нет';
   if (h) facts['до халвинга биткоина'] = `${groupInt(h.blocksLeft)} блоков, примерно ${h.days} ${plural(h.days, 'день', 'дня', 'дней')}`;
   const short = (d) => new Intl.DateTimeFormat('ru-RU', { timeZone: TZ, weekday: 'short', day: 'numeric', month: 'short' }).format(d).replace('.', '').toUpperCase();
   const today = events.find((e) => e.isToday);
@@ -368,7 +368,7 @@ export function calendarFacts({ events, chain, now = new Date() }) {
       type: 'calendar',
       data: {
         date: ruDate(now),
-        rows: events.slice(0, 4).map((e) => ({ day: short(e.at), time: e.timeKyiv, title: e.card, sub: EVENT_WHY[e.kind], today: e.isToday })),
+        rows: events.slice(0, 4).map((e) => ({ day: short(e.at), times: e.times, title: e.card, sub: EVENT_WHY[e.kind], today: e.isToday })),
         halving: h ? { days: h.days, progress: 1 - h.blocksLeft / 210000, text: `До халвинга биткоина ≈ ${h.days} ${plural(h.days, 'день', 'дня', 'дней')}` } : null,
       },
     },
