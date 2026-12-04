@@ -17,7 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      # Берём самую свежую версию ветки на момент старта, а не ту, что была при постановке в очередь:
+      # иначе запуск, долго ждавший в очереди, работал бы со старым state.json
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -53,6 +57,7 @@ jobs:
           git add state/state.json
           if ! git diff --cached --quiet; then
             git commit -q -m "state"
-            git pull -q --rebase origin "${GITHUB_REF_NAME}" || true
+            # при споре за state.json побеждает этот запуск — он начинал с самой свежей версии
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" || { git rebase --abort; git pull -q --no-rebase -X ours origin "${GITHUB_REF_NAME}"; }
             git push -q
           fi
