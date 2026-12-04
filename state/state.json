@@ -205,23 +205,25 @@
   }
  ],
  "alerts": {
-  "bitcoin": "2026-12-04T19:45:06.252Z"
+  "bitcoin": "2026-12-04T19:45:06.252Z",
+  "ethereum": "2026-12-04T23:06:38.883Z"
  },
  "ath": {
   "bitway": "2026-12-04T20:15:24.229Z"
  },
  "counters": {
-  "2026-12-04:ath": 1
+  "2026-12-04:ath": 1,
+  "2026-12-05:alert": 1
  },
- "lastAlertCheck": "2026-12-04T22:51:10.714Z",
+ "lastAlertCheck": "2026-12-04T23:06:38.883Z",
  "lastPlanDate": null,
  "newsUsed": [],
  "lastEndings": [
-  "punch",
   "question",
   "more",
   "wish",
-  "vote"
+  "vote",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -233,7 +235,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 9,
+ "nextId": 10,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -262,6 +264,31 @@
    "reactions": 0,
    "votes": 1,
    "pollId": "5231388484287076613"
+  },
+  "7": {
+   "rubric": "alert",
+   "kind": "text",
+   "title": "−6,6% по эфиру всего за один час",
+   "hookType": "number",
+   "ending": "punch",
+   "at": "2026-12-04T23:06:38.883Z",
+   "hour": 1,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "ethereum",
+   "coinSymbol": "ETH",
+   "price": 1389.58,
+   "memory": {
+    "kind": "coin",
+    "key": "ethereum",
+    "tokens": [
+     "ethereum"
+    ],
+    "entities": [
+     "ethereum"
+    ]
+   },
+   "gist": "Эфир срезало на 6,6% всего за шестьдесят минут, укатив цену к 1 390 $. За сутки накопилось уже 14,6% падения, и монета сейчас летит вниз бодрее первой криптовалюты: биткоин за этот же час просел на 4,3%. Пока третья монета рынка просто решила обновить дно без лишних предупреждений."
   }
  },
  "polls": {
@@ -314,6 +341,11 @@
    "rubric": "why",
    "at": "2026-12-04T21:10:53.006Z",
    "title": "Почему Sky упал"
+  },
+  {
+   "rubric": "alert",
+   "at": "2026-12-04T23:06:38.883Z",
+   "title": "Молния: Эфир (ETH) −6,6% за час"
   }
  ],
  "plan": {
