@@ -2,6 +2,7 @@
 // и данные для картинки. Нейросеть получает только эти строки — других цифр у неё нет.
 import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
+import { fngColor as fngColorHex } from './cards.js';
 import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ } from './config.js';
 
 const RU_NAMES = {
@@ -33,6 +34,7 @@ const FNG_RU = {
   'Extreme Greed': 'сильная жадность',
 };
 const fngLabel = (f) => FNG_RU[f?.value_classification] || 'нейтрально';
+const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function regular(markets, n = 100) {
   return markets.filter(isRegularCoin).slice(0, n);
@@ -92,7 +94,8 @@ export function marketFacts({ markets, extra = [], global, fng, now = new Date()
       capText,
       capChangeText: fmtPct(capCh),
       capChange: capCh,
-      fngText: `${fngNow.value}/100`,
+      fngValue: Number(fngNow.value),
+      fngWord: capitalize(fngLabel(fngNow)),
     },
   };
   return { facts, card, meta: {} };
@@ -245,8 +248,8 @@ export function weekFacts({ markets, fng, now = new Date() }) {
       spark7d: spark7(btc),
       stats: [
         { label: 'Эфир за неделю', value: fmtPct(ch7d(eth)), color: ch7d(eth) >= 0 ? '#16C784' : '#EA3943' },
-        { label: 'Лидер недели', value: `${sym(gainer)} ${fmtPct(ch7d(gainer))}`, color: '#16C784' },
-        { label: 'Настроение', value: `${fWeek.value} → ${fNow.value}`, sub: fngLabel(fNow) },
+        { label: 'Лидер недели', value: fmtPct(ch7d(gainer)), color: '#16C784', sub: `${coinName(gainer)} (${sym(gainer)})`.slice(0, 22) },
+        { label: 'Настроение рынка', value: capitalize(fngLabel(fNow)), color: fngColorHex(fNow.value), sub: `неделю назад: ${fngLabel(fWeek)}` },
       ],
     },
   };
