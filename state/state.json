@@ -207,24 +207,25 @@
  "alerts": {
   "bitcoin": "2026-12-04T19:45:06.252Z",
   "ethereum": "2026-12-04T23:06:38.883Z",
-  "dogecoin": "2026-12-04T23:20:57.528Z"
+  "dogecoin": "2026-12-04T23:20:57.528Z",
+  "bitcoin-cash": "2026-12-04T23:36:47.406Z"
  },
  "ath": {
   "bitway": "2026-12-04T20:15:24.229Z"
  },
  "counters": {
   "2026-12-04:ath": 1,
-  "2026-12-05:alert": 2
+  "2026-12-05:alert": 3
  },
- "lastAlertCheck": "2026-12-04T23:20:57.528Z",
+ "lastAlertCheck": "2026-12-04T23:36:47.406Z",
  "lastPlanDate": null,
  "newsUsed": [],
  "lastEndings": [
-  "more",
   "wish",
   "vote",
   "punch",
-  "punch"
+  "punch",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -236,7 +237,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 11,
+ "nextId": 12,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -315,6 +316,32 @@
     ]
    },
    "gist": "Dogecoin спикировал на 10,3% всего за час и сейчас торгуется по 0,0466 $. За сутки монета с тринадцатого места по капитализации просела уже на 17,9%. Биткоин за этот же отрезок потерял 4,3%, так что собачий мем опять решил обогнать рынок по скорости падения."
+  },
+  "9": {
+   "rubric": "alert",
+   "kind": "text",
+   "title": "8,9% смыло за час в Bitcoin Cash",
+   "hookType": "number",
+   "ending": "vote",
+   "at": "2026-12-04T23:36:47.406Z",
+   "hour": 1,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin-cash",
+   "coinSymbol": "BCH",
+   "price": 172,
+   "memory": {
+    "kind": "coin",
+    "key": "bitcoin-cash",
+    "tokens": [
+     "bitcoin",
+     "cash"
+    ],
+    "entities": [
+     "bitcoin-cash"
+    ]
+   },
+   "gist": "Bitcoin Cash потерял 8,9% за один только час и сполз до 172,00 $. Монету из топ-25 просто срезало свечой вниз, причём вдвое резче самого битка, который за это же время просел на 4,3%. За сутки накопился уже минус 17,3%. ⚡️ — обычный переносной душ, 🪓 — режут без наркоза"
   }
  },
  "polls": {
@@ -377,6 +404,11 @@
    "rubric": "alert",
    "at": "2026-12-04T23:20:57.528Z",
    "title": "Молния: Dogecoin (DOGE) −10,3% за час"
+  },
+  {
+   "rubric": "alert",
+   "at": "2026-12-04T23:36:47.406Z",
+   "title": "Молния: Bitcoin Cash (BCH) −8,9% за час"
   }
  ],
  "plan": {
