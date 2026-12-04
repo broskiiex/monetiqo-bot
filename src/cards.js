@@ -33,7 +33,7 @@ function t(xp, yp, str, { size = 32, weight = 400, color = C.text, anchor = 'sta
 
 // Фон однотонный, без градиентов: Telegram пережимает плавные градиенты в заметные «ступеньки».
 function frame(body, { glow = C.gold } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
 <rect width="${W}" height="${H}" fill="${C.bg1}"/>
 <rect x="0" y="0" width="${W}" height="10" fill="${glow}"/>
 ${body}
@@ -233,56 +233,109 @@ export function squarify(items, x, y, w, h) {
   return out;
 }
 
-function heatFill(ch) {
-  if (!Number.isFinite(ch) || Math.abs(ch) < 0.1) return { fill: '#2A3140', op: 1 };
-  const k = Math.min(1, Math.abs(ch) / 7);
-  return { fill: ch > 0 ? C.green : C.red, op: 0.38 + 0.62 * k };
+// Цвет плитки как у TradingView: около нуля — графит, дальше темнее-ярче по мере роста или падения
+const HEAT = {
+  zero: [58, 62, 74],
+  red: [[1.5, [142, 36, 48]], [5, [242, 54, 69]]],
+  green: [[1.5, [11, 107, 85]], [5, [18, 184, 134]]],
+};
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+const hex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+export function heatFill(ch) {
+  if (!Number.isFinite(ch)) return hex(HEAT.zero);
+  const stops = ch >= 0 ? HEAT.green : HEAT.red;
+  const a = Math.abs(ch);
+  if (a <= stops[0][0]) return hex(mix(HEAT.zero, stops[0][1], a / stops[0][0]));
+  if (a >= stops[1][0]) return hex(stops[1][1]);
+  return hex(mix(stops[0][1], stops[1][1], (a - stops[0][0]) / (stops[1][0] - stops[0][0])));
 }
 
-// Плитки монет: символ, цена, изменение. Чем больше плитка — тем крупнее текст.
-function treemapSvg(tiles, x0, y0, w, h, { power = 0.55, gap = 6 } = {}) {
+// Плитки монет в стиле Coin360/TradingView: прямые углы, тонкие швы, логотип, символ, изменение и цена.
+// Чем больше плитка — тем крупнее всё внутри; в мелких остаётся только символ.
+function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
   const items = tiles.filter((tl) => tl.mcap > 0).map((tl) => ({ ...tl, value: tl.mcap ** power }));
-  let out = '';
+  let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#05070B"/>`;
   for (const tl of squarify(items, x0, y0, w, h)) {
     const x = tl.x + gap / 2;
     const y = tl.y + gap / 2;
     const tw = tl.w - gap;
     const th = tl.h - gap;
-    if (tw < 8 || th < 8) continue;
-    const col = heatFill(tl.change24);
-    const r = Math.min(16, tw / 6, th / 6);
-    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${r.toFixed(1)}" fill="${C.bg1}"/>`;
-    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${r.toFixed(1)}" fill="${col.fill}" fill-opacity="${col.op.toFixed(2)}"/>`;
+    if (tw < 6 || th < 6) continue;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" fill="${heatFill(tl.change24)}"/>`;
+    if (tw < 30 || th < 22) continue;
     const sym = tl.symbol.length > 6 ? tl.symbol.slice(0, 6) : tl.symbol;
-    const symSize = Math.max(12, Math.min(104, tw / (sym.length * 0.66 + 0.5), th * 0.3));
-    if (tw < 34 || th < 26) continue;
-    const small = symSize * 0.52;
-    const lines = [{ text: sym, size: symSize, weight: 800 }];
-    const price = tl.priceText || '';
+    let symSize = Math.max(11, Math.min(96, (tw * 0.86) / (sym.length * 0.64 + 0.2), th * 0.26));
+    const small = Math.max(10, symSize * 0.5);
+    const fits = (txt, size) => txt.length * size * 0.58 <= tw - 12;
+    const blocks = [];
+    // Логотип: в крупной плитке — над символом, в средней — слева от символа, в мелкой — без него
+    const logoSize = Math.min(symSize * 1.15, 120);
+    const symW = sym.length * symSize * 0.68;
+    const stacked = tl.logo && tw >= 200 && th >= symSize * 3.6;
+    let inline = !stacked && tl.logo && symSize >= 18 ? symSize * 0.82 : 0;
+    if (inline && symW + inline * 1.25 > tw - 14) {
+      // символ чуть мельче, чтобы логотип влез рядом
+      const k = (tw - 14) / (symW + inline * 1.25);
+      if (k >= 0.72) {
+        symSize *= k;
+        inline *= k;
+      } else inline = 0;
+    }
+    if (stacked) blocks.push({ kind: 'logo', h: logoSize, gapAfter: symSize * 0.28 });
+    blocks.push({ kind: 'text', text: sym, size: symSize, weight: 800, gapAfter: symSize * 0.12, logo: inline });
     const pct = tl.changeText || '';
-    const fits = (txt, size) => txt.length * size * 0.58 <= tw - 10;
-    if (th >= symSize * 2.75 && price && fits(price, small)) lines.push({ text: price, size: small, weight: 700, opacity: 0.92 });
-    if (th >= symSize * 1.75 && fits(pct, small)) lines.push({ text: pct, size: small, weight: 700, opacity: 0.92 });
-    const gapLine = symSize * 0.18;
-    const total = lines.reduce((a, l) => a + l.size, 0) + gapLine * (lines.length - 1);
-    let cy = y + th / 2 - total / 2;
-    for (const l of lines) {
-      cy += l.size;
-      out += t(x + tw / 2, cy - l.size * 0.12, l.text, { size: Number(l.size.toFixed(1)), weight: l.weight, anchor: 'middle', opacity: l.opacity });
-      cy += gapLine;
+    if (th >= symSize * 1.9 && fits(pct, small * 1.15)) blocks.push({ kind: 'text', text: pct, size: small * 1.15, weight: 800, gapAfter: small * 0.18 });
+    const price = tl.priceText || '';
+    if (th >= symSize * 2.6 && price && fits(price, small * 0.9)) blocks.push({ kind: 'text', text: price, size: small * 0.9, weight: 600, opacity: 0.78, gapAfter: 0 });
+    // если лого не помещается вместе с текстом — убираем лого
+    const totalOf = (bl) => bl.reduce((acc, b, i) => acc + b.h + (i < bl.length - 1 ? b.gapAfter : 0), 0);
+    for (const b of blocks) if (b.kind === 'text') b.h = b.size;
+    let list = blocks;
+    if (totalOf(list) > th - 14) list = list.filter((b) => b.kind !== 'logo');
+    while (list.length > 1 && totalOf(list) > th - 10) list = list.slice(0, -1);
+    let cy = y + th / 2 - totalOf(list) / 2;
+    const cx = x + tw / 2;
+    for (const b of list) {
+      if (b.kind === 'logo') {
+        out += `<image x="${(cx - b.h / 2).toFixed(1)}" y="${cy.toFixed(1)}" width="${b.h.toFixed(1)}" height="${b.h.toFixed(1)}" href="${tl.logo}" xlink:href="${tl.logo}"/>`;
+      } else if (b.logo) {
+        // логотип и символ одной строкой, вместе по центру
+        const lw = b.logo;
+        const textW = b.text.length * b.size * 0.66;
+        const left = cx - (lw + lw * 0.25 + textW) / 2;
+        out += `<image x="${left.toFixed(1)}" y="${(cy + (b.size - lw) / 2).toFixed(1)}" width="${lw.toFixed(1)}" height="${lw.toFixed(1)}" href="${tl.logo}" xlink:href="${tl.logo}"/>`;
+        out += t(left + lw * 1.25, cy + b.size * 0.8, b.text, { size: Number(b.size.toFixed(1)), weight: b.weight, opacity: b.opacity ?? 1 });
+      } else {
+        out += t(cx, cy + b.size * 0.8, b.text, { size: Number(b.size.toFixed(1)), weight: b.weight, anchor: 'middle', opacity: b.opacity ?? 1 });
+      }
+      cy += b.h + b.gapAfter;
     }
   }
   return out;
 }
 
+// Шкала цвета под картой: от −5% до +5%
+function heatScale(x0, y, w) {
+  const steps = 11;
+  const sw = w / steps;
+  let out = '';
+  for (let i = 0; i < steps; i++) {
+    const v = -5 + i;
+    out += `<rect x="${(x0 + i * sw).toFixed(1)}" y="${y}" width="${(sw - 2).toFixed(1)}" height="26" fill="${heatFill(v)}"/>`;
+  }
+  out += t(x0, y + 54, '−5%', { size: 20, weight: 600, color: C.muted });
+  out += t(x0 + w / 2, y + 54, '0', { size: 20, weight: 600, color: C.muted, anchor: 'middle' });
+  out += t(x0 + w - 2, y + 54, '+5%', { size: 20, weight: 600, color: C.muted, anchor: 'end' });
+  return out;
+}
+
 export function heatmapSvg(d, brand) {
-  const map = treemapSvg(d.tiles.slice(0, 30), 60, 132, 960, 790);
-  const legendY = 958;
-  const legend = `<circle cx="78" cy="${legendY - 10}" r="12" fill="${C.green}"/>
-${t(102, legendY, `Выросли: ${d.up}`, { size: 30, weight: 700 })}
-<circle cx="338" cy="${legendY - 10}" r="12" fill="${C.red}"/>
-${t(362, legendY, `Упали: ${d.down}`, { size: 30, weight: 700 })}
-${t(1020, legendY, 'Топ-30 · размер = капитализация', { size: 24, weight: 600, color: C.muted, anchor: 'end' })}`;
+  const map = treemapSvg(d.tiles.slice(0, 30), 40, 128, 1000, 790);
+  const y = 950;
+  const legend = `${t(40, y, `Выросли ${d.up}`, { size: 28, weight: 800, color: C.green })}
+${t(222, y, `Упали ${d.down}`, { size: 28, weight: 800, color: C.red })}
+${t(380, y, 'за сутки · топ-30', { size: 22, weight: 600, color: C.muted })}
+${heatScale(740, y - 30, 300)}`;
   return frame(`${header('ИТОГИ ДНЯ', d.date)}${map}${legend}${footer(brand)}`);
 }
 
@@ -602,10 +655,42 @@ ${t(1000, 94, d.date, { size: 28, weight: 600, color: C.text, anchor: 'end' })}
   const lic = LICENSE_RU[photo.license] || String(photo.license || '').toUpperCase();
   const who = String(photo.creator || '').replace(/[<>&]/g, '').slice(0, 28);
   const credit = `Фото: ${who ? `${who}, ` : ''}${lic}${photo.provider ? ` · ${photo.provider}` : ''}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
 ${body}
 ${footer(brand, credit.slice(0, 56))}
 </svg>`;
+}
+
+// Логотипы монет для плиток: CoinGecko отдаёт ссылку на картинку, встраиваем её прямо в SVG.
+// Не скачался логотип — плитка просто без него.
+const logoCache = new Map();
+function logoData(url) {
+  if (!url) return Promise.resolve(null);
+  if (!logoCache.has(url)) {
+    logoCache.set(
+      url,
+      (async () => {
+        try {
+          const res = await fetch(url, { headers: { 'user-agent': 'monetiqo-bot/1.0' }, signal: AbortSignal.timeout(8000) });
+          if (!res.ok) return null;
+          const png = await sharp(Buffer.from(await res.arrayBuffer()))
+            .resize(128, 128, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+            .png()
+            .toBuffer();
+          return `data:image/png;base64,${png.toString('base64')}`;
+        } catch {
+          return null;
+        }
+      })(),
+    );
+  }
+  return logoCache.get(url);
+}
+export async function withLogos(card) {
+  const tiles = card.data?.tiles;
+  if (!tiles?.some((tl) => tl.image && !tl.logo)) return card;
+  const logos = await Promise.all(tiles.map((tl) => (tl.logo ? tl.logo : logoData(tl.image))));
+  return { ...card, data: { ...card.data, tiles: tiles.map((tl, i) => ({ ...tl, logo: logos[i] })) } };
 }
 
 export async function renderCard(card, brand) {
@@ -623,6 +708,6 @@ export async function renderCard(card, brand) {
       // фото битое — рисуем обычную карточку
     }
   }
-  const svg = cardSvg(card, brand);
+  const svg = cardSvg(await withLogos(card), brand);
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }
