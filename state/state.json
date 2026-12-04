@@ -1,5 +1,5 @@
 {
- "offset": 542303717,
+ "offset": 542303719,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done"
@@ -168,7 +168,11 @@
  ],
  "settings": {
   "paused": false,
-  "auto": null,
+  "auto": [
+   "alert",
+   "ath",
+   "news"
+  ],
   "alerts": true,
   "replies": true
  },
@@ -199,7 +203,7 @@
    "at": "2026-12-04T20:54:28.068Z",
    "hour": 22,
    "reactions": 0,
-   "votes": 0,
+   "votes": 1,
    "pollId": "5231388484287076613"
   }
  },
@@ -218,7 +222,14 @@
    "price": 48265,
    "resolveDate": "2026-12-11",
    "pollId": "5231388484287076613",
-   "at": "2026-12-04T20:54:28.068Z"
+   "at": "2026-12-04T20:54:28.068Z",
+   "counts": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "total": 1
   }
  },
  "history": [
