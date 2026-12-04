@@ -4,7 +4,7 @@ import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
 import { fngColor as fngColorHex } from './cards.js';
 import { storyLines, storyMark } from './news.js';
-import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ } from './config.js';
+import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ, kyivNow } from './config.js';
 
 const RU_NAMES = {
   bitcoin: 'Биткоин',
@@ -19,11 +19,12 @@ const RU_NAMES = {
 };
 
 export const coinName = (c) => RU_NAMES[c.id] || c.name;
-const sym = (c) => String(c.symbol || '').toUpperCase();
-const label = (c) => `${coinName(c)} (${sym(c)})`;
-const ch1h = (c) => c.price_change_percentage_1h_in_currency;
-const ch24 = (c) => c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h;
-const ch7d = (c) => c.price_change_percentage_7d_in_currency;
+export const sym = (c) => String(c.symbol || '').toUpperCase();
+export const label = (c) => `${coinName(c)} (${sym(c)})`;
+export const ch1h = (c) => c.price_change_percentage_1h_in_currency;
+export const ch24 = (c) => c.price_change_percentage_24h_in_currency ?? c.price_change_percentage_24h;
+export const ch7d = (c) => c.price_change_percentage_7d_in_currency;
+export const ch1y = (c) => c.price_change_percentage_1y_in_currency;
 export const spark7 = (c) => c.sparkline_in_7d?.price || [];
 export const spark24 = (c) => spark7(c).slice(-25);
 
@@ -34,14 +35,14 @@ const FNG_RU = {
   Greed: 'жадность',
   'Extreme Greed': 'сильная жадность',
 };
-const fngLabel = (f) => FNG_RU[f?.value_classification] || 'нейтрально';
-const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const fngLabel = (f) => FNG_RU[f?.value_classification] || 'нейтрально';
+export const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-function regular(markets, n = 100) {
+export function regular(markets, n = 100) {
   return markets.filter(isRegularCoin).slice(0, n);
 }
 
-function best(list, fn, dir = 1) {
+export function best(list, fn, dir = 1) {
   return [...list].filter((c) => Number.isFinite(fn(c))).sort((a, b) => dir * (fn(b) - fn(a)))[0];
 }
 
@@ -367,22 +368,21 @@ function roundStep(p) {
   return 1;
 }
 
-export function pollFacts({ markets }) {
+// Прогноз на неделю вперёд: итоги бот подведёт сам, ответом на этот опрос
+export function pollFacts({ markets, now = new Date() }) {
   const btc = markets.find((c) => c.id === 'bitcoin');
   const p = btc.current_price;
   const step = roundStep(p);
   const lo = Math.round((p * 0.95) / step) * step;
   const hi = Math.round((p * 1.05) / step) * step;
+  // Суббота → итоги в воскресенье через 8 дней, в другие дни — ровно через неделю
+  const sat = kyivNow(now).weekday === 6;
+  const resolve = new Date(now.getTime() + (sat ? 8 : 7) * 864e5);
+  const question = `Где будет биткоин ${sat ? 'в воскресенье' : 'через неделю'}, ${ruDate(resolve)}? Сейчас ${fmtPrice(p)}`;
+  const options = [`Ниже ${groupInt(lo)} $`, `От ${groupInt(lo)} до ${groupInt(hi)} $`, `Выше ${groupInt(hi)} $`, 'Не угадываю, смотрю результаты 👀'];
   return {
-    poll: {
-      question: `Где будет биткоин в следующее воскресенье? Сейчас ${fmtPrice(p)}`,
-      options: [
-        `Ниже ${groupInt(lo)} $`,
-        `От ${groupInt(lo)} до ${groupInt(hi)} $`,
-        `Выше ${groupInt(hi)} $`,
-        'Не угадываю, смотрю результаты 👀',
-      ],
-    },
+    poll: { question, options },
+    pollMeta: { kind: 'predict', question, options, lo, hi, price: p, resolveDate: new Intl.DateTimeFormat('en-CA', { timeZone: TZ }).format(resolve) },
     meta: {},
   };
 }

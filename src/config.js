@@ -2,21 +2,38 @@
 export const TZ = 'Europe/Kyiv';
 
 // days: 0 — воскресенье, 1 — понедельник … 6 — суббота
+// flex — свободные слоты: что в них выйдет, каждое утро решает «мозг» бота (brain.js)
+const ALL = [0, 1, 2, 3, 4, 5, 6];
 export const SLOTS = [
-  { rubric: 'market', time: '08:00', days: [0, 1, 2, 3, 4, 5, 6] },
-  { rubric: 'news', time: '10:30', days: [0, 1, 2, 3, 4, 5, 6] },
+  { rubric: 'market', time: '08:00', days: ALL },
+  { rubric: 'news', time: '10:30', days: ALL },
   { rubric: 'poll', time: '11:00', days: [6] },
   { rubric: 'week', time: '12:00', days: [0] },
-  { rubric: 'plain', time: '13:00', days: [0, 1, 2, 3, 4, 5, 6] },
-  { rubric: 'news', time: '15:30', days: [0, 1, 2, 3, 4, 5, 6], key: 'news2' },
-  { rubric: 'why', time: '18:00', days: [1, 3, 5] },
-  { rubric: 'trending', time: '18:00', days: [2, 6] },
-  { rubric: 'scam', time: '18:00', days: [4] },
-  { rubric: 'heatmap', time: '21:00', days: [0, 1, 2, 3, 4, 5, 6] },
+  { rubric: 'flex', time: '13:00', days: ALL, key: 'flex1', group: 'learn' },
+  { rubric: 'news', time: '15:30', days: ALL, key: 'news2' },
+  { rubric: 'flex', time: '18:00', days: ALL, key: 'flex2', group: 'market' },
+  { rubric: 'heatmap', time: '21:00', days: ALL },
 ];
 
-// Утренний план владельцу
+// Утренний план владельцу и недельный разбор канала (воскресенье)
 export const PLAN_TIME = '07:40';
+export const REPORT_TIME = '20:30';
+
+// ——— Мозг: из чего выбирает свободные слоты ———
+// learn — «понять крипту» (лёгкое, днём), market — «рынок и истории» (вечером)
+export const GROUPS = {
+  learn: ['slang', 'plain', 'scam', 'quiz', 'vote', 'answer', 'idea', 'result'],
+  market: ['why', 'trending', 'number', 'ifbought', 'followup', 'calendar', 'best'],
+};
+// Базовая ценность рубрики; дальше её двигают поводы, реакции подписчиков и то, как давно рубрика выходила
+export const BASE_SCORE = {
+  slang: 1.0, plain: 0.85, scam: 0.75, quiz: 0.9, vote: 0.7, answer: 1.7, idea: 1.3,
+  why: 0.9, trending: 0.6, number: 0.9, ifbought: 0.8, followup: 2.0, calendar: 1.8, result: 3.0, best: 2.4,
+};
+// Не чаще, чем столько раз за 7 дней
+export const WEEKLY_CAP = { quiz: 2, vote: 1, ifbought: 2, trending: 2, scam: 2, number: 3, calendar: 3, best: 1 };
+// Ответы в комментариях на «что такое …»
+export const GROUP_REPLIES_PER_DAY = 30;
 
 // Сколько минут после времени слота ещё можно сделать пост (если запуск опоздал).
 export const SLOT_WINDOW_MIN = 300;
@@ -58,6 +75,18 @@ export const RUBRIC_NAMES = {
   poll: 'Опрос недели',
   alert: 'Молния',
   ath: 'Новый рекорд',
+  slang: 'Словарь криптана',
+  quiz: 'Проверь себя',
+  number: 'Цифра дня',
+  ifbought: 'Если бы купил год назад',
+  followup: 'Что было дальше',
+  calendar: 'Неделя впереди',
+  answer: 'Ответ подписчику',
+  idea: 'Разбор',
+  vote: 'О чём написать',
+  result: 'Итоги прогноза',
+  best: 'Лучшее за неделю',
+  flex: 'На выбор бота',
 };
 
 export function loadEnv(env = process.env) {
@@ -77,6 +106,8 @@ export function loadEnv(env = process.env) {
     anthropicKey: env.ANTHROPIC_API_KEY || '',
     claudeModel: env.CLAUDE_MODEL || '',
     coingeckoKey: env.COINGECKO_KEY || '',
+    // Группа обсуждений канала (необязательно: бот сам узнает её по первому комментарию)
+    groupId: env.TG_GROUP_ID ? Number(env.TG_GROUP_ID) : null,
     autoPublish: auto,
     statePath: env.STATE_PATH || 'state/state.json',
   };
@@ -138,7 +169,7 @@ export function dueSlot(state, date = new Date(), slots = SLOTS) {
     if (now.minutes < start || now.minutes >= start + SLOT_WINDOW_MIN) continue;
     const key = `${now.date}:${slot.key || slot.rubric}`;
     if (state.slots?.[key]) continue;
-    return { rubric: slot.rubric, slotKey: key, source: 'schedule' };
+    return { rubric: slot.rubric, slotKey: key, source: 'schedule', flex: slot.rubric === 'flex' ? slot.key : undefined, group: slot.group };
   }
   return null;
 }

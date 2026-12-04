@@ -1,4 +1,5 @@
-// Получение данных: CoinGecko (цены), alternative.me (индекс страха и жадности), RSS (заголовки новостей).
+// Получение данных: CoinGecko (цены), alternative.me (индекс страха и жадности), mempool.space (сеть биткоина),
+// RSS (заголовки новостей).
 
 const CG = 'https://api.coingecko.com/api/v3';
 
@@ -33,14 +34,14 @@ function cgHeaders(key) {
 }
 
 export async function fetchMarkets(key) {
-  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d`;
+  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
   return getJson(url, cgHeaders(key));
 }
 
 // Главные монеты, которых может не оказаться в топ-100 (например, TON)
 export async function fetchCoinsByIds(ids, key) {
   if (!ids.length) return [];
-  const url = `${CG}/coins/markets?vs_currency=usd&ids=${ids.join(',')}&sparkline=true&price_change_percentage=1h,24h,7d`;
+  const url = `${CG}/coins/markets?vs_currency=usd&ids=${ids.join(',')}&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
   return getJson(url, cgHeaders(key));
 }
 
@@ -53,6 +54,21 @@ export async function fetchTrending(key) {
 export async function fetchGlobal(key) {
   const j = await getJson(`${CG}/global`, cgHeaders(key));
   return j.data;
+}
+
+// Цена монеты по дням за год — для рубрики «Если бы купил год назад»
+export async function fetchChart(id, key, days = 365) {
+  const j = await getJson(`${CG}/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}&interval=daily`, cgHeaders(key));
+  return (j.prices || []).map(([t, p]) => ({ t, p })).filter((x) => Number.isFinite(x.p));
+}
+
+// Сеть биткоина: высота блока (для отсчёта до халвинга) и комиссии
+export async function fetchChain() {
+  const [heightRes, fees] = await Promise.all([
+    fetch('https://mempool.space/api/blocks/tip/height', { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : null)),
+    getJson('https://mempool.space/api/v1/fees/recommended', {}, 2).catch(() => null),
+  ]);
+  return { height: Number(heightRes), fees };
 }
 
 export async function fetchFearGreed() {
@@ -114,6 +130,8 @@ const WRAPPED_SYMBOLS = new Set([
   'wbtc', 'weth', 'steth', 'wsteth', 'weeth', 'cbbtc', 'reth', 'wbeth', 'lbtc', 'solvbtc', 'jitosol', 'msol',
   'bnsol', 'cbeth', 'ezeth', 'rseth', 'meth', 'wbnb', 'btcb', 'tbtc', 'susde', 'sdai', 'jupsol', 'hbtc',
 ]);
+
+export const isStableCoin = (c) => STABLE_SYMBOLS.has(String(c.symbol || '').toLowerCase()) && !['xaut', 'paxg'].includes(String(c.symbol || '').toLowerCase());
 
 // Убираем стейблкоины и «обёрнутые» копии — они не интересны как движения рынка.
 export function isRegularCoin(c) {

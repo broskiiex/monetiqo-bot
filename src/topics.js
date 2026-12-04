@@ -66,7 +66,7 @@ export const SCAM_TOPICS = [
   'Подарки и «редкие» NFT в Telegram, которые оказываются подделкой',
 ];
 
-export function pickTopic(list, used = []) {
+export function pickTopic(list, used = [], rnd = Math.random) {
   const usedSet = new Set(used);
   let free = list.map((_, i) => i).filter((i) => !usedSet.has(i));
   let reset = false;
@@ -74,6 +74,6 @@ export function pickTopic(list, used = []) {
     free = list.map((_, i) => i);
     reset = true;
   }
-  const idx = free[Math.floor(Math.random() * free.length)];
+  const idx = free[Math.floor(rnd() * free.length)];
   return { idx, topic: list[idx], reset };
 }

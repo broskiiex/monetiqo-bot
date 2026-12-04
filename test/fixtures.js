@@ -69,6 +69,7 @@ const COINS = [
 
 export function makeMarkets({ now = new Date('2026-12-04T06:10:00Z'), seed = 7, alertCoin = 'solana', alert1h = -6.8, athCoin = 'hyperliquid' } = {}) {
   const r = rng(seed);
+  const r2 = rng(seed + 100); // отдельный генератор для полей, добавленных позже: старые значения не сдвигаются
   const list = [];
   for (let i = 0; i < 100; i++) {
     const base = COINS[i] || [`coin-${i}`, `c${i}`, `Coin ${i}`, 0.5 + r() * 40];
@@ -95,6 +96,9 @@ export function makeMarkets({ now = new Date('2026-12-04T06:10:00Z'), seed = 7, 
     };
     const spark = [...bridge(p7, p24, 144), ...bridge(p24, p1, 23), p1, price];
     const ath = id === athCoin ? price * 1.001 : price * (1.2 + r());
+    const gap = id === athCoin ? -0.1 : id === 'bitcoin' ? -8.4 : stable ? -0.5 : i < 10 ? -10 - r2() * 30 : -25 - r2() * 72;
+    const ch1y = stable ? 0.1 : id === 'bitcoin' ? 41.3 : (r2() - 0.35) * 160;
+    const supply = id === 'bitcoin' ? 19_958_312 : Math.round((5e9 / price) * (1 + r2() * 4));
     list.push({
       id,
       symbol,
@@ -105,8 +109,12 @@ export function makeMarkets({ now = new Date('2026-12-04T06:10:00Z'), seed = 7, 
       price_change_percentage_24h_in_currency: ch24,
       price_change_percentage_24h: ch24,
       price_change_percentage_7d_in_currency: ch7,
-      ath,
-      ath_change_percentage: id === athCoin ? -0.1 : -30,
+      ath: id === athCoin ? ath : price / (1 + gap / 100),
+      ath_change_percentage: gap,
+      price_change_percentage_1y_in_currency: ch1y,
+      circulating_supply: supply,
+      max_supply: id === 'bitcoin' ? 21_000_000 : null,
+      market_cap: stable ? (symbol === 'usdt' ? 186e9 : symbol === 'usdc' ? 78e9 : 12e9) : supply * price,
       ath_date: id === athCoin ? new Date(now.getTime() - 40 * 60e3).toISOString() : '2024-12-17T00:00:00.000Z',
       sparkline_in_7d: { price: spark },
     });
@@ -116,6 +124,7 @@ export function makeMarkets({ now = new Date('2026-12-04T06:10:00Z'), seed = 7, 
 
 export const GLOBAL = {
   total_market_cap: { usd: 3.214e12 },
+  total_volume: { usd: 142.6e9 },
   market_cap_change_percentage_24h_usd: 1.23,
   market_cap_percentage: { btc: 57.31 },
 };
@@ -153,3 +162,19 @@ export const RSS_RU = `<?xml version="1.0"?><rss><channel>
 <item><title>SEC одобрила первый спотовый Solana-ETF</title><description>Комиссия по ценным бумагам США одобрила спотовый биржевой фонд на Solana. Торги начнутся на следующей неделе.</description><pubDate>Fri, 04 Dec 2026 04:20:00 GMT</pubDate></item>
 <item><title>Хакеры вывели средства из DeFi-протокола на Ethereum</title><description>Злоумышленник воспользовался уязвимостью в протоколе кредитования.</description><pubDate>Fri, 04 Dec 2026 05:45:00 GMT</pubDate></item>
 </channel></rss>`;
+
+// Цена по дням за год (для «Если бы купил год назад»)
+export function makeChart({ now = new Date('2026-12-04T06:10:00Z'), from = 160, to = 231.6, seed = 3 } = {}) {
+  const r = rng(seed);
+  const out = [];
+  let noise = 0;
+  for (let i = 0; i <= 365; i++) {
+    const f = i / 365;
+    noise = noise * 0.93 + (r() - 0.5) * 0.06;
+    const dip = -0.38 * Math.exp(-((f - 0.45) ** 2) / 0.01);
+    out.push({ t: now.getTime() - (365 - i) * 864e5, p: (from + (to - from) * f) * (1 + noise + dip) });
+  }
+  return out;
+}
+
+export const CHAIN = { height: 976_800, fees: { fastestFee: 6, halfHourFee: 4, hourFee: 3 } };

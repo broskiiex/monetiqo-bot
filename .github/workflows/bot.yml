@@ -41,6 +41,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
+          TG_GROUP_ID: ${{ secrets.TG_GROUP_ID }}
           AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
         run: node src/main.js
 

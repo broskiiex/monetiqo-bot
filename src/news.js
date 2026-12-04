@@ -20,9 +20,10 @@ const TOPICS = [
 
 const RU_COIN = {
   bitcoin: /биткоин|биткойн/i,
-  ethereum: /эфир(иум)?\b|эфириум/i,
+  // \b в JS не видит границу кириллического слова — используем (?!\p{L})
+  ethereum: /эфир(иум|иума|а|у|ом)?(?!\p{L})/iu,
   solana: /солан/i,
-  ripple: /\bрипл|\bXRP\b/i,
+  ripple: /(?<!\p{L})рипл|\bXRP\b/iu,
   dogecoin: /догикоин|dogecoin/i,
   'the-open-network': /\bTON\b|тонкоин|toncoin/i,
   cardano: /кардано/i,

@@ -1,0 +1,120 @@
+// Отдельные кусочки: словарь, календарь, викторины, цифры дня, вопросы подписчиков.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { GLOSSARY, askedTerm, findTerm, slangQuiz, contextTerms, pickTerm } from '../src/glossary.js';
+import { zonedToUtc, upcomingEvents, halvingInfo, allEvents } from '../src/events.js';
+import { marketContext, numberCandidates, ifboughtFacts, marketQuiz, liveTie, voteContent } from '../src/facts-live.js';
+import { looksLikeQuestion } from '../src/community.js';
+import { checkBody } from '../src/quality.js';
+import { emptyState, normalizeState, pruneState } from '../src/state.js';
+import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart } from './fixtures.js';
+
+test('словарь: ответы короткие, id уникальные, слова находятся в живой речи', () => {
+  assert.ok(GLOSSARY.length >= 120, `слов: ${GLOSSARY.length}`);
+  assert.equal(new Set(GLOSSARY.map((e) => e.id)).size, GLOSSARY.length);
+  for (const e of GLOSSARY) {
+    assert.ok(e.short.length <= 100, `${e.id}: вариант викторины длиннее 100`);
+    assert.ok(e.def.length >= 40 && e.example.length > 5, e.id);
+  }
+  const cases = {
+    'что такое памп?': 'pump', 'Что значит ректнуло': 'rekt', 'кто такие киты': 'whale', 'объясни FOMO': 'fomo',
+    'ликвидация — это что?': 'liquidation', 'шо за доминация': 'dominance', 'что такое сид фраза': 'seed',
+    'а что такое капа': 'mcap', 'что значит х100': 'iksy', 'что такое мост': 'bridge', 'что значит "на хаях"': 'highs',
+  };
+  for (const [q, id] of Object.entries(cases)) assert.equal(askedTerm(q)?.id, id, q);
+  assert.equal(askedTerm('что такое биткоин'), null, 'слова нет в словаре — молчим');
+  assert.equal(findTerm('проценты капают каждый день'), null, '«капают» — не капитализация');
+  assert.equal(findTerm('блокчейн хранит всё')?.id, 'blockchain', 'длинное совпадение важнее «блок»');
+});
+
+test('словарь: викторина корректна, слово подбирается к рынку', () => {
+  for (let i = 0; i < 30; i++) {
+    const e = GLOSSARY[i * 4 % GLOSSARY.length];
+    const q = slangQuiz(e, Math.random);
+    assert.equal(q.options.length, 4);
+    assert.equal(new Set(q.options).size, 4, `${e.id}: варианты не повторяются`);
+    assert.equal(q.options[q.correct], e.short);
+    assert.ok(q.explanation.length <= 200);
+  }
+  const ctx = contextTerms({ btc24: -6.2, btc24Text: '−6,2%', fng: 18, topics: ['hack'], events: [] });
+  const pick = pickTerm({ context: ctx, used: ['liquidation'] });
+  assert.equal(pick.entry.id, 'proliv', 'первое неиспользованное слово к падению');
+  assert.match(pick.why, /−6,2%/);
+});
+
+test('календарь: время по Киеву с учётом перехода на летнее время', () => {
+  const kyiv = (d) => new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit' }).format(d);
+  assert.equal(kyiv(zonedToUtc('2026-12-09', '14:00', 'America/New_York')), '21:00');
+  // 17 марта 2027: в США уже летнее время, в Украине ещё нет
+  assert.equal(kyiv(zonedToUtc('2027-03-17', '14:00', 'America/New_York')), '20:00');
+  assert.equal(kyiv(zonedToUtc('2027-04-13', '08:30', 'America/New_York')), '15:30');
+  const ev = upcomingEvents(new Date('2026-12-07T08:00:00Z'), 7);
+  assert.deepEqual(ev.map((e) => e.kind), ['fomc', 'cpi']);
+  assert.match(ev[0].whenText, /9 декабря в 21:00/);
+  const today = upcomingEvents(new Date('2026-12-09T08:00:00Z'), 7)[0];
+  assert.equal(today.whenText, 'сегодня в 21:00');
+  assert.ok(allEvents().some((e) => e.kind === 'fomc-strategy' && e.date === '2027-10-27'), 'октябрьское заседание 2027 — без решения');
+  const h = halvingInfo(976_800, new Date('2026-12-04T00:00:00Z'));
+  assert.equal(h.blocksLeft, 73_200);
+  assert.equal(h.days, 508);
+});
+
+test('цифра дня, если бы купил и живые привязки берут цифры только из данных', () => {
+  const now = new Date('2026-12-04T06:10:00Z');
+  const markets = makeMarkets({ now });
+  const mc = marketContext({ markets, global: GLOBAL, fng: FNG, chain: CHAIN, now });
+  const list = numberCandidates(mc, {}, now);
+  assert.ok(list.length >= 6);
+  assert.ok(list.every((c, i) => i === 0 || list[i - 1].score >= c.score));
+  const used = numberCandidates(mc, { [list[0].key]: now.toISOString() }, now);
+  assert.ok(!used.some((c) => c.key === list[0].key), 'недавно использованную цифру не повторяем');
+  const sol = markets.find((c) => c.id === 'solana');
+  const f = ifboughtFacts({ coin: sol, chart: makeChart({ now }), now });
+  assert.match(f.facts['самая глубокая просадка по пути'], /^−\d/);
+  assert.equal(f.facts['вложение год назад'], '100 $');
+  assert.match(liveTie('dominance', mc).text, /57,3%/);
+  assert.match(liveTie('halving', mc).text, /73\u00a0200 блоков/);
+  assert.equal(liveTie('unknown', mc), null);
+  const q = marketQuiz(mc, () => 0.1);
+  assert.equal(q.options.length, 4);
+  assert.ok(q.options[q.correct]);
+});
+
+test('опрос «о чём написать»: четыре разные темы, у каждой своя задача', () => {
+  const state = emptyState();
+  state.questions.push({ id: 'q1', text: 'Можно ли потерять крипту, если биржа закроется?', status: 'new', at: new Date().toISOString() });
+  const v = voteContent({ state, rnd: () => 0.3 });
+  assert.equal(new Set(v.poll.options).size, 4);
+  assert.deepEqual(v.pollMeta.jobs.map((j) => j.rubric), ['plain', 'scam', 'slang', 'answer']);
+});
+
+test('вопросы подписчиков: отличаем вопрос про крипту от болтовни', () => {
+  assert.ok(looksLikeQuestion('Как купить биткоин без паспорта?'));
+  assert.ok(looksLikeQuestion('стоит ли держать usdt на бирже'));
+  assert.ok(!looksLikeQuestion('огонь пост 🔥'));
+  assert.ok(!looksLikeQuestion('Как дела у всех?'));
+  assert.ok(!looksLikeQuestion('Что за ссылка https://t.me/scam?'));
+});
+
+test('проверка текста: исключение для слова, которое объясняем', () => {
+  const body = 'Иксы — это во сколько раз выросла монета. Сказал «сделал два икса» — значит, вложение удвоилось.\n\nСохрани и перешли тому, кто верит в обещания.';
+  const opts = { allowed: [], mode: 'strict', length: 'normal', ending: 'share' };
+  assert.ok(checkBody(body, opts).some((p) => p.includes('иксы')));
+  assert.deepEqual(checkBody(body, { ...opts, exempt: ['«иксы»'] }), []);
+});
+
+test('состояние: старые записи чистятся, новые поля появляются у старого файла', () => {
+  const old = normalizeState({ offset: 5, used: { plain: [1] } });
+  assert.deepEqual(old.used.slang, []);
+  assert.deepEqual(old.posts, {});
+  const now = new Date('2026-12-20T00:00:00Z');
+  const s = emptyState();
+  s.posts[1] = { at: '2026-10-01T00:00:00Z' };
+  s.posts[2] = { at: '2026-12-19T00:00:00Z' };
+  s.questions.push({ at: '2026-11-01T00:00:00Z' }, { at: '2026-12-19T00:00:00Z' });
+  s.history.push({ at: '2026-11-01T00:00:00Z' }, { at: '2026-12-19T00:00:00Z' });
+  pruneState(s, now);
+  assert.deepEqual(Object.keys(s.posts), ['2']);
+  assert.equal(s.questions.length, 1);
+  assert.equal(s.history.length, 1);
+});

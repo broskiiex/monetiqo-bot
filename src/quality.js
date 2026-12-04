@@ -112,25 +112,26 @@ export function checkNumbers(text, allowed, mode = 'strict') {
   return problems;
 }
 
-function bannedIn(text) {
-  return BANNED.filter(([re]) => re.test(text)).map(([, name]) => `запрещённый оборот: ${name}`);
+// exempt — обороты, которые можно в этом посте (например, «иксы», когда слово «иксы» и объясняем)
+function bannedIn(text, exempt = []) {
+  return BANNED.filter(([re, name]) => !exempt.includes(name) && re.test(text)).map(([, name]) => `запрещённый оборот: ${name}`);
 }
 
-export function checkHook(hook, { allowed, mode }) {
+export function checkHook(hook, { allowed, mode, exempt = [] }) {
   const p = [];
   if (!hook) return ['пустой заголовок'];
   if (hook.length > 75) p.push(`заголовок длиннее 70 символов (${hook.length})`);
   if (hook.length < 15) p.push('заголовок слишком короткий');
   if (BAD_HOOK_START.test(hook)) p.push('заголовок начинается с запрещённого слова');
   if ((hook.match(EMOJI) || []).length) p.push('эмодзи в заголовке');
-  p.push(...bannedIn(hook));
+  p.push(...bannedIn(hook, exempt));
   p.push(...checkNumbers(hook, allowed, mode));
   return p;
 }
 
 const MAX_LEN = { short: 380, normal: 760, long: 900 };
 
-export function checkBody(body, { allowed, mode, length, ending }) {
+export function checkBody(body, { allowed, mode, length, ending, exempt = [] }) {
   const p = [];
   const max = MAX_LEN[length] || 760;
   const text = String(body || '').trim();
@@ -138,7 +139,9 @@ export function checkBody(body, { allowed, mode, length, ending }) {
   if (text.length < 60) p.push('текст слишком короткий');
   if (text.length > max) p.push(`текст длиннее ${max} символов (${text.length}) — сократи`);
   if (emoji > 2) p.push('больше двух эмодзи');
-  if ((text.match(/—|\s–\s/g) || []).length > 3) p.push('слишком много тире — перестрой фразы через союзы');
+  // В голосовании реакциями тире — часть формата («🔥 — держу»), их не считаем
+  const dashText = ending === 'vote' ? text.split('\n').slice(0, -1).join('\n') : text;
+  if ((dashText.match(/—|\s–\s/g) || []).length > 3) p.push('слишком много тире — перестрой фразы через союзы');
   if (/^\s*([-•*]|\d+[.)])\s/m.test(text)) p.push('списки со значками — пиши обычными абзацами');
   if (ending) {
     const endsWithQuestion = /\?\s*\S{0,3}\s*$/.test(text);
@@ -147,7 +150,7 @@ export function checkBody(body, { allowed, mode, length, ending }) {
     if (ending === 'vote' && emoji < 2) p.push('в голосовании реакциями нужны два варианта с эмодзи');
     if (ending === 'more' && !text.includes('🔥')) p.push('в концовке попроси поставить 🔥');
   }
-  p.push(...bannedIn(body));
+  p.push(...bannedIn(body, exempt));
   p.push(...checkNumbers(body, allowed, mode));
   return [...new Set(p)];
 }
@@ -169,14 +172,32 @@ export function parseLlmJson(raw) {
 // Проверяем весь ответ: оставляем годные заголовки, возвращаем проблемы
 export function review(parsed, opts) {
   const goodHooks = [];
+  const goodIdx = [];
   const hookProblems = [];
-  for (const h of parsed.hooks) {
+  parsed.hooks.forEach((h, i) => {
     const p = checkHook(h, opts);
     if (p.length) hookProblems.push(`заголовок «${h}»: ${p.join('; ')}`);
-    else goodHooks.push(h);
-  }
+    else {
+      goodHooks.push(h);
+      goodIdx.push(i);
+    }
+  });
   const bodyProblems = checkBody(parsed.body, opts);
   const problems = [...bodyProblems];
   if (!goodHooks.length) problems.push(...hookProblems);
-  return { ok: problems.length === 0, hooks: goodHooks, body: parsed.body, cardTitle: parsed.cardTitle, problems };
+  return { ok: problems.length === 0, hooks: goodHooks, hookIdx: goodIdx, body: parsed.body, cardTitle: parsed.cardTitle, problems };
+}
+
+// Короткая проверка для текстов, которые пишет «мозг» (идеи постов, причины в плане)
+export function cleanShort(s, max = 140) {
+  const t = cleanHook(String(s || '')).replace(/[<>]/g, '');
+  return t.length > max ? `${t.slice(0, max - 1)}…` : t;
+}
+
+export function ideaProblems(title) {
+  const p = [];
+  if (title.length < 15 || title.length > 95) p.push('длина');
+  p.push(...bannedIn(title));
+  if (/\d/.test(title) && /%|\$|руб|грн/.test(title)) p.push('цифры');
+  return p;
 }

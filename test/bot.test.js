@@ -3,90 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { run } from '../src/bot.js';
 import { emptyState } from '../src/state.js';
-import { loadEnv } from '../src/config.js';
-import { parseRss } from '../src/data.js';
-import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU } from './fixtures.js';
-
-function fakeTg() {
-  const log = [];
-  let mid = 100;
-  const updates = [];
-  return {
-    log,
-    updates,
-    getUpdates: async (offset) => updates.filter((u) => u.update_id >= offset),
-    sendPhotoBuffer: async (chat, buf, opts) => {
-      log.push({ m: 'photo', chat, size: buf.length, caption: opts.caption, kb: opts.replyMarkup });
-      return { message_id: ++mid, photo: [{ file_id: 'small' }, { file_id: `file${mid}` }] };
-    },
-    sendPhotoId: async (chat, fileId, opts) => {
-      log.push({ m: 'photoId', chat, fileId, caption: opts.caption });
-      return { message_id: ++mid };
-    },
-    sendText: async (chat, text, extra) => {
-      log.push({ m: 'text', chat, text, kb: extra?.reply_markup });
-      return { message_id: ++mid };
-    },
-    sendPoll: async (chat, q, options) => {
-      log.push({ m: 'poll', chat, q, options });
-      return { message_id: ++mid };
-    },
-    editCaption: async (chat, id, caption) => log.push({ m: 'editCaption', id, caption }),
-    editMarkup: async (chat, id, kb) => log.push({ m: 'editMarkup', id, kb }),
-    answer: async (id, text) => log.push({ m: 'answer', text }),
-  };
-}
-
-// Поддельная нейросеть: собирает пост только из цифр, которые есть в ДАННЫХ, и делает нужную концовку
-function endingFor(user) {
-  if (user.includes('голосованием реакциями')) return '🔥 — держу, 🐳 — уже продал.';
-  if (user.includes('предложением продолжить')) return 'Если тема зашла, накидай 🔥, разберу подробнее, кто за этим стоит.';
-  if (user.includes('сохранить пост')) return 'Сохрани и перешли тому, кто только заходит в крипту.';
-  if (user.includes('пожеланием')) return 'Спокойного вечера и ровных графиков.';
-  if (user.includes('конкретным вопросом')) return 'BTC или ETH на эту неделю?';
-  return 'Рынок, как обычно, никого не спрашивает.';
-}
-
-function fakeLlm(calls) {
-  return async (system, user) => {
-    calls.push(user);
-    const end = endingFor(user);
-    if (user.includes('Сократи')) {
-      return JSON.stringify({ hooks: ['Короткий заголовок про рынок крипты'], body: `Коротко: рынок спокоен, крупные монеты стоят на месте.\n\n${end}` });
-    }
-    const pct = (user.match(/[+−]\d+,\d%/) || ['+1,0%'])[0];
-    const evergreen = user.includes('Простыми словами') || user.includes('Как разводят');
-    const hook = evergreen ? 'Твои монеты лежат не в телефоне, и вот где' : `${pct} за сутки: рынок снова удивил`;
-    return JSON.stringify({
-      hooks: [hook, 'Пока все спали, рынок не стоял на месте', 'Кто сегодня главный герой рынка?'],
-      cardTitle: 'Главное за сутки на крипторынке',
-      body: evergreen
-        ? `Кошелёк в телефоне хранит ключ, а не сами монеты. Монеты записаны в блокчейне, приложение только открывает к ним доступ.\n\nПотерял ключ, значит потерял доступ. Поэтому секретную фразу пишут на бумаге, а не в заметках.\n\n${end}`
-        : `Главное за ночь: ${pct}, и это настроение толпы, которое легко развернуть.\n\nРынок качает без паники. Следим, удержится ли движение.\n\n${end}`,
-    });
-  };
-}
-
-function ctxFor(now, state, tg, llmCalls) {
-  const markets = makeMarkets({ now });
-  return {
-    cfg: { ...loadEnv({ TG_BOT_TOKEN: 'x', TG_OWNER_ID: '42', GEMINI_API_KEY: 'k' }) },
-    state,
-    now,
-    tg,
-    llm: fakeLlm(llmCalls),
-    log: () => {},
-    random: () => 0.99,
-    fetchers: {
-      markets: async () => markets,
-      coinsByIds: async () => [],
-      global: async () => GLOBAL,
-      fng: async () => FNG,
-      headlines: async () => [...parseRss(RSS, 'CoinDesk'), ...parseRss(RSS_RU, 'ForkLog')],
-      trending: async () => TRENDING.map((t) => ({ ...t })),
-    },
-  };
-}
+import { fakeTg, ctxFor } from './helpers.js';
 
 test('утренний слот: черновик приходит владельцу с кнопками', async () => {
   const state = emptyState();
@@ -101,7 +18,7 @@ test('утренний слот: черновик приходит владел�
   assert.equal(photo.kb.inline_keyboard[0][0].text, '✅ Опубликовать');
   assert.equal(state.slots['2026-12-04:market'], 'done');
   assert.equal(Object.keys(state.drafts).length, 1);
-  assert.ok(tg.log.some((l) => l.m === 'text' && l.text.includes('План на сегодня')), 'утренний план');
+  assert.ok(tg.log.some((l) => l.m === 'text' && l.text.includes('План на') && l.kb?.inline_keyboard[0][0].callback_data === 'sw:flex1'), 'утренний план с кнопками замены');
 });
 
 test('кнопки: другой заголовок, короче, опубликовать', async () => {

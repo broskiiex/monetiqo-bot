@@ -13,12 +13,17 @@ const ENDING_WEIGHTS = {
   scam: { share: 45, punch: 30, question: 15, more: 10 },
   alert: { punch: 65, vote: 25, more: 10 },
   ath: { punch: 55, vote: 30, more: 15 },
+  slang: { share: 30, punch: 25, vote: 15, more: 15, question: 15 },
+  number: { punch: 35, vote: 25, more: 20, question: 20 },
+  ifbought: { punch: 35, vote: 30, question: 20, share: 15 },
+  followup: { punch: 60, vote: 40 },
+  calendar: { wish: 35, share: 35, punch: 30 },
+  answer: { share: 35, punch: 30, more: 20, wish: 15 },
+  idea: { punch: 30, more: 25, share: 25, question: 20 },
+  result: { punch: 50, wish: 30, vote: 20 },
 };
 
-export function pickEnding(rubric, recent = [], rnd = Math.random) {
-  const weights = { ...(ENDING_WEIGHTS[rubric] || ENDING_WEIGHTS.default) };
-  // Не повторяем концовку двух последних постов
-  for (const e of recent.slice(-2)) if (Object.keys(weights).length > 2) delete weights[e];
+function weightedPick(weights, rnd) {
   const total = Object.values(weights).reduce((a, b) => a + b, 0);
   let r = rnd() * total;
   for (const [k, w] of Object.entries(weights)) {
@@ -28,27 +33,43 @@ export function pickEnding(rubric, recent = [], rnd = Math.random) {
   return Object.keys(weights)[0];
 }
 
-export function pickHookTypes(mode, rnd = Math.random) {
-  const pool = Object.keys(HOOK_TYPES).filter((h) => h !== 'number');
-  const shuffled = pool.sort(() => rnd() - 0.5);
-  return mode === 'evergreen' ? shuffled.slice(0, 3) : ['number', ...shuffled.slice(0, 2)];
+// learned — множители по реакциям подписчиков (stats.weightsBy(state, 'ending'))
+export function pickEnding(rubric, recent = [], rnd = Math.random, learned = {}) {
+  const weights = { ...(ENDING_WEIGHTS[rubric] || ENDING_WEIGHTS.default) };
+  // Не повторяем концовку двух последних постов
+  for (const e of recent.slice(-2)) if (Object.keys(weights).length > 2) delete weights[e];
+  for (const k of Object.keys(weights)) weights[k] *= learned[k] || 1;
+  return weightedPick(weights, rnd);
 }
 
-export async function writePost({ llm, rubric, length, facts, newsAboutCoin = [], otherNews = [], news = [], mode = 'strict', ending = 'punch', hookTypes, timeHint, maxTries = 3 }) {
-  const original = buildUserPrompt({ rubric, length, facts, newsAboutCoin, otherNews, news, ending, hookTypes: hookTypes || pickHookTypes(mode), timeHint });
+// Три разных захода для заголовков. В постах с цифрами первый всегда «цифрой».
+export function pickHookTypes(mode, rnd = Math.random, learned = {}) {
+  const pool = Object.fromEntries(Object.keys(HOOK_TYPES).filter((h) => h !== 'number').map((h) => [h, learned[h] || 1]));
+  const out = mode === 'evergreen' ? [] : ['number'];
+  while (out.length < 3) {
+    const k = weightedPick(pool, rnd);
+    out.push(k);
+    delete pool[k];
+  }
+  return out;
+}
+
+export async function writePost({ llm, rubric, length, facts, newsAboutCoin = [], otherNews = [], news = [], mode = 'strict', ending = 'punch', hookTypes, timeHint, note = '', exempt = [], maxTries = 3, rnd = Math.random, learnedHooks = {} }) {
+  const types = hookTypes || pickHookTypes(mode, rnd, learnedHooks);
+  const original = buildUserPrompt({ rubric, length, facts, newsAboutCoin, otherNews, news, ending, hookTypes: types, timeHint, note });
   const allowed = allowedNumbers(facts, newsAboutCoin, news);
-  const res = await runWithChecks({ llm, original, prompt: original, allowed, mode, length, ending, maxTries });
-  return { ...res, ending };
+  const res = await runWithChecks({ llm, original, prompt: original, allowed, mode, length, ending, exempt, maxTries });
+  return { ...res, hookTypes: res.hookIdx.map((i) => types[i] || null), ending, exempt };
 }
 
-export async function shortenPost({ llm, original, hook, body, allowed, mode, ending, maxTries = 3 }) {
+export async function shortenPost({ llm, original, hook, body, allowed, mode, ending, exempt = [], maxTries = 3 }) {
   const prompt = buildShortenPrompt(original, hook, body);
-  const res = await runWithChecks({ llm, original: prompt, prompt, allowed, mode, length: 'short', ending, maxTries });
+  const res = await runWithChecks({ llm, original: prompt, prompt, allowed, mode, length: 'short', ending, exempt, maxTries });
   if (!res.hooks.includes(hook)) res.hooks = [hook, ...res.hooks];
   return res;
 }
 
-async function runWithChecks({ llm, original, prompt, allowed, mode, length, ending, maxTries }) {
+async function runWithChecks({ llm, original, prompt, allowed, mode, length, ending, exempt, maxTries }) {
   let problems = [];
   for (let i = 0; i < maxTries; i++) {
     const raw = await llm(SYSTEM, prompt);
@@ -60,8 +81,8 @@ async function runWithChecks({ llm, original, prompt, allowed, mode, length, end
       prompt = buildFixPrompt(original, String(raw).slice(0, 2000), problems);
       continue;
     }
-    const r = review(parsed, { allowed, mode, length, ending });
-    if (r.ok) return { hooks: r.hooks.slice(0, 3), body: r.body, cardTitle: r.cardTitle, original, allowed };
+    const r = review(parsed, { allowed, mode, length, ending, exempt });
+    if (r.ok) return { hooks: r.hooks.slice(0, 3), hookIdx: r.hookIdx.slice(0, 3), body: r.body, cardTitle: r.cardTitle, original, allowed };
     problems = r.problems;
     prompt = buildFixPrompt(original, JSON.stringify(parsed, null, 1), problems);
   }

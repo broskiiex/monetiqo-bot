@@ -78,10 +78,13 @@ test('расписание по киевскому времени', () => {
   // 4 декабря 2026, пятница, 06:05 UTC = 08:05 Киев
   const now = new Date('2026-12-04T06:05:00Z');
   assert.equal(kyivNow(now).weekday, 5);
-  assert.deepEqual(dueSlot({ slots: {} }, now), { rubric: 'market', slotKey: '2026-12-04:market', source: 'schedule' });
+  assert.deepEqual(dueSlot({ slots: {} }, now), { rubric: 'market', slotKey: '2026-12-04:market', source: 'schedule', flex: undefined, group: undefined });
   assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done' } }, now), null);
-  // 16:10 UTC = 18:10 Киев, пятница — «Почему это случилось»
-  assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done', '2026-12-04:plain': 'done', '2026-12-04:news2': 'done' } }, new Date('2026-12-04T16:10:00Z')).rubric, 'why');
+  // 16:10 UTC = 18:10 Киев — свободный слот «рынок и истории», его заполняет мозг
+  const flex = dueSlot({ slots: { '2026-12-04:market': 'done', '2026-12-04:flex1': 'done', '2026-12-04:news2': 'done', '2026-12-04:news': 'done' } }, new Date('2026-12-04T16:10:00Z'));
+  assert.equal(flex.rubric, 'flex');
+  assert.equal(flex.flex, 'flex2');
+  assert.equal(flex.group, 'market');
   // 08:35 UTC = 10:35 Киев — разбор новости
   assert.equal(dueSlot({ slots: { '2026-12-04:market': 'done' } }, new Date('2026-12-04T08:35:00Z')).rubric, 'news');
 });

@@ -1,0 +1,368 @@
+// Пульт владельца: команды, кнопки, утренний план, вопросы подписчиков и недельный разбор.
+import {
+  kyivNow, todaySlots, toMinutes, PLAN_TIME, REPORT_TIME, RUBRIC_NAMES, isQuiet,
+} from './config.js';
+import { escapeHtml, groupInt, plural } from './format.js';
+import { shortenPost } from './writer.js';
+import { draftKeyboard, doneKeyboard, publish, refreshPreview } from './drafts.js';
+import { makePlan, chosen, nextOption, resolvePolls, candidates, weeklyNumbers, weeklyThoughts, adjustmentsText, SLOT_TIME } from './brain.js';
+import { summary, weightsBy, subsGrowth, ENDING_NAMES } from './stats.js';
+import { findTerm, termAnswerHtml, GLOSSARY } from './glossary.js';
+import { calendarRunsOut, CALENDAR_LAST_DATE } from './events.js';
+
+export const MANUAL_RUBRICS = [
+  'market', 'news', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll',
+  'slang', 'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'result',
+];
+
+export const EMOJI = {
+  market: '☀️', news: '📰', heatmap: '🌙', why: '🔍', trending: '🔥', plain: '🧠', scam: '🛡', week: '📊', poll: '🗳',
+  slang: '📖', quiz: '🧩', number: '🔢', ifbought: '⏳', followup: '↩️', calendar: '📅', answer: '💬', idea: '💡',
+  vote: '🗳', result: '🎯', best: '🏆', alert: '⚡', ath: '🏆',
+};
+
+export function autoList(ctx) {
+  return ctx.state.settings.auto ?? ctx.cfg.autoPublish;
+}
+
+const HELP = `<b>Пульт бота «Крипто Факты»</b>
+
+<b>Сделать пост сейчас</b> — /post и рубрика:
+market — рынок за ночь · news — разбор новости · heatmap — итоги дня
+why — почему монета двинулась · trending — что ищут · number — цифра дня
+ifbought — если бы купил год назад · followup — что было дальше
+calendar — неделя впереди · week — неделя в цифрах
+slang — словарь криптана · plain — простыми словами · scam — как разводят
+quiz — викторина · vote — опрос «о чём написать» · poll — прогноз по биткоину
+answer — ответ подписчику · idea — разбор идеи · best — лучшее за неделю
+
+<b>Мозг бота</b>
+/plan — план на сегодня (кнопки «Заменить»)
+/brain — все варианты, из которых бот выбирает, с оценками
+/stats — что заходит подписчикам
+/report — разбор канала за неделю (сам приходит в воскресенье вечером)
+/questions — вопросы из комментариев
+
+<b>Настройки</b>
+/pause и /resume — остановить и запустить расписание
+/auto slang on — рубрика выходит без утверждения (off — вернуть утверждение)
+/alerts on или off — молнии и рекорды
+/replies on или off — ответы на «что такое …» в комментариях
+/word памп — проверить словарь
+
+Кнопки срабатывают в течение ~5 минут.`;
+
+// ——— План ———
+function slotStatus(state, date, slot) {
+  const st = state.slots[`${date}:${slot.key || slot.rubric}`];
+  return st === 'done' ? '✅ ' : st === 'failed' ? '⚠️ ' : st === 'skipped' ? '⏭ ' : '';
+}
+
+export function planText(ctx) {
+  const { state, now } = ctx;
+  const k = kyivNow(now);
+  const ACC = { среда: 'среду', пятница: 'пятницу', суббота: 'субботу' };
+  const wd = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', weekday: 'long' }).format(now);
+  const day = `${ACC[wd] || wd}, ${new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long' }).format(now)}`;
+  const auto = autoList(ctx);
+  const lines = todaySlots(now).map((s) => {
+    const mark = slotStatus(state, k.date, s);
+    if (s.rubric !== 'flex') return `${mark}${s.time} ${EMOJI[s.rubric] || '•'} ${RUBRIC_NAMES[s.rubric]}${auto.includes(s.rubric) ? ' (сам)' : ''}`;
+    const opt = state.plan?.date === k.date ? chosen(state.plan, s.key) : null;
+    if (!opt) return `${mark}${s.time} 🎲 решу ближе к делу`;
+    const why = state.plan.slots[s.key].why;
+    return `${mark}${s.time} ${EMOJI[opt.rubric] || '•'} ${escapeHtml(opt.title)}\n      ↳ <i>${escapeHtml(why || '')}</i>`;
+  });
+  const alerts = state.settings.alerts ? `включены${auto.includes('alert') ? ', выходят сами' : ''}` : 'выключены';
+  const by = state.plan?.by === 'editor' ? 'Свободные слоты выбрал редактор-нейросеть.' : 'Свободные слоты выбраны по оценкам бота.';
+  return `🧠 <b>План на ${day}</b>\n\n${lines.join('\n')}\n\n⚡ Молнии и рекорды: ${alerts}.\n<i>${by}</i>${state.settings.paused ? '\n\n⏸ Расписание на паузе — /resume' : ''}`;
+}
+
+export function planKeyboard() {
+  return { inline_keyboard: [[{ text: `🔁 Заменить ${SLOT_TIME.flex1}`, callback_data: 'sw:flex1' }, { text: `🔁 Заменить ${SLOT_TIME.flex2}`, callback_data: 'sw:flex2' }]] };
+}
+
+async function sendPlan(ctx) {
+  const msg = await ctx.tg.sendText(ctx.cfg.ownerId, planText(ctx), { reply_markup: planKeyboard(), disable_notification: true });
+  if (ctx.state.plan) ctx.state.plan.messageId = msg.message_id;
+}
+
+// ——— Вопросы подписчиков ———
+function questionsDigest(state) {
+  const fresh = state.questions.filter((q) => q.status === 'new').slice(-5);
+  if (!fresh.length) return null;
+  for (const q of fresh) q.status = 'notified';
+  const text = `💬 <b>Вопросы из комментариев</b>\n\n${fresh.map((q, i) => `${i + 1}. «${escapeHtml(q.text.slice(0, 220))}»`).join('\n')}\n\nНажми номер — бот ответит постом в ближайшем слоте ${SLOT_TIME.flex1}.`;
+  const kb = { inline_keyboard: [fresh.map((q, i) => ({ text: `✍️ ${i + 1}`, callback_data: `qa:${q.id}` })), [{ text: '🙈 Скрыть все', callback_data: 'qx' }]] };
+  return { text, kb };
+}
+
+// ——— Утро: итоги опросов, подписчики, план, вопросы ———
+export async function maybeMorning(ctx) {
+  const { state, now, tg, cfg } = ctx;
+  const k = kyivNow(now);
+  if (state.lastPlanDate === k.date) return false;
+  const start = toMinutes(PLAN_TIME);
+  if (k.minutes < start || k.minutes > start + 180) return false;
+  state.lastPlanDate = k.date;
+  await resolvePolls(ctx).catch((e) => ctx.log(`Итоги опросов: ${e.message}`));
+  try {
+    const n = await tg.memberCount(cfg.channel);
+    if (Number.isFinite(n)) state.subs[k.date] = n;
+  } catch (e) {
+    ctx.log(`Число подписчиков: ${e.message}`);
+  }
+  try {
+    await makePlan(ctx);
+  } catch (e) {
+    ctx.log(`План не собрался: ${e.message}`);
+  }
+  await sendPlan(ctx).catch(() => null);
+  const dig = questionsDigest(state);
+  if (dig) await tg.sendText(cfg.ownerId, dig.text, { reply_markup: dig.kb, disable_notification: true }).catch(() => null);
+  if (calendarRunsOut(now) && state.calendarWarned !== CALENDAR_LAST_DATE) {
+    state.calendarWarned = CALENDAR_LAST_DATE;
+    await tg.sendText(cfg.ownerId, `📅 Календарь событий (ФРС и инфляция США) в боте заканчивается ${CALENDAR_LAST_DATE}. Попроси Claude дописать даты на следующий год в файл src/events.js.`).catch(() => null);
+  }
+  return true;
+}
+
+// ——— Недельный разбор: воскресенье вечером ———
+export async function weeklyReport(ctx) {
+  const { state, now, cfg } = ctx;
+  const nums = weeklyNumbers(state, now);
+  const { s, g, questions, covered, totalTerms } = nums;
+  const handle = String(cfg.channel).startsWith('@') ? cfg.channel.slice(1) : null;
+  const lines = [`📈 <b>Неделя канала</b>`];
+  if (g) lines.push(`Подписчики: ${groupInt(g.now)} (${g.delta >= 0 ? '+' : ''}${groupInt(g.delta)} за неделю)`);
+  lines.push(`Постов: ${s.count} · реакций: ${groupInt(s.reactions)} · голосов в опросах: ${groupInt(s.votes)}`);
+  if (s.count) lines.push(`В среднем ${s.avg.toFixed(1).replace('.', ',')} ${plural(Math.round(s.avg), 'реакция', 'реакции', 'реакций')} на пост`);
+  const rated = s.byRubric.filter((r) => r.n >= 2);
+  if (rated.length >= 2) {
+    lines.push('', `Лучше всего заходят: ${rated.slice(0, 2).map((r) => `${r.name} (${r.avg.toFixed(0)})`).join(', ')}`);
+    lines.push(`Слабее всего: ${rated.at(-1).name} (${rated.at(-1).avg.toFixed(0)})`);
+  }
+  if (s.byEnding[0]) lines.push(`Лучшая концовка: ${ENDING_NAMES[s.byEnding[0].ending] || s.byEnding[0].ending}`);
+  if (s.top.length) {
+    lines.push('', '🏆 <b>Топ недели</b>');
+    s.top.forEach((p, i) => {
+      const title = escapeHtml(p.title || 'пост');
+      const votes = p.votes ? ` · ${groupInt(p.votes)} ${plural(p.votes, 'голос', 'голоса', 'голосов')}` : '';
+      lines.push(`${i + 1}. ${handle ? `<a href="https://t.me/${handle}/${p.mid}">${title}</a>` : title} — ${p.reactions || 0} ${plural(p.reactions || 0, 'реакция', 'реакции', 'реакций')}${votes}`);
+    });
+  }
+  lines.push('', `💬 Вопросов в комментариях: ${questions}`, `📖 В словаре объяснено слов: ${covered} из ${totalTerms}`);
+  let ideas = [];
+  try {
+    const t = await weeklyThoughts({ llm: ctx.llm, state, now, nums });
+    if (t.thoughts.length) lines.push('', '🧠 <b>Мысли редактора</b>', ...t.thoughts.map((x) => `— ${escapeHtml(x)}`));
+    ideas = t.ideas;
+  } catch (e) {
+    ctx.log(`Недельные мысли не получились: ${e.message}`);
+  }
+  lines.push('', `🔧 <b>Что я поменяю:</b> ${escapeHtml(adjustmentsText(state, now))}`);
+  if (ideas.length) {
+    lines.push('', '💡 <b>Идеи на следующую неделю</b> — нажми, чтобы добавить в план:');
+    ideas.forEach((i, n) => lines.push(`${n + 1}. ${escapeHtml(i.title)}${i.why ? ` <i>— ${escapeHtml(i.why)}</i>` : ''}`));
+  }
+  state.reportIdeas = ideas;
+  const kb = ideas.length ? { inline_keyboard: [ideas.map((_, n) => ({ text: `➕ ${n + 1}`, callback_data: `ia:${n}` }))] } : undefined;
+  return { text: lines.join('\n'), kb };
+}
+
+export async function maybeWeekly(ctx) {
+  const { state, now, tg, cfg } = ctx;
+  const k = kyivNow(now);
+  if (k.weekday !== 0 || k.minutes < toMinutes(REPORT_TIME) || state.lastReport === k.date) return false;
+  state.lastReport = k.date;
+  const r = await weeklyReport(ctx);
+  await tg.sendText(cfg.ownerId, r.text, { reply_markup: r.kb });
+  return true;
+}
+
+// ——— Статистика по команде ———
+function statsText(ctx) {
+  const { state, now } = ctx;
+  const s = summary(state, now, 14);
+  const g = subsGrowth(state, now, 7);
+  const w = weightsBy(state, 'rubric', now);
+  const lines = ['📊 <b>Что заходит (за 14 дней)</b>', ''];
+  if (g) lines.push(`Подписчики: ${groupInt(g.now)} (${g.delta >= 0 ? '+' : ''}${groupInt(g.delta)} за неделю)`);
+  lines.push(`Постов: ${s.count}, реакций: ${groupInt(s.reactions)}, голосов: ${groupInt(s.votes)}`);
+  if (s.byRubric.length) {
+    lines.push('', 'Средняя отдача на пост:');
+    for (const r of s.byRubric) lines.push(`${EMOJI[r.rubric] || '•'} ${r.name}: ${r.avg.toFixed(1).replace('.', ',')} (${r.n})`);
+  }
+  if (Object.keys(w).length) lines.push('', `Бот учитывает это при выборе: ${escapeHtml(adjustmentsText(state, now))}`);
+  else lines.push('', 'Реакций пока мало — бот начнёт подстраиваться, когда наберётся хотя бы 8 постов старше суток.');
+  return lines.join('\n');
+}
+
+// ——— Команды ———
+export async function handleCommand(ctx, text) {
+  const { tg, cfg, state } = ctx;
+  const [cmdRaw, ...args] = text.trim().split(/\s+/);
+  const cmd = cmdRaw.toLowerCase().replace(/@.*$/, '');
+  const reply = (t, extra) => tg.sendText(cfg.ownerId, t, extra);
+  switch (cmd) {
+    case '/start':
+    case '/help':
+      return reply(HELP);
+    case '/post': {
+      const r = (args[0] || '').toLowerCase();
+      if (!MANUAL_RUBRICS.includes(r)) return reply(`Укажи рубрику: ${MANUAL_RUBRICS.join(', ')}`);
+      state.queue.push({ rubric: r, source: 'manual' });
+      return reply(`Ок, делаю «${RUBRIC_NAMES[r]}» — пришлю черновик в течение нескольких минут.`);
+    }
+    case '/pause':
+      state.settings.paused = true;
+      return reply('⏸ Расписание и молнии на паузе. /post работает. Вернуть — /resume');
+    case '/resume':
+      state.settings.paused = false;
+      return reply('▶️ Расписание снова работает.');
+    case '/alerts': {
+      const on = (args[0] || '').toLowerCase() !== 'off';
+      state.settings.alerts = on;
+      return reply(on ? '⚡ Молнии и рекорды включены.' : 'Молнии и рекорды выключены.');
+    }
+    case '/replies': {
+      const on = (args[0] || '').toLowerCase() !== 'off';
+      state.settings.replies = on;
+      return reply(on ? '💬 Отвечаю в комментариях на «что такое …».' : 'Больше не отвечаю в комментариях. Вопросы всё равно собираю.');
+    }
+    case '/auto': {
+      const r = (args[0] || '').toLowerCase();
+      const on = (args[1] || 'on').toLowerCase() !== 'off';
+      const valid = [...MANUAL_RUBRICS, 'alert', 'ath'];
+      if (!valid.includes(r)) return reply(`Пример: /auto slang on. Рубрики: ${valid.join(', ')}`);
+      const set = new Set(autoList(ctx));
+      if (on) set.add(r);
+      else set.delete(r);
+      state.settings.auto = [...set];
+      return reply(on ? `«${RUBRIC_NAMES[r]}» теперь публикуется сама.` : `«${RUBRIC_NAMES[r]}» снова приходит тебе на утверждение.`);
+    }
+    case '/plan': {
+      if (!state.plan || state.plan.date !== kyivNow(ctx.now).date) await makePlan(ctx).catch((e) => ctx.log(e.message));
+      return sendPlan(ctx);
+    }
+    case '/brain': {
+      const mc = await ctx.data.mc();
+      ctx.headlinesCache = await ctx.data.headlines();
+      const list = await candidates(ctx, mc);
+      const fmt = (c) => `${EMOJI[c.rubric] || '•'} <b>${c.score.toFixed(2)}</b> ${escapeHtml(c.title)}\n      ↳ <i>${escapeHtml(c.why)}</i>`;
+      const learn = list.filter((c) => c.group === 'learn').slice(0, 6).map(fmt);
+      const market = list.filter((c) => c.group === 'market').slice(0, 6).map(fmt);
+      return reply(`🧠 <b>Из чего бот выбирает прямо сейчас</b>\n\n<b>${SLOT_TIME.flex1} · понять крипту</b>\n${learn.join('\n') || '—'}\n\n<b>${SLOT_TIME.flex2} · рынок и истории</b>\n${market.join('\n') || '—'}\n\n<i>Оценка = ценность рубрики × повод дня × как давно было × реакции подписчиков.</i>`);
+    }
+    case '/stats':
+      return reply(statsText(ctx));
+    case '/report': {
+      const r = await weeklyReport(ctx);
+      return reply(r.text, { reply_markup: r.kb });
+    }
+    case '/questions': {
+      for (const q of state.questions) if (q.status === 'notified') q.status = 'new';
+      const dig = questionsDigest(state);
+      if (!dig) return reply('Новых вопросов в комментариях нет. Бот видит комментарии, если он админ в группе обсуждений канала.');
+      return reply(dig.text, { reply_markup: dig.kb });
+    }
+    case '/word': {
+      const e = findTerm(args.join(' '));
+      return reply(e ? termAnswerHtml(e, escapeHtml) : `Такого слова в словаре нет. Всего слов: ${GLOSSARY.length}.`);
+    }
+    case '/status': {
+      const pending = Object.values(state.drafts).filter((d) => d.status === 'pending').length;
+      const today = kyivNow(ctx.now).date;
+      const done = Object.entries(state.slots).filter(([k, v]) => k.startsWith(today) && v === 'done').length;
+      return reply(
+        `<b>Статус</b>\nРасписание: ${state.settings.paused ? 'на паузе' : 'работает'}\nСегодня сделано постов: ${done}\nЖдут утверждения: ${pending}\nСами публикуются: ${autoList(ctx).map((r) => RUBRIC_NAMES[r]).join(', ') || 'ничего'}\nОтветы в комментариях: ${state.settings.replies === false ? 'выключены' : 'включены'}${state.groupId ? '' : ' (группа обсуждений ещё не найдена)'}`,
+      );
+    }
+    default:
+      return reply('Не понял команду. /help — список команд.');
+  }
+}
+
+// ——— Кнопки ———
+export async function handleCallback(ctx, cq) {
+  const { tg, cfg, state } = ctx;
+  const [action, id] = String(cq.data || '').split(':');
+  const chat = cfg.ownerId;
+  if (action === 'noop') return tg.answer(cq.id);
+
+  if (action === 'sw') {
+    const plan = state.plan;
+    const key = `${kyivNow(ctx.now).date}:${id}`;
+    if (!plan || plan.date !== kyivNow(ctx.now).date) return tg.answer(cq.id, 'План устарел — /plan');
+    if (state.slots[key]) return tg.answer(cq.id, 'Этот слот уже вышел');
+    const opt = nextOption(plan, id);
+    await tg.answer(cq.id, `Теперь: ${opt.title.slice(0, 60)}`);
+    if (plan.messageId) await tg.editText(chat, plan.messageId, planText(ctx), planKeyboard()).catch(() => null);
+    return;
+  }
+  if (action === 'qa') {
+    const q = state.questions.find((x) => x.id === id);
+    if (!q || q.status === 'queued' || q.status === 'answered') return tg.answer(cq.id, 'Уже в работе');
+    q.status = 'queued';
+    state.ideas.push({ id: `a${q.id}`, type: 'answer', questionId: q.id, title: q.text, status: 'new', at: ctx.now.toISOString() });
+    return tg.answer(cq.id, `Отвечу постом в ${SLOT_TIME.flex1}`);
+  }
+  if (action === 'qx') {
+    for (const q of state.questions) if (q.status === 'notified') q.status = 'skipped';
+    return tg.answer(cq.id, 'Скрыл');
+  }
+  if (action === 'ia') {
+    const idea = state.reportIdeas?.[Number(id)];
+    if (!idea) return tg.answer(cq.id, 'Идея устарела');
+    if (state.ideas.some((i) => i.title === idea.title)) return tg.answer(cq.id, 'Уже в плане');
+    state.ideas.push({ id: `i${state.nextId++}`, type: 'idea', title: idea.title, status: 'new', at: ctx.now.toISOString() });
+    return tg.answer(cq.id, 'Добавил: выйдет в одном из ближайших слотов');
+  }
+
+  const draft = state.drafts[id];
+  if (!draft || draft.status !== 'pending') {
+    await tg.answer(cq.id, 'Этот черновик уже обработан');
+    return;
+  }
+  if (action === 'p') {
+    await publish(ctx, draft);
+    draft.status = 'published';
+    await tg.answer(cq.id, 'Опубликовано');
+    await tg.editMarkup(chat, draft.ownerMessageId, doneKeyboard('✅ Опубликовано')).catch(() => null);
+  } else if (action === 'd') {
+    draft.status = 'deleted';
+    await tg.answer(cq.id, 'Удалено');
+    await tg.editMarkup(chat, draft.ownerMessageId, doneKeyboard('🗑 Удалён')).catch(() => null);
+  } else if (action === 'h') {
+    if (!draft.hooks || draft.hooks.length < 2) {
+      await tg.answer(cq.id, 'Других заголовков нет — нажми «Переписать»');
+      return;
+    }
+    draft.hookIdx = (draft.hookIdx + 1) % draft.hooks.length;
+    await refreshPreview(ctx, draft);
+    await tg.answer(cq.id, `Заголовок ${draft.hookIdx + 1} из ${draft.hooks.length}`);
+  } else if (action === 's' && draft.body) {
+    try {
+      const res = await shortenPost({ llm: ctx.llm, original: draft.original, hook: draft.hooks[draft.hookIdx], body: draft.body, allowed: draft.allowed, mode: draft.mode, ending: draft.ending, exempt: draft.exempt });
+      draft.body = res.body;
+      const kept = draft.hookTypes?.[draft.hookIdx] || null;
+      draft.hooks = res.hooks;
+      draft.hookTypes = [kept, ...res.hooks.slice(1).map(() => null)];
+      draft.hookIdx = 0;
+      await refreshPreview(ctx, draft);
+      await tg.answer(cq.id, 'Сократил');
+    } catch (e) {
+      ctx.log(`Не удалось сократить: ${e.message}`);
+      await tg.sendText(chat, 'Не получилось сократить этот пост — попробуй «Переписать».');
+    }
+  } else if (action === 'r') {
+    draft.status = 'replaced';
+    // Для опросов и викторин — новый вариант, для постов — та же тема заново
+    const job = draft.kind === 'quiz' || draft.kind === 'vote' ? { rubric: draft.rubric } : { ...(draft.job || { rubric: draft.rubric }) };
+    state.queue.unshift({ ...job, source: 'redo', length: 'normal' });
+    await tg.answer(cq.id, 'Переписываю');
+    await tg.editMarkup(chat, draft.ownerMessageId, doneKeyboard('♻️ Заменён новым вариантом')).catch(() => null);
+  }
+}
+
+export { isQuiet, draftKeyboard };
