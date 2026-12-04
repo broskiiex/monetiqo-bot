@@ -9,6 +9,7 @@ import { parseRss } from '../src/data.js';
 import { photoQueries } from '../src/content.js';
 import { renderCard, newsPhotoSvg } from '../src/cards.js';
 import sharp from 'sharp';
+import { makeLlm } from '../src/llm.js';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart } from './fixtures.js';
@@ -165,4 +166,33 @@ test('мораль и вопросы читателю не проходят пр
   assert.ok(p.some((x) => x.includes('вопрос')));
   const good = '61 из 77 крупнейших монет ушли в минус за сутки, биткоин потерял 4,9%.\n\nКрасный день, и красный он почти у всех.';
   assert.deepEqual(checkBody(good, opts), []);
+});
+
+test('Gemini: перегруженная модель и выключенные модели — бот сам находит рабочую', async () => {
+  const seen = [];
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const u = String(url);
+    if (u.includes('/models?')) {
+      return new Response(JSON.stringify({ models: [
+        { name: 'models/gemini-9.1-flash-tts', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/gemini-9.1-flash', supportedGenerationMethods: ['generateContent'] },
+        { name: 'models/text-embedding-9', supportedGenerationMethods: ['embedContent'] },
+      ] }));
+    }
+    const model = u.match(/models\/([^:]+):/)[1];
+    seen.push(model);
+    if (model === 'gemini-flash-latest') return new Response(JSON.stringify({ error: { message: 'overloaded' } }), { status: 503 });
+    if (model === 'gemini-9.1-flash') return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '{"ok":1}' }] } }] }));
+    return new Response(JSON.stringify({ error: { message: 'no longer available' } }), { status: 404 });
+  };
+  try {
+    const llm = makeLlm({ geminiKey: 'k', retryDelayMs: 1 });
+    assert.equal(await llm('s', 'u'), '{"ok":1}');
+    assert.deepEqual(seen.slice(0, 2), ['gemini-flash-latest', 'gemini-flash-latest'], 'перегруженную пробуем дважды');
+    assert.equal(seen.at(-1), 'gemini-9.1-flash');
+    assert.ok(!seen.includes('gemini-9.1-flash-tts'));
+  } finally {
+    globalThis.fetch = orig;
+  }
 });
