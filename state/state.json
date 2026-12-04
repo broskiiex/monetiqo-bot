@@ -1,5 +1,5 @@
 {
- "offset": 542303720,
+ "offset": 542303721,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done"
@@ -133,6 +133,57 @@
    "exempt": [],
    "photoFileId": "AgACAgIAAxkDAAMUaxMpPKoTm8FT6HMAAeDponYJdpreAAJqKmsbd_yZSOdDbojIMpnkAQADAgADdwADPQQ",
    "ownerMessageId": 20
+  },
+  "8": {
+   "id": "8",
+   "rubric": "why",
+   "kind": "post",
+   "job": {
+    "rubric": "why"
+   },
+   "track": {
+    "coinId": "sky",
+    "symbol": "SKY",
+    "price": 0.04212698
+   },
+   "replyTo": null,
+   "title": "Почему Sky упал",
+   "status": "pending",
+   "createdAt": "2026-12-04T21:10:53.006Z",
+   "quotes": [
+    {
+     "symbol": "SKY",
+     "priceText": "0,0421 $",
+     "changeText": "−12,1% за сутки",
+     "up": false
+    }
+   ],
+   "hooks": [
+    "12,1% за сутки потерял проект Sky",
+    "Если следишь за перезапуском MakerDAO",
+    "Рынок просел на 7%, а Sky летит ещё ниже"
+   ],
+   "hookTypes": [
+    "number",
+    "identity",
+    "tension"
+   ],
+   "hookIdx": 0,
+   "body": "Sky, который раньше все знали как MakerDAO и экосистему стейблкоина DAI, просел на 12,1% за сутки и торгуется по 0,0421 $. Это самое ощутимое падение среди крупных альтов из топ-100, пока биткоин теряет 6,9% на опасениях вокруг квантовых компьютеров.\n\nГлавный триггер для просадки — сооснователь проекта Рун Кристенсен ушел из совета директоров фонда. CoinDesk пишет, что это случилось всего через три дня после его обещаний остаться, а Cointelegraph связывает отставку с давлением из-за проблем с ликвидностью.\n\nЗа неделю монета с 65 места по капитализации потеряла уже 13,0%. Когда из проекта на фоне проблем с деньгами резко уходит основатель, рынок реагирует без лишних раздумий.\n\n👎 — основатель сбежал, дело дрянь, 🤝 — обычная суета вокруг MakerDAO",
+   "original": "Рубрика «Почему это случилось». Монета из ДАННЫХ двинулась сильнее остальных крупных монет за сутки. Одной фразой — что это за проект. Причину бери ТОЛЬКО из блока НОВОСТИ ПРО МОНЕТУ. Если его нет или причина там не видна — честно скажи, что явного повода не видно, и объясни, почему такие рывки вообще бывают, без выдумок.\n\nДлина body: 2–4 абзаца, не больше 700 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра первым словом: самая сильная цифра из ДАННЫХ в начале строки.\n2) Обращение к своим: «Если держишь эфир…», «Кто зашёл в крипту в этом году…».\n3) Противоречие: два факта, которые не сходятся («Биткоин падает, а рынок растёт»).\n\nКонцовка: Закончи голосованием реакциями по теме поста: два варианта с разными эмодзи — про отношение к ситуации или ожидание, но не про действия «покупаю/продаю». Например «🔥 — видали и не такое, 😱 — нервы на пределе». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"монета\": \"Sky (SKY)\",\n  \"место по капитализации\": \"№65\",\n  \"цена сейчас\": \"0,0421 $\",\n  \"за 24 часа\": \"−12,1%\",\n  \"за 7 дней\": \"−13,0%\",\n  \"биткоин за 24 часа\": \"−6,9%\"\n}\n\nНОВОСТИ ПРО МОНЕТУ (источник причины, не пересказывай дословно):\n- MakerDAO co-founder Rune Christensen leaves Sky board 3 days after saying he would stay (CoinDesk)\n- Sky co-founder resigns as foundation director after liquidity crunch (Cointelegraph)\n\nДРУГИЕ НОВОСТИ ДНЯ (только для общего контекста):\n- Bitcoin dives below $50K for first time in two years on fears AI could hack cryptographic safeguards (New York Post)\n- CFTC Draws the Line on Sports Betting Contracts in New Prediction-Market Rule (Decrypt)\n- Democrats push to block World Liberty Financial bank charter after crypto turmoil (The Block)\n- ‘Memecoins had to walk’ so tokenized RWAs could run: Solana exec (Cointelegraph)\n- Why Has Chainlink Held Up Better Than Bitcoin Over the Past Month? (24/7 Wall St.)\n- Democrats push to block World Liberty Financial bank charter after crypto turmoil (The Block)\n- Bitcoin breaks below $50,000 as quantum computing fears test investor confidence (Yahoo Finance)\n- Bitcoin’s plunge raises liquidation risk for Trump Media’s $200 million loan (CoinDesk)",
+   "allowed": [
+    65,
+    0.0421,
+    12.1,
+    13,
+    6.9,
+    3
+   ],
+   "mode": "strict",
+   "ending": "vote",
+   "exempt": [],
+   "photoFileId": "AgACAgIAAxkDAAMcaxMs2gF8hgzOSW3GCX3Sl4qOPvUAAnEqaxt3_JlIUZqZatp2o8IBAAMCAAN3AAM9BA",
+   "ownerMessageId": 28
   }
  },
  "queue": [],
@@ -147,7 +198,12 @@
   "ifbought": {},
   "photos": []
  },
- "recentMovers": [],
+ "recentMovers": [
+  {
+   "id": "sky",
+   "at": "2026-12-04T21:10:53.006Z"
+  }
+ ],
  "alerts": {
   "bitcoin": "2026-12-04T19:45:06.252Z"
  },
@@ -164,7 +220,8 @@
   "punch",
   "question",
   "more",
-  "wish"
+  "wish",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -176,7 +233,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 8,
+ "nextId": 9,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -252,6 +309,11 @@
    "rubric": "heatmap",
    "at": "2026-12-04T20:54:28.068Z",
    "title": "Итоги дня"
+  },
+  {
+   "rubric": "why",
+   "at": "2026-12-04T21:10:53.006Z",
+   "title": "Почему Sky упал"
   }
  ],
  "plan": {
