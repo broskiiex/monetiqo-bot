@@ -3,7 +3,7 @@ import { loadEnv, validateEnv } from './config.js';
 import { loadState, saveState } from './state.js';
 import { makeTelegram } from './telegram.js';
 import { makeLlm } from './llm.js';
-import { fetchMarkets, fetchCoinsByIds, fetchGlobal, fetchFearGreed, fetchHeadlines, fetchTrending, fetchChart, fetchChain } from './data.js';
+import { fetchMarkets, fetchCoinsByIds, fetchGlobal, fetchFearGreed, fetchHeadlines, fetchTrending, fetchChart, fetchChain, fetchPhoto } from './data.js';
 import { run } from './bot.js';
 
 const cfg = loadEnv();
@@ -31,6 +31,7 @@ try {
       trending: () => fetchTrending(cfg.coingeckoKey),
       chart: (id) => fetchChart(id, cfg.coingeckoKey),
       chain: () => fetchChain(),
+      photo: (queries, used) => fetchPhoto(queries, used),
     },
   });
 } catch (e) {

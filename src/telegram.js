@@ -18,7 +18,8 @@ export function makeTelegram(token) {
   async function sendPhotoBuffer(chatId, buffer, { caption, replyMarkup, silent, replyTo } = {}) {
     const fd = new FormData();
     fd.append('chat_id', String(chatId));
-    fd.append('photo', new Blob([buffer], { type: 'image/png' }), 'card.png');
+    const jpeg = buffer[0] === 0xff && buffer[1] === 0xd8;
+    fd.append('photo', new Blob([buffer], { type: jpeg ? 'image/jpeg' : 'image/png' }), jpeg ? 'card.jpg' : 'card.png');
     if (caption) {
       fd.append('caption', caption);
       fd.append('parse_mode', 'HTML');

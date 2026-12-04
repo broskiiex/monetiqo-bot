@@ -60,15 +60,6 @@ export async function candidates(ctx, mc) {
 
   // ——— «Понять крипту» ———
   await safe(() => {
-    const pick = pickTerm({ context: termContext(mc), used: state.used.slang, rnd });
-    return cand('slang', {
-      title: `Словарь: «${pick.entry.term}»`,
-      why: pick.why ? `${pick.why}, к месту слово «${pick.entry.term}»` : `новое слово в словаре: «${pick.entry.term}»`,
-      score: BASE_SCORE.slang * (pick.why ? 1.6 : 1),
-      job: { termId: pick.entry.id },
-    });
-  });
-  await safe(() => {
     const p = pickTopic(PLAIN_TOPICS, state.used.plain, rnd);
     return cand('plain', { title: `Простыми словами: ${p.topic}`, why: 'вечная тема, которую новички стесняются спросить', score: BASE_SCORE.plain, job: { topicIdx: p.idx } });
   });

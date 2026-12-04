@@ -14,6 +14,33 @@ import { upcomingEvents } from './events.js';
 
 export class SkipError extends Error {}
 
+// Что искать на фото: по теме новости, иначе по монете. Только предметы и места — без имён людей.
+const TOPIC_PHOTO = {
+  hack: ['hacker computer', 'cyber security'],
+  etf: ['stock exchange', 'wall street'],
+  sec: ['courthouse', 'gavel'],
+  regulation: ['courthouse', 'gavel'],
+  fed: ['federal reserve building', 'bank building'],
+  liquidations: ['stock market screen', 'trading charts'],
+  tether: ['dollar banknotes'],
+  binance: ['trading charts'],
+  coinbase: ['trading charts'],
+  telegram: ['smartphone'],
+  trump: ['white house washington'],
+  blackrock: ['skyscrapers'],
+  strategy: ['office building'],
+};
+export function photoQueries(story) {
+  const topics = story.items.flatMap((i) => i.topics.map((t) => t.k));
+  const coins = story.items.flatMap((i) => i.coins.map((c) => c.id));
+  const out = [];
+  for (const k of topics) out.push(...(TOPIC_PHOTO[k] || []));
+  if (coins.includes('bitcoin')) out.push('bitcoin');
+  if (coins.includes('ethereum')) out.push('ethereum');
+  out.push('bitcoin', 'cryptocurrency');
+  return [...new Set(out)].slice(0, 4);
+}
+
 export async function buildContent(ctx, job) {
   const d = ctx.data;
   const { now, state } = ctx;
@@ -39,6 +66,12 @@ export async function buildContent(ctx, job) {
       if (!story) throw new Error('нет свежих новостей, которые ещё не разбирали');
       const built = newsFacts({ story, now });
       const coin = story.items.flatMap((i) => i.coins)[0];
+      // Фото к новости из открытых лицензий; не нашлось — останется фирменная карточка
+      const photo = await d.photo(photoQueries(story), state.used.photos || []).catch(() => null);
+      if (photo) {
+        built.card.photo = photo;
+        built.meta = { ...built.meta, photo: photo.id };
+      }
       return { ...built, mode: 'strict', title: story.items[0].title, track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
     }
     case 'why': {
@@ -164,6 +197,7 @@ export function applyMeta(state, meta = {}, now = new Date()) {
   if (meta.slang) state.used.slang = [...(state.used.slang || []).filter((x) => x !== meta.slang), meta.slang];
   if (meta.quiz) state.used.quiz = meta.quizReset ? [meta.quiz] : [...(state.used.quiz || []), meta.quiz];
   if (meta.number) state.used.number[meta.number] = at;
+  if (meta.photo) state.used.photos = [...(state.used.photos || []), meta.photo].slice(-60);
   if (meta.ifbought) state.used.ifbought[meta.ifbought] = at;
   if (meta.followed) state.followed[meta.followed] = at;
   if (meta.resultDone && state.polls[meta.resultDone]) state.polls[meta.resultDone].posted = at;

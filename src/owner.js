@@ -12,7 +12,7 @@ import { calendarRunsOut, CALENDAR_LAST_DATE } from './events.js';
 
 export const MANUAL_RUBRICS = [
   'market', 'news', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll',
-  'slang', 'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'result',
+  'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'result',
 ];
 
 export const EMOJI = {
@@ -32,7 +32,7 @@ market — рынок за ночь · news — разбор новости · h
 why — почему монета двинулась · trending — что ищут · number — цифра дня
 ifbought — если бы купил год назад · followup — что было дальше
 calendar — неделя впереди · week — неделя в цифрах
-slang — словарь криптана · plain — простыми словами · scam — как разводят
+plain — простыми словами · scam — как разводят
 quiz — викторина · vote — опрос «о чём написать» · poll — прогноз по биткоину
 answer — ответ подписчику · idea — разбор идеи · best — лучшее за неделю
 
@@ -45,7 +45,7 @@ answer — ответ подписчику · idea — разбор идеи · 
 
 <b>Настройки</b>
 /pause и /resume — остановить и запустить расписание
-/auto slang on — рубрика выходит без утверждения (off — вернуть утверждение)
+/auto number on — рубрика выходит без утверждения (off — вернуть утверждение)
 /alerts on или off — молнии и рекорды
 /replies on или off — ответы на «что такое …» в комментариях
 /word памп — проверить словарь
@@ -151,7 +151,7 @@ export async function weeklyReport(ctx) {
       lines.push(`${i + 1}. ${handle ? `<a href="https://t.me/${handle}/${p.mid}">${title}</a>` : title} — ${p.reactions || 0} ${plural(p.reactions || 0, 'реакция', 'реакции', 'реакций')}${votes}`);
     });
   }
-  lines.push('', `💬 Вопросов в комментариях: ${questions}`, `📖 В словаре объяснено слов: ${covered} из ${totalTerms}`);
+  lines.push('', `💬 Вопросов в комментариях: ${questions}`);
   let ideas = [];
   try {
     const t = await weeklyThoughts({ llm: ctx.llm, state, now, nums });
@@ -234,7 +234,7 @@ export async function handleCommand(ctx, text) {
       const r = (args[0] || '').toLowerCase();
       const on = (args[1] || 'on').toLowerCase() !== 'off';
       const valid = [...MANUAL_RUBRICS, 'alert', 'ath'];
-      if (!valid.includes(r)) return reply(`Пример: /auto slang on. Рубрики: ${valid.join(', ')}`);
+      if (!valid.includes(r)) return reply(`Пример: /auto number on. Рубрики: ${valid.join(', ')}`);
       const set = new Set(autoList(ctx));
       if (on) set.add(r);
       else set.delete(r);

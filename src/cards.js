@@ -566,7 +566,63 @@ export function cardSvg(card, brand) {
   return fn(card.data, brand);
 }
 
+// Новость с фото: снимок на весь кадр, снизу тёмная плашка с заголовком, внизу — автор фото и лицензия
+const LICENSE_RU = { cc0: 'CC0', pdm: 'общественное достояние', by: 'CC BY' };
+export function newsPhotoSvg(d, brand, photo) {
+  let size = 62;
+  let lines = wrap(d.title, 25);
+  if (lines.length > 4) {
+    size = 52;
+    lines = wrap(d.title, 30).slice(0, 5);
+  }
+  const lh = Math.round(size * 1.15);
+  const coinH = d.coin ? 64 : 0;
+  const blockTop = 905 - coinH - lines.length * lh;
+  const panelTop = blockTop - 90;
+  let body = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="${C.bg1}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg1}" stop-opacity="0.92"/></linearGradient></defs>
+<rect x="0" y="${panelTop - 180}" width="${W}" height="180" fill="url(#fade)"/>
+<rect x="0" y="${panelTop}" width="${W}" height="${H - panelTop}" fill="${C.bg1}" fill-opacity="0.92"/>
+<rect x="0" y="0" width="${W}" height="10" fill="${C.gold}"/>
+<rect x="60" y="56" width="214" height="56" rx="28" fill="${C.bg1}" fill-opacity="0.82" stroke="${C.gold}" stroke-opacity="0.8" stroke-width="2"/>
+${t(167, 94, 'НОВОСТЬ', { size: 26, weight: 800, color: C.gold, anchor: 'middle', spacing: 3 })}
+<rect x="${1020 - d.date.length * 17 - 40}" y="56" width="${d.date.length * 17 + 40}" height="56" rx="28" fill="${C.bg1}" fill-opacity="0.82"/>
+${t(1000, 94, d.date, { size: 28, weight: 600, color: C.text, anchor: 'end' })}
+<rect x="60" y="${blockTop}" width="10" height="${lines.length * lh - 14}" rx="5" fill="${C.gold}"/>`;
+  lines.forEach((l, i) => {
+    body += t(96, blockTop + size * 0.82 + i * lh, l, { size, weight: 800 });
+  });
+  if (d.coin) {
+    const color = trendColor(d.coin.change24);
+    const y = blockTop + lines.length * lh + 36;
+    body += t(96, y, `${d.coin.symbol} ${d.coin.priceText}`, { size: 34, weight: 800 });
+    body += t(96 + (d.coin.symbol.length + d.coin.priceText.length + 1) * 20 + 24, y, `${d.coin.changeText} за 24 ч`, { size: 34, weight: 800, color });
+  }
+  if (d.sources?.length) body += t(60, 955, `Источники: ${d.sources.slice(0, 3).join(', ')}`, { size: 22, weight: 600, color: C.muted });
+  const lic = LICENSE_RU[photo.license] || String(photo.license || '').toUpperCase();
+  const who = String(photo.creator || '').replace(/[<>&]/g, '').slice(0, 28);
+  const credit = `Фото: ${who ? `${who}, ` : ''}${lic}${photo.provider ? ` · ${photo.provider}` : ''}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+${body}
+${footer(brand, credit.slice(0, 56))}
+</svg>`;
+}
+
 export async function renderCard(card, brand) {
+  if (card.photo?.buffer) {
+    try {
+      const overlay = Buffer.from(newsPhotoSvg(card.data, brand, card.photo));
+      return await sharp(card.photo.buffer)
+        .rotate()
+        .resize(OUT_SIZE, OUT_SIZE, { fit: 'cover', position: sharp.strategy.attention })
+        .modulate({ brightness: 0.82 })
+        .composite([{ input: overlay }])
+        .jpeg({ quality: 90, mozjpeg: true })
+        .toBuffer();
+    } catch {
+      // фото битое — рисуем обычную карточку
+    }
+  }
   const svg = cardSvg(card, brand);
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 }

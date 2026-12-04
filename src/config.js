@@ -30,7 +30,8 @@ export const REPORT_TIME = '20:30';
 // ——— Мозг: из чего выбирает свободные слоты ———
 // learn — «понять крипту» (лёгкое, днём), market — «рынок и истории» (вечером)
 export const GROUPS = {
-  learn: ['slang', 'plain', 'scam', 'quiz', 'vote', 'answer', 'idea', 'result'],
+  // Словарь сленга убран по решению владельца: канал не обучающий. Объяснения слов остались только в комментариях.
+  learn: ['plain', 'scam', 'quiz', 'vote', 'answer', 'idea', 'result'],
   market: ['why', 'trending', 'number', 'ifbought', 'followup', 'calendar', 'best'],
 };
 // Базовая ценность рубрики; дальше её двигают поводы, реакции подписчиков и то, как давно рубрика выходила

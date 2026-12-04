@@ -9,7 +9,7 @@ export function emptyState() {
     attempts: {},
     drafts: {},
     queue: [],
-    used: { plain: [], scam: [], slang: [], quiz: [], number: {}, ifbought: {} },
+    used: { plain: [], scam: [], slang: [], quiz: [], number: {}, ifbought: {}, photos: [] },
     recentMovers: [],
     alerts: {},
     ath: {},

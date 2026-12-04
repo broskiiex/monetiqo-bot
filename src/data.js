@@ -11,7 +11,14 @@ export const RSS_FEEDS = [
   { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', lang: 'en' },
   { name: 'Decrypt', url: 'https://decrypt.co/feed', lang: 'en' },
   { name: 'The Block', url: 'https://www.theblock.co/rss.xml', lang: 'en' },
+  // Поиск по всему интернету через Google News: Reuters, Bloomberg, CNBC и сотни других изданий.
+  // Название издания берётся из самой новости (тег <source>).
+  { name: 'Google News', url: 'https://news.google.com/rss/search?q=bitcoin+OR+crypto+OR+ethereum+when:1d&hl=en-US&gl=US&ceid=US:en', lang: 'en', limit: 40 },
+  { name: 'Google News', url: 'https://news.google.com/rss/search?q=(crypto+OR+bitcoin)+(SEC+OR+ETF+OR+regulation+OR+hack+OR+Fed)+when:1d&hl=en-US&gl=US&ceid=US:en', lang: 'en', limit: 40 },
 ];
+
+// Платные пресс-релизы и перепечатки — не новости
+const JUNK_OUTLETS = /globenewswire|pr newswire|business wire|accesswire|newsbtc|zycrypto|coinpedia|the crypto basic|crypto daily|financefeeds|openpr/i;
 
 async function getJson(url, headers = {}, tries = 3) {
   let lastErr;
@@ -71,6 +78,31 @@ export async function fetchChain() {
   return { height: Number(heightRes), fees };
 }
 
+// Фото к новости из открытых лицензий (Openverse: Flickr, Wikimedia и др.). Ключ не нужен.
+// Сначала ищем общественное достояние (CC0/PD), потом CC BY — у него на картинке пишем автора и лицензию.
+const UA = { 'user-agent': 'monetiqo-bot/1.0 (+https://github.com/broskiiex/monetiqo-bot)' };
+export async function fetchPhoto(queries, usedIds = []) {
+  for (const license of ['cc0,pdm', 'by']) {
+    for (const q of queries) {
+      const url = `https://api.openverse.org/v1/images/?q=${encodeURIComponent(q)}&license=${license}&category=photograph&mature=false&page_size=20`;
+      const j = await getJson(url, UA, 1).catch(() => null);
+      const list = (j?.results || []).filter((r) => r.url && (r.width || 0) >= 1200 && (r.height || 0) >= 900 && !usedIds.includes(r.id));
+      for (const pick of list.slice(0, 6).sort(() => Math.random() - 0.5)) {
+        try {
+          const res = await fetch(pick.url, { headers: UA, signal: AbortSignal.timeout(20000) });
+          if (!res.ok) continue;
+          const buffer = Buffer.from(await res.arrayBuffer());
+          if (buffer.length < 60_000) continue;
+          return { id: pick.id, buffer, creator: pick.creator || '', license: pick.license || license, provider: pick.source || pick.provider || '' };
+        } catch {
+          // следующее фото
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export async function fetchFearGreed() {
   const j = await getJson('https://api.alternative.me/fng/?limit=8');
   return j.data; // [0] — сегодня, [7] — неделю назад
@@ -93,13 +125,23 @@ export function parseRss(xml, source) {
         .replace(/&lt;/g, '<')
         .replace(/&gt;/g, '>')
         .replace(/&nbsp;/g, ' ')
+        .replace(/<[^>]+>/g, ' ') // описания бывают с закодированным HTML (&lt;a&gt;…)
         .replace(/\s+/g, ' ')
         .trim();
     };
-    const title = pick('title');
+    let title = pick('title');
     const date = Date.parse(pick('pubDate') || pick('dc:date'));
-    const summary = pick('description').slice(0, 400);
-    if (title) items.push({ title, summary, source, time: Number.isFinite(date) ? date : null });
+    // У агрегаторов (Google News) настоящее издание — в теге <source>, а в заголовке хвост « - Reuters»
+    const outlet = pick('source');
+    let src = source;
+    let summary = pick('description').slice(0, 400);
+    if (outlet) {
+      src = outlet;
+      const tail = ` - ${outlet}`;
+      if (title.endsWith(tail)) title = title.slice(0, -tail.length).trim();
+      if (summary.startsWith(title)) summary = '';
+    }
+    if (title) items.push({ title, summary, source: src, time: Number.isFinite(date) ? date : null });
   }
   return items;
 }
@@ -111,7 +153,8 @@ export async function fetchHeadlines(maxAgeHours = 36, now = Date.now()) {
       try {
         const res = await fetch(f.url, { signal: AbortSignal.timeout(15000), headers: { 'user-agent': 'monetiqo-bot/1.0' } });
         if (!res.ok) return;
-        all.push(...parseRss(await res.text(), f.name));
+        const items = parseRss(await res.text(), f.name).filter((h) => !JUNK_OUTLETS.test(h.source));
+        all.push(...(f.limit ? items.slice(0, f.limit) : items));
       } catch {
         // Одна лента не открылась — не страшно, берём остальные
       }

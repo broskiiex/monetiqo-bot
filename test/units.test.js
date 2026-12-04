@@ -5,6 +5,10 @@ import { GLOSSARY, askedTerm, findTerm, slangQuiz, contextTerms, pickTerm } from
 import { zonedToUtc, upcomingEvents, halvingInfo, allEvents } from '../src/events.js';
 import { marketContext, numberCandidates, ifboughtFacts, marketQuiz, liveTie, voteContent } from '../src/facts-live.js';
 import { looksLikeQuestion } from '../src/community.js';
+import { parseRss } from '../src/data.js';
+import { photoQueries } from '../src/content.js';
+import { renderCard, newsPhotoSvg } from '../src/cards.js';
+import sharp from 'sharp';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart } from './fixtures.js';
@@ -86,7 +90,32 @@ test('опрос «о чём написать»: четыре разные те�
   state.questions.push({ id: 'q1', text: 'Можно ли потерять крипту, если биржа закроется?', status: 'new', at: new Date().toISOString() });
   const v = voteContent({ state, rnd: () => 0.3 });
   assert.equal(new Set(v.poll.options).size, 4);
-  assert.deepEqual(v.pollMeta.jobs.map((j) => j.rubric), ['plain', 'scam', 'slang', 'answer']);
+  assert.deepEqual(v.pollMeta.jobs.map((j) => j.rubric), ['plain', 'scam', 'plain', 'answer']);
+  assert.ok(!v.pollMeta.jobs.some((j) => j.rubric === 'slang'), 'словаря сленга больше нет');
+});
+
+test('Google News: издание берётся из <source>, хвост убирается из заголовка', () => {
+  const xml = `<rss><channel><item><title>SEC delays decision on Solana ETF - Reuters</title>
+<pubDate>Fri, 04 Dec 2026 09:00:00 GMT</pubDate><description>&lt;a href="x"&gt;SEC delays decision on Solana ETF&lt;/a&gt;</description>
+<source url="https://www.reuters.com">Reuters</source></item></channel></rss>`;
+  const [it] = parseRss(xml, 'Google News');
+  assert.equal(it.title, 'SEC delays decision on Solana ETF');
+  assert.equal(it.source, 'Reuters');
+  assert.equal(it.summary, '');
+});
+
+test('фото к новости: запросы по теме, без имён людей; карточка с фото рисуется', async () => {
+  const story = { items: [{ title: 'x', topics: [{ k: 'hack' }], coins: [{ id: 'ethereum' }] }] };
+  const qs = photoQueries(story);
+  assert.equal(qs[0], 'hacker computer');
+  assert.ok(qs.includes('ethereum'));
+  const photo = { buffer: await sharp({ create: { width: 1600, height: 1000, channels: 3, background: '#335577' } }).jpeg().toBuffer(), creator: 'Jane Doe', license: 'cc0', provider: 'flickr' };
+  const card = { type: 'news', data: { title: 'Хакеры вывели 40 млн долларов из моста', date: '4 декабря', sources: ['Reuters'] }, photo };
+  const out = await renderCard(card, { title: 'MONETIQO', handle: '@MONETIQO' });
+  assert.equal(out[0], 0xff, 'фото-карточка уходит как JPEG');
+  const meta = await sharp(out).metadata();
+  assert.equal(meta.width, 2560);
+  assert.match(newsPhotoSvg(card.data, { title: 'MONETIQO', handle: '@MONETIQO' }, photo), /Фото: Jane Doe, CC0/);
 });
 
 test('вопросы подписчиков: отличаем вопрос про крипту от болтовни', () => {

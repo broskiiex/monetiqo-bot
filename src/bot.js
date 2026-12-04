@@ -55,6 +55,7 @@ function makeData(ctx) {
     trending: () => once('trending', () => f.trending()),
     chart: (id) => once(`chart:${id}`, () => f.chart(id)),
     chain: () => once('chain', () => (f.chain ? f.chain() : Promise.reject(new Error('нет источника')))),
+    photo: (queries, used) => (f.photo ? f.photo(queries, used) : Promise.resolve(null)),
   };
   data.mc = () =>
     once('mc', async () =>
@@ -168,6 +169,8 @@ export async function produce(ctx, job) {
   } catch (e) {
     const skip = e instanceof SkipError;
     log(`${skip ? 'Пропуск' : 'Ошибка'} рубрики ${rubric}: ${skip ? e.message : e.stack || e.message}`);
+    // Последние ошибки — в state.json, чтобы их было видно и без логов GitHub
+    state.errors = [...(state.errors || []), { at: now.toISOString(), rubric, source: job.source, msg: String(e.message).slice(0, 600) }].slice(-15);
     if (job.coin) (rubric === 'ath' ? state.ath : state.alerts)[job.coin.id] = now.toISOString();
     // Свободный слот: в следующий запуск пробуем следующий вариант из плана
     if (job.flexSlot && state.plan) nextOption(state.plan, job.flexSlot);

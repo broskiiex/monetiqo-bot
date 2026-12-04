@@ -529,9 +529,9 @@ export function marketQuiz(mc, rnd = Math.random) {
   return null;
 }
 
-export function quizContent({ mc, used = [], rnd = Math.random, preferMarket }) {
-  const market = preferMarket ?? rnd() < 0.35;
-  if (market) {
+export function quizContent({ mc, used = [], rnd = Math.random, preferMarket = true }) {
+  // Викторины — по рынку (кто вырос сильнее, доля биткоина, сколько добыто). Сленг — только если рынок не дал вопроса.
+  if (preferMarket) {
     const q = marketQuiz(mc, rnd);
     if (q) return { quiz: q, meta: {}, title: `Викторина: ${q.question}` };
   }
@@ -547,14 +547,15 @@ export function voteContent({ state, rnd = Math.random }) {
   opts.push({ title: plain.topic, job: { rubric: 'plain', topicIdx: plain.idx } });
   const scam = pickTopic(SCAM_TOPICS, state.used.scam, rnd);
   opts.push({ title: `Как разводят: ${scam.topic.charAt(0).toLowerCase()}${scam.topic.slice(1)}`, job: { rubric: 'scam', topicIdx: scam.idx } });
-  const { entry } = pickTerm({ used: state.used.slang, rnd });
-  opts.push({ title: `Что на самом деле значит «${entry.term}»`, job: { rubric: 'slang', termId: entry.id } });
+  let extra = pickTopic(PLAIN_TOPICS, [...state.used.plain, plain.idx], rnd);
+  if (extra.idx === plain.idx) extra = pickTopic(PLAIN_TOPICS, [plain.idx], rnd);
+  opts.push({ title: extra.topic, job: { rubric: 'plain', topicIdx: extra.idx } });
   const q = (state.questions || []).find((x) => x.status === 'new' || x.status === 'notified');
   if (q) opts.push({ title: q.text, job: { rubric: 'answer', questionId: q.id } });
   else {
-    let alt = pickTopic(PLAIN_TOPICS, [...state.used.plain, plain.idx], rnd);
-    if (alt.idx === plain.idx) alt = pickTopic(PLAIN_TOPICS, [plain.idx], rnd);
-    opts.push({ title: alt.topic, job: { rubric: 'plain', topicIdx: alt.idx } });
+    let alt = pickTopic(SCAM_TOPICS, [...state.used.scam, scam.idx], rnd);
+    if (alt.idx === scam.idx) alt = pickTopic(SCAM_TOPICS, [scam.idx], rnd);
+    opts.push({ title: `Как разводят: ${alt.topic.charAt(0).toLowerCase()}${alt.topic.slice(1)}`, job: { rubric: 'scam', topicIdx: alt.idx } });
   }
   const options = opts.map((o) => clip(o.title.replace(/\s+/g, ' '), 100));
   const question = 'О чём сделать разбор на этой неделе? Победитель выйдет в ближайшие дни';
