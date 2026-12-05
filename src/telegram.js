@@ -3,12 +3,23 @@
 export function makeTelegram(token) {
   const base = `https://api.telegram.org/bot${token}`;
 
+  // Сеть до Telegram иногда моргает: на сбое соединения (не на ответе с ошибкой) пробуем ещё два раза
+  async function send(url, init) {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return await fetch(url, { ...init, signal: AbortSignal.timeout(30000) });
+      } catch (e) {
+        if (attempt >= 2) throw e;
+        await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
+      }
+    }
+  }
+
   async function call(method, params = {}) {
-    const res = await fetch(`${base}/${method}`, {
+    const res = await send(`${base}/${method}`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(params),
-      signal: AbortSignal.timeout(30000),
     });
     const j = await res.json().catch(() => ({ ok: false, description: `HTTP ${res.status}` }));
     if (!j.ok) throw new Error(`Telegram ${method}: ${j.description}`);
