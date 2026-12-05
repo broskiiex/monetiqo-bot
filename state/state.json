@@ -1,5 +1,5 @@
 {
- "offset": 542303726,
+ "offset": 542303727,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done",
@@ -753,7 +753,7 @@
    "memory": null,
    "replyTo": null,
    "title": "Если бы купил Zcash год назад",
-   "status": "pending",
+   "status": "deleted",
    "createdAt": "2026-12-05T16:01:30.917Z",
    "quotes": null,
    "hooks": [
