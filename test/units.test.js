@@ -10,7 +10,7 @@ import { photoQueries } from '../src/content.js';
 import { renderCard, newsPhotoSvg } from '../src/cards.js';
 import sharp from 'sharp';
 import { makeLlm } from '../src/llm.js';
-import { wantsText } from '../src/bot.js';
+import { wantsText, pickLength } from '../src/bot.js';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart, RSS, RSS_RU } from './fixtures.js';
@@ -317,4 +317,13 @@ test('теханализ: после обвала — Фибо от падени
   assert.match(ta.facts['сценарий, если пробьёт поддержку'], /40\s000/u);
   assert.match(ta.today, /поддержка .* сопротивление/);
   assert.equal(Math.round(rsi([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])), 100);
+});
+
+test('длина: обычные новости и молнии — коротко, длинно — только разборы', () => {
+  const lens = (rubric, opts) => new Set(Array.from({ length: 50 }, (_, i) => pickLength(rubric, () => i / 50, opts)));
+  assert.ok(!lens('news').has('long'), 'новость никогда не длинная');
+  assert.ok(lens('news').has('short'));
+  assert.deepEqual([...lens('alert')], ['short']);
+  assert.deepEqual([...lens('alert', { withTa: true })], ['normal'], 'молния с блоком «По графику» — на ступень длиннее, но не длинная');
+  assert.deepEqual([...lens('chart', { withTa: true })], ['long']);
 });

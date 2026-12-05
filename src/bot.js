@@ -20,15 +20,44 @@ import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList, han
 
 export { draftKeyboard } from './drafts.js';
 
-const SHORT_ALWAYS = new Set(['alert', 'ath', 'followup', 'result']);
-const SHORT_SOMETIMES = new Set(['market', 'plain', 'trending']);
-const LONG_OFTEN = new Set(['news', 'idea', 'answer']);
+// Длина поста по рубрике. Обычные новости и молнии — коротко: ленту листают, длинное не читают.
+// Длинно — только разборы, где без объяснений никак: «По графику», «Простыми словами», ответы и идеи.
+const LENGTH_PLAN = {
+  default: { short: 30, normal: 70 },
+  alert: { short: 100 },
+  ath: { short: 100 },
+  followup: { short: 100 },
+  result: { short: 100 },
+  news: { short: 70, normal: 30 },
+  sequel: { short: 75, normal: 25 },
+  why: { short: 55, normal: 45 },
+  trending: { short: 70, normal: 30 },
+  number: { short: 50, normal: 50 },
+  ifbought: { short: 50, normal: 50 },
+  market: { short: 40, normal: 60 },
+  heatmap: { normal: 100 },
+  calendar: { normal: 100 },
+  chart: { long: 100 },
+  plain: { normal: 60, long: 40 },
+  scam: { normal: 60, long: 40 },
+  answer: { normal: 50, long: 50 },
+  idea: { normal: 50, long: 50 },
+};
+const BUMP = { short: 'normal', normal: 'long', long: 'long' };
 
-function pickLength(rubric, rnd = Math.random) {
-  if (SHORT_ALWAYS.has(rubric)) return 'short';
-  if (LONG_OFTEN.has(rubric)) return rnd() < 0.55 ? 'long' : 'normal';
-  if (SHORT_SOMETIMES.has(rubric) && rnd() < 0.3) return 'short';
-  return 'normal';
+export function pickLength(rubric, rnd = Math.random, { withTa = false } = {}) {
+  const plan = LENGTH_PLAN[rubric] || LENGTH_PLAN.default;
+  const total = Object.values(plan).reduce((a, b) => a + b, 0);
+  let r = rnd() * total;
+  let len = 'normal';
+  for (const [k, w] of Object.entries(plan)) {
+    if ((r -= w) < 0) {
+      len = k;
+      break;
+    }
+  }
+  // блок «📐 По графику» занимает место — даём на ступень больше, но не больше «длинного»
+  return withTa && rubric !== 'chart' ? BUMP[len] : len;
 }
 
 function counterKey(ctx, name) {
@@ -156,7 +185,7 @@ export async function produce(ctx, job) {
           llm: ctx.llm,
           rubric,
           // с блоком «По графику» нужен запас по длине
-          length: job.length || (rubric === 'chart' || Object.keys(built.facts || {}).some((k) => k.startsWith('тех. картина')) ? 'long' : pickLength(rubric, ctx.random)),
+          length: job.length || pickLength(rubric, ctx.random, { withTa: Object.keys(built.facts || {}).some((k) => k.startsWith('тех. картина')) }),
           ending,
           facts: built.facts,
           mode: built.mode,

@@ -144,7 +144,7 @@ export function checkHook(hook, { allowed, mode, exempt = [] }) {
   return p;
 }
 
-const MAX_LEN = { short: 380, normal: 760, long: 900 };
+const MAX_LEN = { short: 380, normal: 560, long: 850 };
 
 // Пересказ, а не копия: 6 слов подряд из заголовка или описания новости — уже списано
 const words = (t) => String(t).toLowerCase().replace(/ё/g, 'е').match(/[\p{L}\d]+/gu) || [];
