@@ -8,7 +8,8 @@
   "2026-12-05:poll": "done",
   "2026-12-05:flex1": "done",
   "2026-12-05:news2": "done",
-  "2026-12-05:flex2": "done"
+  "2026-12-05:flex2": "done",
+  "2026-12-05:heatmap": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -786,6 +787,78 @@
    "exempt": [],
    "photoFileId": "AgACAgIAAxkDAAM0axQ1rDk1OPtHgF_2JpT7OrEsxIsAApwnaxuR_alIh1R9V8W0hWcBAAMCAAN3AAM9BA",
    "ownerMessageId": 52
+  },
+  "25": {
+   "id": "25",
+   "rubric": "heatmap",
+   "kind": "post",
+   "job": {
+    "rubric": "heatmap"
+   },
+   "track": null,
+   "memory": null,
+   "replyTo": null,
+   "title": "Итоги дня",
+   "status": "pending",
+   "createdAt": "2026-12-05T19:01:26.145Z",
+   "quotes": null,
+   "hooks": [
+    "52,9% выдал STRK на падающем рынке",
+    "Можно не следить за курсом — хватит одной цифры"
+   ],
+   "hookTypes": [
+    "number",
+    "calm"
+   ],
+   "hookIdx": 0,
+   "body": "Биткоин за сутки просел на 11,1%, утянув 28 монет из топ-30. Худшим стал Bitcoin Cash, упавший на 19,9%. Мемы тоже в минусе: DOGE потерял 19,4%, SHIB — 11,3%.\n\nПротив рынка выстрелил STRK, взлетевший на 52,9%, и ALGO с ростом на 33,8%. В поиске CoinGecko ищут именно их. Самый сильный удар среди альтов принял STABLE, рухнувший на 27,4%.\n\nИнвесторы за день вывели из биткоин-ETF 535 миллионов долларов, пишет Cryptonews.net.",
+   "original": "Рубрика «Итоги дня» — вечерний пост к картинке с тепловой картой топ-30 монет (зелёные выросли, красные упали). Это единственный пост за день про альткоины и мемы, поэтому главное здесь — они. Одной фразой — каким был день (биткоин коротко). Дальше: кто из альтов выстрелил и кто провалился, что с мемкоинами, у кого рекорд, что ищут на CoinGecko — только из ДАННЫХ, коротко, с цифрами, без перечисления всего подряд: выбери самое интересное. В конце одной-двумя фразами — главная новость дня из НОВОСТЕЙ, если она есть. Без списков со значками — короткие абзацы.\n\nДлина body: 2–3 коротких абзаца, не больше 520 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра первым словом: самая сильная цифра из ДАННЫХ в начале строки.\n2) Противоречие: два факта, которые не сходятся («Биткоин падает, а рынок растёт»).\n3) Спокойный разворот против хайпа: «Можно не следить за курсом — хватит одной цифры».\n\nКонцовка: Последний абзац — самая цепляющая конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, неожиданное сравнение. Не вывод, не мораль, не афоризм, не обобщение «рынок всегда…». Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"дата\": \"5 декабря\",\n  \"монет из топ-30, которые выросли за сутки\": \"2 из 30\",\n  \"монет из топ-30, которые упали за сутки\": \"28 из 30\",\n  \"биткоин за 24 часа\": \"−11,1%\",\n  \"лучшая из топ-30\": \"Figure Heloc (FIGR_HELOC) +0,3%\",\n  \"худшая из топ-30\": \"Bitcoin Cash (BCH) −19,9%\",\n  \"альты дня (топ-100 без главных монет): сильнее всех выросли\": \"STRK +52,9%, ALGO +33,8%, 币安人生 +10,2%, VVV +7,3%\",\n  \"альты дня: сильнее всех упали\": \"STABLE −27,4%, MNT −25,0%, M −22,2%, INJ −20,7%\",\n  \"мемкоины за сутки\": \"DOGE −19,4%, SHIB −11,3%, PEPE −5,3%, TRUMP −4,6%, PENGU −11,5%, SPX −13,8%\",\n  \"новый рекорд цены за сутки\": \"Invesco Short Duration US Government Securities Fund (USTB) 11,30 $, Ondo Short-Term U.S. Government Bond Fund (OUSG) 117,50 $\",\n  \"что больше всего ищут на CoinGecko\": \"BTC −11,9%, ALGO +31,1%, STRK +48,1%, QRL +22,9%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin Briefly Falls Below $41,000, Down About 50% in a Month on AI Encryption Fears (Yahoo Finance)\n- Why bitcoin crashed below $45,000: quantum fears, a $1.8 billion ETF exodus and pressure on corporate holders (CEO Economy)\n- Bitcoin Slides Toward $40,000 as Saylor's Strategy Faces $27 Billion Paper Loss (BigGo Finance)\n- Bitcoin Price Eyes $40K as Top Analyst Points to Michael Saylor’s Strategy as Key Risk (Benzinga)\n- Bitcoin ETFs bleed $535M in a day as five-day outflows hit $1.8B (Cryptonews.net)\n- How Far Underwater Are Bitcoin ETF Investors After the Latest Crash? (24/7 Wall St.)",
+   "allowed": [
+    5,
+    2,
+    30,
+    28,
+    30,
+    11.1,
+    0.3,
+    19.9,
+    52.9,
+    33.8,
+    10.2,
+    7.3,
+    27.4,
+    25,
+    22.2,
+    20.7,
+    19.4,
+    11.3,
+    5.3,
+    4.6,
+    11.5,
+    13.8,
+    11.3,
+    117.5,
+    11.9,
+    31.1,
+    48.1,
+    22.9,
+    41,
+    50,
+    45,
+    1.8,
+    40,
+    27,
+    40,
+    535,
+    1.8,
+    24,
+    7
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "photoFileId": "AgACAgIAAxkDAAM1axRf2pKj471XHSPE-NCi5zgPSJ4AAvMoaxuR_alIL_68WSmiy0UBAAMCAAN3AAM9BA",
+   "ownerMessageId": 53
   }
  },
  "queue": [],
@@ -823,7 +896,7 @@
   "2026-12-05:alert": 4,
   "2026-12-05:move": 4
  },
- "lastAlertCheck": "2026-12-05T18:46:33.546Z",
+ "lastAlertCheck": "2026-12-05T19:01:26.145Z",
  "lastPlanDate": "2026-12-05",
  "newsUsed": [
   {
@@ -854,11 +927,11 @@
   }
  ],
  "lastEndings": [
-  "more",
   "punch",
   "vote",
   "plain",
-  "share"
+  "share",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -870,7 +943,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 25,
+ "nextId": 26,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -1306,6 +1379,11 @@
    "rubric": "ifbought",
    "at": "2026-12-05T16:01:30.917Z",
    "title": "Если бы купил Zcash год назад"
+  },
+  {
+   "rubric": "heatmap",
+   "at": "2026-12-05T19:01:26.145Z",
+   "title": "Итоги дня"
   }
  ],
  "plan": {
