@@ -1,10 +1,10 @@
 // Один запуск бота: обработать кнопки, команды, комментарии и реакции, проверить молнии,
 // сделать пост по расписанию (свободные слоты заполняет «мозг»).
 import {
-  dueSlot, kyivNow, isQuiet, MAX_SLOT_ATTEMPTS, DRAFT_TTL_HOURS, ALERT_CHECK_EVERY_MIN, ALERTS_PER_DAY, ATH_PER_DAY,
+  dueSlot, kyivNow, isQuiet, MAX_SLOT_ATTEMPTS, DRAFT_TTL_HOURS, ALERT_CHECK_EVERY_MIN, ALERTS_PER_DAY, MOVES_PER_DAY, ALERT_COIN_COOLDOWN_H, ATH_PER_DAY,
   KEY_COINS, RUBRIC_NAMES, TEXT_SHARE,
 } from './config.js';
-import { detectAlert, detectAth } from './facts.js';
+import { detectAlert, detectAth, detectMarketMove } from './facts.js';
 import { marketContext } from './facts-live.js';
 import { buildContent, applyMeta, SkipError } from './content.js';
 import { timeOfDayHint, CHOSEN_NOTE } from './prompts.js';
@@ -205,14 +205,21 @@ export async function produce(ctx, job) {
     applyMeta(state, built.meta, now);
     state.history.push({ rubric, at: now.toISOString(), title: String(draft.title).slice(0, 120) });
     markSlot(state, job, 'done');
-    if (rubric === 'alert' || rubric === 'ath') state.counters[counterKey(ctx, rubric)] = (state.counters[counterKey(ctx, rubric)] || 0) + 1;
+    if (rubric === 'alert' || rubric === 'ath') {
+      const key = counterKey(ctx, job.move ? 'move' : rubric);
+      state.counters[key] = (state.counters[key] || 0) + 1;
+    }
     return true;
   } catch (e) {
     const skip = e instanceof SkipError;
     log(`${skip ? 'Пропуск' : 'Ошибка'} рубрики ${rubric}: ${skip ? e.message : e.stack || e.message}`);
     // Последние ошибки — в state.json, чтобы их было видно и без логов GitHub
     state.errors = [...(state.errors || []), { at: now.toISOString(), rubric, source: job.source, msg: String(e.message).slice(0, 600) }].slice(-15);
-    if (job.coin) (rubric === 'ath' ? state.ath : state.alerts)[job.coin.id] = now.toISOString();
+    // Не получилось — пробуем снова минут через 20, а не через 6 часов
+    if (job.coin && !job.move) {
+      const retry = new Date(now.getTime() - (rubric === 'ath' ? 24 : ALERT_COIN_COOLDOWN_H) * 3600e3 + 20 * 60e3);
+      (rubric === 'ath' ? state.ath : state.alerts)[job.coin.id] = retry.toISOString();
+    }
     // Свободный слот: в следующий запуск пробуем следующий вариант из плана
     if (job.flexSlot && state.plan) nextOption(state.plan, job.flexSlot);
     const key = job.slotKey || `${kyivNow(now).date}:${rubric}:${job.source}`;
@@ -284,8 +291,13 @@ async function maybeAlerts(ctx) {
   if (state.lastAlertCheck && ctx.now.getTime() - Date.parse(state.lastAlertCheck) < (ALERT_CHECK_EVERY_MIN - 1) * 60e3) return false;
   state.lastAlertCheck = ctx.now.toISOString();
   const markets = await ctx.data.markets();
+  // Сначала биткоин и эфир: их большое движение — главная новость, у неё свой лимит
+  if ((state.counters[counterKey(ctx, 'move')] || 0) < MOVES_PER_DAY) {
+    const move = detectMarketMove(markets, state.moves || {}, ctx.now);
+    if (move) return produce(ctx, { rubric: 'alert', source: 'alert', coin: move.coin, move });
+  }
   if ((state.counters[counterKey(ctx, 'alert')] || 0) < ALERTS_PER_DAY) {
-    const coin = detectAlert(markets, state.alerts, ctx.now);
+    const coin = detectAlert(markets, state.alerts, ctx.now, state.moves || {});
     if (coin) return produce(ctx, { rubric: 'alert', source: 'alert', coin });
   }
   if ((state.counters[counterKey(ctx, 'ath')] || 0) < ATH_PER_DAY) {

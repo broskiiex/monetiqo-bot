@@ -1,8 +1,7 @@
 // Сборка материала для поста любой рубрики: факты для нейросети, картинка, служебные отметки.
 import { KEY_COINS } from './config.js';
 import {
-  marketFacts, heatmapFacts, whyFacts, trendingFacts, weekFacts, alertFacts, athFacts, topicFacts, pollFacts, newsFacts, sym,
-} from './facts.js';
+  marketFacts, heatmapFacts, whyFacts, trendingFacts, weekFacts, alertFacts, athFacts, topicFacts, pollFacts, newsFacts, sym, marketMoveFacts } from './facts.js';
 import {
   slangFacts, numberCandidates, numberFacts, pickIfBought, ifboughtFacts, followupFacts, calendarFacts, answerFacts, ideaFacts,
   resultFacts, bestPost, quizContent, voteContent, termContext, followupCandidates,
@@ -130,6 +129,10 @@ export async function buildContent(ctx, job) {
       return { ...built, mode: 'evergreen', title: pick.topic, meta: { topic: { rubric, idx: pick.idx, reset: pick.reset }, ideaUsed: job.ideaId } };
     }
     case 'alert': {
+      if (job.move) {
+        const built = marketMoveFacts({ move: job.move, markets: await d.markets(), now });
+        return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['движение']}`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
+      }
       const built = alertFacts({ coin: job.coin, markets: await d.markets(), now });
       return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['изменение за последний час']} за час`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
     }
@@ -231,6 +234,7 @@ export function applyMeta(state, meta = {}, now = new Date()) {
     if (!state.used[rubric].includes(idx)) state.used[rubric].push(idx);
   }
   if (meta.alert) state.alerts[meta.alert.id] = meta.alert.at;
+  if (meta.move) state.moves = { ...(state.moves || {}), [meta.move.id]: meta.move };
   if (meta.ath) state.ath[meta.ath.id] = meta.ath.at;
   if (meta.story) state.newsUsed = [...(state.newsUsed || []), meta.story];
   if (meta.slang) state.used.slang = [...(state.used.slang || []).filter((x) => x !== meta.slang), meta.slang];

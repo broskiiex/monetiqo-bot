@@ -4,7 +4,7 @@ import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
 import { fngColor as fngColorHex } from './cards.js';
 import { storyLines, storyMark } from './news.js';
-import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, ruDate, TZ, kyivNow } from './config.js';
+import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, MARKET_MOVE, FOLLOW_SUPPRESS_H, ruDate, TZ, kyivNow } from './config.js';
 
 const RU_NAMES = {
   bitcoin: 'Биткоин',
@@ -261,10 +261,50 @@ export function weekFacts({ markets, fng, now = new Date() }) {
   return { facts, card, meta: {} };
 }
 
-// ——— Молния: резкое движение за час ———
-export function detectAlert(markets, alertsState = {}, now = new Date()) {
-  const top = regular(markets, ALERT_RULES.topN);
+// Изменение цены за последние h часов по почасовому графику CoinGecko
+export function changeOver(c, h) {
+  const sp = spark7(c);
+  const old = sp[sp.length - 1 - h];
+  if (!Number.isFinite(old) || !old || !c.current_price) return NaN;
+  return (c.current_price / old - 1) * 100;
+}
+
+// ——— Большое движение биткоина или эфира: за час, за 4 часа, за сутки или пробой круглого уровня ———
+export function detectMarketMove(markets, moves = {}, now = new Date()) {
+  for (const id of Object.keys(MARKET_MOVE)) {
+    const c = markets.find((m) => m.id === id);
+    if (!c?.current_price) continue;
+    const r = MARKET_MOVE[id];
+    // Эфир вслед за биткоином в ту же сторону — уже есть в посте про биткоин
+    const btcMove = moves.bitcoin;
+    if (id !== 'bitcoin' && btcMove && now.getTime() - Date.parse(btcMove.at) < FOLLOW_SUPPRESS_H * 3600e3 && Math.sign(ch24(c) || ch1h(c)) === Math.sign(btcMove.change)) continue;
+    const ch = { h1: ch1h(c), h4: changeOver(c, 4), h24: ch24(c) };
+    const last = moves[id];
+    const price = c.current_price;
+    const lvl = (p) => Math.floor(p / r.step);
+    const crossed = last?.price ? lvl(price) !== lvl(last.price) : false;
+    // какой период самый громкий
+    const hits = ['h24', 'h4', 'h1'].filter((k) => Number.isFinite(ch[k]) && Math.abs(ch[k]) >= r[k]);
+    if (!hits.length && !crossed) continue;
+    if (last) {
+      const since = now.getTime() - Date.parse(last.at);
+      const further = Math.abs(price / last.price - 1) * 100;
+      // уже писали: повторяем, только если цена ушла заметно дальше или пробит новый уровень
+      if (since < 3 * 3600e3 && further < 4) continue;
+      if (since < 12 * 3600e3 && further < 3 && !crossed) continue;
+    }
+    const period = hits[0] || (Math.abs(ch.h4) >= Math.abs(ch.h1) ? 'h4' : 'h1');
+    return { coin: c, period, change: ch[period], changes: ch, crossed, level: crossed ? (price > last.price ? lvl(price) : lvl(last.price)) * r.step : null };
+  }
+  return null;
+}
+
+// ——— Молния: резкое движение альткоина за час ———
+export function detectAlert(markets, alertsState = {}, now = new Date(), moves = {}) {
+  const top = regular(markets, ALERT_RULES.topN).filter((c) => !(c.id in MARKET_MOVE));
   const cooldown = ALERT_COIN_COOLDOWN_H * 3600e3;
+  const btc = markets.find((c) => c.id === 'bitcoin');
+  const btcMove = moves.bitcoin && now.getTime() - Date.parse(moves.bitcoin.at) < FOLLOW_SUPPRESS_H * 3600e3 ? moves.bitcoin : null;
   let bestHit = null;
   for (const c of top) {
     const ch = ch1h(c);
@@ -273,6 +313,8 @@ export function detectAlert(markets, alertsState = {}, now = new Date()) {
     if (Math.abs(ch) < limit) continue;
     const last = alertsState[c.id];
     if (last && now.getTime() - Date.parse(last) < cooldown) continue;
+    // Альт просто идёт за биткоином (тот же знак, после молнии по биткоину) — не отдельная новость
+    if (btcMove && Math.sign(ch) === Math.sign(btcMove.change) && Math.abs(ch - 2.5 * (ch1h(btc) || 0)) < limit) continue;
     const score = Math.abs(ch) / limit;
     if (!bestHit || score > bestHit.score) bestHit = { coin: c, score };
   }
@@ -304,6 +346,47 @@ export function alertFacts({ coin, markets, now = new Date() }) {
     },
   };
   return { facts, card, meta: { alert: { id: coin.id, at: now.toISOString() } } };
+}
+
+const PERIOD_RU = { h1: 'за последний час', h4: 'за 4 часа', h24: 'за сутки' };
+export function marketMoveFacts({ move, markets, now = new Date() }) {
+  const c = move.coin;
+  const sp = [...spark24(c).slice(0, -1), c.current_price];
+  const lo = Math.min(...sp);
+  const hi = Math.max(...sp);
+  const top20 = regular(markets, 20).filter((m) => m.id !== c.id);
+  const down = top20.filter((m) => ch24(m) < 0).length;
+  const losers = [...top20].sort((a, b) => ch24(a) - ch24(b)).slice(0, 3);
+  const gainers = [...top20].sort((a, b) => ch24(b) - ch24(a)).slice(0, 3);
+  const facts = {
+    монета: label(c),
+    'цена сейчас': fmtPrice(c.current_price),
+    'движение': `${fmtPct(move.change)} ${PERIOD_RU[move.period]}`,
+    'за час': fmtPct(move.changes.h1),
+    'за 4 часа': fmtPct(move.changes.h4),
+    'за 24 часа': fmtPct(move.changes.h24),
+    'минимум за сутки (по часовому графику)': fmtPrice(lo),
+    'максимум за сутки (по часовому графику)': fmtPrice(hi),
+    'остальной топ-20 за сутки': `упали ${down} из ${top20.length}`,
+    [move.change < 0 ? 'сильнее всех упали' : 'сильнее всех выросли']: (move.change < 0 ? losers : gainers).map((m) => `${sym(m)} ${fmtPct(ch24(m))}`).join(', '),
+  };
+  if (move.level) facts['пробит круглый уровень'] = fmtPrice(move.level);
+  const card = {
+    type: 'alert',
+    data: {
+      name: coinName(c),
+      symbol: sym(c),
+      change1h: move.change,
+      changeText: fmtPct(move.change),
+      periodText: PERIOD_RU[move.period],
+      change24: ch24(c),
+      change24Text: fmtPct(ch24(c)),
+      priceText: fmtPrice(c.current_price),
+      spark24: sp,
+      time: timeKyiv(now),
+    },
+  };
+  return { facts, card, meta: { alert: { id: c.id, at: now.toISOString() }, move: { id: c.id, at: now.toISOString(), price: c.current_price, change: move.change } } };
 }
 
 // ——— Новый рекорд (исторический максимум) ———

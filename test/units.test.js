@@ -15,6 +15,7 @@ import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart, RSS, RSS_RU } from './fixtures.js';
 import { findSequels } from '../src/news.js';
+import { detectMarketMove, detectAlert, marketMoveFacts } from '../src/facts.js';
 
 test('словарь: ответы короткие, id уникальные, слова находятся в живой речи', () => {
   assert.ok(GLOSSARY.length >= 120, `слов: ${GLOSSARY.length}`);
@@ -237,4 +238,52 @@ test('память канала: новые новости по нашей ст�
   posts[500].at = '2026-12-03T18:00:00Z';
   posts[500].sequels = 3;
   assert.ok(!findSequels({ headlines, markets, posts, used: [], now }).some((x) => x.mid === '500'));
+});
+
+// Монета для проверки молний: почасовой график за неделю идёт от start к цене сейчас
+function coinAt(id, symbol, rank, price, h1, h24, start) {
+  const spark = Array.from({ length: 168 }, (_, i) => start + ((price - start) * i) / 167);
+  return {
+    id, symbol, name: id, market_cap_rank: rank, market_cap: 1e12 / rank, current_price: price,
+    price_change_percentage_1h_in_currency: h1, price_change_percentage_24h_in_currency: h24, price_change_percentage_7d_in_currency: h24,
+    sparkline_in_7d: { price: spark },
+  };
+}
+
+test('молния: обвал биткоина важнее альтов, альты вслед за ним не спамят', () => {
+  const now = new Date('2026-12-04T23:06:00Z');
+  const markets = [
+    coinAt('bitcoin', 'btc', 1, 46014, -4.3, -11.2, 56000),
+    coinAt('ethereum', 'eth', 2, 2950, -8.1, -14, 3600),
+    coinAt('dogecoin', 'doge', 8, 0.31, -15, -20, 0.4),
+    coinAt('bitcoin-cash', 'bch', 12, 480, -9, -15, 600),
+    coinAt('litecoin', 'ltc', 15, 98, -8, -14, 120),
+    coinAt('ripple', 'xrp', 4, 2.1, -1, -6, 2.3),
+  ];
+  const mv = detectMarketMove(markets, {}, now);
+  assert.equal(mv.coin.id, 'bitcoin', 'первым — биткоин, даже если альты упали сильнее');
+  assert.equal(mv.period, 'h24');
+  const facts = marketMoveFacts({ move: mv, markets, now }).facts;
+  assert.match(facts['движение'], /за сутки/);
+  assert.match(facts['остальной топ-20 за сутки'], /упали 5 из 5/);
+
+  const moves = { bitcoin: { id: 'bitcoin', at: now.toISOString(), price: 46014, change: mv.change } };
+  const later = new Date('2026-12-04T23:21:00Z');
+  assert.equal(detectMarketMove(markets, moves, later), null, 'эфир вслед за биткоином и повтор по биткоину — не новость');
+  assert.equal(detectAlert(markets, {}, later, moves), null, 'альты, которые просто падают вместе с рынком, не дают молний');
+
+  // Через час биткоин пробил 45 000 и ушёл ещё на 9% ниже — это новая молния
+  markets[0] = coinAt('bitcoin', 'btc', 1, 41800, -6, -18, 56000);
+  const again = detectMarketMove(markets, moves, new Date('2026-12-05T00:10:00Z'));
+  assert.equal(again?.coin.id, 'bitcoin');
+  assert.equal(again.level, 45000);
+});
+
+test('молния: медленное сползание биткоина за сутки тоже ловится', () => {
+  const now = new Date('2026-12-05T05:00:00Z');
+  const markets = [coinAt('bitcoin', 'btc', 1, 44500, -0.8, -13.6, 60000), coinAt('ethereum', 'eth', 2, 3000, -0.5, -4, 3100)];
+  const mv = detectMarketMove(markets, {}, now);
+  assert.equal(mv?.coin.id, 'bitcoin');
+  assert.equal(mv.period, 'h24');
+  assert.equal(detectMarketMove([coinAt('bitcoin', 'btc', 1, 50000, -0.3, -1.2, 50500)], {}, now), null, 'обычный день — тишина');
 });

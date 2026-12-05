@@ -351,7 +351,7 @@ export function alertSvg(d, brand) {
 ${t(60, 230, d.name, { size: 52, weight: 800 })}
 ${t(60 + d.name.length * 31 + 20, 230, d.symbol, { size: 34, weight: 700, color: C.muted })}
 ${t(60, 390, d.changeText, { size: 150, weight: 800, color })}
-${t(66, 478, 'за последний час', { size: 32, weight: 600, color: C.muted })}
+${t(66, 478, d.periodText || 'за последний час', { size: 32, weight: 600, color: C.muted })}
 ${t(1020, 330, d.priceText, { size: 56, weight: 800, anchor: 'end' })}
 ${t(1020, 380, `за сутки ${d.change24Text}`, { size: 30, weight: 700, color: trendColor(d.change24), anchor: 'end' })}
 ${chart(d.spark24 || [], { x0: 60, y0: 540, w: 960, h: 380, color, id: 'a1' })}

@@ -63,7 +63,16 @@ export const ALERT_RULES = {
 };
 export const ALERT_CHECK_EVERY_MIN = 15;
 export const ALERT_COIN_COOLDOWN_H = 6;
-export const ALERTS_PER_DAY = 4;
+export const ALERTS_PER_DAY = 3; // молнии по альткоинам
+// Большие движения биткоина и эфира — главная новость, у них свой лимит и приоритет над альтами.
+// Срабатывает, если за час, за 4 часа или за сутки движение больше порога, или пробит круглый уровень.
+export const MARKET_MOVE = {
+  bitcoin: { h1: 2, h4: 4, h24: 7, step: 5000 },
+  ethereum: { h1: 3, h4: 6, h24: 10, step: 250 },
+};
+export const MOVES_PER_DAY = 4;
+// После молнии по биткоину альты, которые просто падают или растут вместе с ним, молнией не считаются
+export const FOLLOW_SUPPRESS_H = 3;
 export const ATH_TOP_N = 50;
 export const ATH_PER_DAY = 2;
 // Ночью посты выходят без звука
