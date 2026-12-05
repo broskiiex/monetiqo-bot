@@ -13,7 +13,7 @@ import { calendarRunsOut, CALENDAR_LAST_DATE } from './events.js';
 
 export const MANUAL_RUBRICS = [
   'market', 'news', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll',
-  'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'sequel', 'result',
+  'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'sequel', 'chart', 'result',
 ];
 
 export const EMOJI = {

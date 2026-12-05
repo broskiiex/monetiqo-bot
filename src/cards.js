@@ -603,7 +603,52 @@ ${t(60, 170, 'События, которые могут качнуть рыно�
   return frame(out + footer(brand, 'Источники: ФРС, BLS, mempool.space'));
 }
 
+// «По графику»: дневной график за 60 дней, уровни Фибоначчи, поддержка и сопротивление, RSI
+export function taSvg(d, brand) {
+  const x0 = 60;
+  const y0 = 300;
+  const w = 720;
+  const h = 560;
+  const vals = d.closes.filter(Number.isFinite);
+  const levels = (d.levels || []).filter((l) => Number.isFinite(l.price));
+  const all = [...vals, ...levels.map((l) => l.price)];
+  const min = Math.min(...all);
+  const max = Math.max(...all);
+  const pad = (max - min) * 0.06 || 1;
+  const Y = (p) => y0 + h - ((p - (min - pad)) / (max - min + 2 * pad)) * h;
+  const X = (i) => x0 + (i / (vals.length - 1)) * w;
+  const color = d.change7 >= 0 ? C.green : C.red;
+  const path = vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const area = `${path} L${X(vals.length - 1).toFixed(1)},${y0 + h} L${x0},${y0 + h} Z`;
+  const kindColor = { fib: C.gold, support: C.green, resistance: C.red };
+  let lines = '';
+  const used = [];
+  for (const l of levels) {
+    const y = Y(l.price);
+    lines += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x0 + w}" y2="${y.toFixed(1)}" stroke="${kindColor[l.kind] || C.muted}" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.85"/>`;
+    // подписи справа не налезают друг на друга
+    let ly = y;
+    while (used.some((u) => Math.abs(u - ly) < 34)) ly += 34;
+    used.push(ly);
+    lines += t(x0 + w + 14, ly + 9, `${l.label} · ${l.priceText}`, { size: 23, weight: 700, color: kindColor[l.kind] || C.muted });
+  }
+  const last = vals.at(-1);
+  const body = `${header(d.title, d.date)}
+${t(60, 200, d.priceText, { size: 76, weight: 800 })}
+${t(60 + d.priceText.length * 44 + 24, 200, `за неделю ${d.change7Text}`, { size: 32, weight: 700, color })}
+${t(60, 252, d.subtitle || '', { size: 26, weight: 600, color: C.muted })}
+<defs><linearGradient id="taFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity="0.28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+<path d="${area}" fill="url(#taFill)"/>
+${lines}
+<path d="${path}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="${X(vals.length - 1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="11" fill="${color}" stroke="${C.bg1}" stroke-width="4"/>
+${t(60, 905, 'Дневной график за 60 дней', { size: 22, weight: 600, color: C.muted })}
+${d.rsiText ? t(1020, 905, d.rsiText, { size: 24, weight: 800, color: d.rsi < 30 ? C.green : d.rsi > 70 ? C.red : C.muted, anchor: 'end' }) : ''}`;
+  return frame(body + footer(brand));
+}
+
 const RENDER = {
+  ta: taSvg,
   slang: slangSvg,
   number: numberSvg,
   ifbought: ifboughtSvg,

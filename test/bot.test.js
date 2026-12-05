@@ -188,3 +188,17 @@ test('продолжение истории: новостной слот отв�
   const rec = Object.values(state.posts).find((p) => p.rubric === 'sequel');
   assert.ok(rec?.memory?.tokens.includes('solana'), 'продолжение тоже запомнено — у истории может быть следующая серия');
 });
+
+test('«По графику»: разбор биткоина с картинкой уровней, нейросеть получает тех. картину', async () => {
+  const now = new Date('2026-12-05T12:00:00Z');
+  const state = quietState(emptyState(), '2026-12-05', now);
+  state.queue.push({ rubric: 'chart', source: 'manual' });
+  const tg = fakeTg();
+  const calls = [];
+  await run(ctxFor(now, state, tg, calls));
+  const draft = Object.values(state.drafts)[0];
+  assert.equal(draft?.rubric, 'chart');
+  assert.equal(draft.kind, 'post');
+  assert.ok(tg.log.some((l) => l.m === 'photo' && l.chat === 42 && l.size > 100000), 'картинка с графиком и уровнями');
+  assert.ok(calls.some((c) => String(c).includes('тех. картина') && String(c).includes('RSI')), 'уровни и RSI посчитаны кодом и переданы нейросети');
+});

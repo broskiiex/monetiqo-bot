@@ -8,11 +8,57 @@ import {
 } from './facts-live.js';
 import { rankStories, storyLines, storyMark, storyMemory, coinMemory, findSequels } from './news.js';
 import { kyivNow } from './config.js';
+import { technicals } from './ta.js';
+import { fmtPrice, fmtPct } from './format.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { termById, pickTerm } from './glossary.js';
 import { upcomingEvents } from './events.js';
 
 export class SkipError extends Error {}
+
+// Теханализ по монете: дневной график за год + почасовой за неделю. Не получилось — пост выйдет без него.
+async function taFor(d, coin) {
+  if (!coin) return null;
+  const daily = await d.chart(coin.id).catch(() => null);
+  if (!daily?.length) return null;
+  return technicals({ id: coin.id, daily, hourly: coin.sparkline_in_7d?.price || [], price: coin.current_price });
+}
+
+function chartContent(coin, ta, now) {
+  const ch7 = coin.price_change_percentage_7d_in_currency;
+  const levels = [
+    ...ta.fib.filter((x) => [0.382, 0.5, 0.618].includes(x.f)).map((x) => ({ kind: 'fib', price: x.price, label: String(x.f).replace('.', ','), priceText: fmtPrice(x.price) })),
+    ...ta.supports.slice(0, 1).map((x) => ({ kind: 'support', price: x.price, label: 'поддержка', priceText: fmtPrice(x.price) })),
+  ];
+  const name = coin.id === 'bitcoin' ? 'БИТКОИН' : coin.id === 'ethereum' ? 'ЭФИР' : sym(coin);
+  return {
+    facts: {
+      монета: `${coin.name} (${sym(coin)})`,
+      'цена сейчас': fmtPrice(coin.current_price),
+      'за 24 часа': fmtPct(coin.price_change_percentage_24h_in_currency ?? coin.price_change_percentage_24h),
+      'за 7 дней': fmtPct(ch7),
+      'тех. картина (посчитано по графику)': ta.facts,
+    },
+    card: {
+      type: 'ta',
+      data: {
+        title: `${name} ПО ГРАФИКУ`,
+        date: new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', day: 'numeric', month: 'long' }).format(now),
+        priceText: fmtPrice(coin.current_price),
+        change7: ch7,
+        change7Text: fmtPct(ch7),
+        subtitle: ta.swing ? `Фибоначчи от ${ta.swing.down ? 'падения' : 'роста'} ${fmtPrice(ta.swing.down ? ta.swing.H : ta.swing.L)} → ${fmtPrice(ta.swing.down ? ta.swing.L : ta.swing.H)}` : 'Ключевые уровни',
+        closes: ta.closes,
+        levels,
+        rsi: ta.rsi,
+        rsiText: Number.isFinite(ta.rsi) ? `RSI ${Math.round(ta.rsi)}${ta.rsi < 30 ? ' · перепродан' : ta.rsi > 70 ? ' · перекуплен' : ''}` : '',
+      },
+    },
+    mode: 'strict',
+    title: `${coin.name} по графику`,
+    meta: {},
+  };
+}
 
 // ——— Продолжение истории: ответ на свой же старый пост, когда по ней появились новости ———
 const sequelsToday = (state, now) => (state.history || []).filter((h) => h.rubric === 'sequel' && kyivNow(new Date(h.at)).date === kyivNow(now).date).length;
@@ -79,12 +125,34 @@ export async function buildContent(ctx, job) {
     job = { ...job, coin };
   }
   switch (rubric) {
-    case 'market':
-      return { ...marketFacts({ markets: await d.markets(), extra: await d.extra(), global: await d.global(), fng: await d.fng(), now }), mode: 'strict', title: 'Рынок за ночь' };
+    case 'market': {
+      const markets = await d.markets();
+      const built = { ...marketFacts({ markets, extra: await d.extra(), global: await d.global(), fng: await d.fng(), now }), mode: 'strict', title: 'Рынок за ночь' };
+      // Уровни биткоина на сегодня — каждый день; полная тех. картина — когда рынок сильно двинулся
+      const btc = markets.find((c) => c.id === 'bitcoin');
+      const ta = await taFor(d, btc);
+      if (ta) {
+        built.facts['уровни биткоина на сегодня (по графику)'] = ta.today;
+        const big = Math.abs(btc.price_change_percentage_24h_in_currency ?? 0) >= 3 || Math.abs(btc.price_change_percentage_7d_in_currency ?? 0) >= 8;
+        if (big) built.facts['тех. картина биткоина (посчитано по графику)'] = ta.facts;
+      }
+      return built;
+    }
+    case 'chart': {
+      const markets = await d.markets();
+      const coin = markets.find((c) => c.id === (job.coinId || 'bitcoin'));
+      const ta = await taFor(d, coin);
+      if (!ta) throw new SkipError('не удалось получить график для теханализа');
+      return chartContent(coin, ta, now);
+    }
     case 'heatmap': {
       const markets = await d.markets();
       const stories = rankStories({ headlines: await d.headlines(), markets, now }).slice(0, 3);
-      return { ...heatmapFacts({ markets, now }), news: stories.flatMap((st) => storyLines(st, 2)), mode: 'strict', title: 'Итоги дня' };
+      const built = { ...heatmapFacts({ markets, now }), news: stories.flatMap((st) => storyLines(st, 2)), mode: 'strict', title: 'Итоги дня' };
+      const tr = await d.trending().catch(() => []);
+      const hot = tr.slice(0, 4).map((it) => `${String(it.symbol || '').toUpperCase()}${Number.isFinite(it.data?.price_change_percentage_24h?.usd) ? ` ${fmtPct(it.data.price_change_percentage_24h.usd)}` : ''}`).filter((x) => x.trim());
+      if (hot.length) built.facts['что больше всего ищут на CoinGecko'] = hot.join(', ');
+      return built;
     }
     case 'news': {
       const markets = await d.markets();
@@ -131,6 +199,8 @@ export async function buildContent(ctx, job) {
     case 'alert': {
       if (job.move) {
         const built = marketMoveFacts({ move: job.move, markets: await d.markets(), now });
+        const ta = await taFor(d, job.move.coin);
+        if (ta) built.facts['тех. картина (посчитано по графику)'] = ta.facts;
         return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['движение']}`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
       }
       const built = alertFacts({ coin: job.coin, markets: await d.markets(), now });

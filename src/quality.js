@@ -161,12 +161,15 @@ export function checkBody(body, { allowed, mode, length, ending, exempt = [], so
   const p = [];
   const max = MAX_LEN[length] || 760;
   const text = String(body || '').trim();
-  const emoji = (text.match(EMOJI) || []).length;
+  // Метки блоков «🎯 Уровни дня» и «📐 По графику» — часть формата: их эмодзи и тире не считаем
+  const blockLines = (line) => /^\s*(🎯|📐)/u.test(line);
+  const plainText = text.split('\n').filter((l) => !blockLines(l)).join('\n');
+  const emoji = (plainText.match(EMOJI) || []).length;
   if (text.length < 60) p.push('текст слишком короткий');
   if (text.length > max) p.push(`текст длиннее ${max} символов (${text.length}) — сократи`);
   if (emoji > 2) p.push('больше двух эмодзи');
   // В голосовании реакциями тире — часть формата («🔥 — держу»), их не считаем
-  const dashText = ending === 'vote' ? text.split('\n').slice(0, -1).join('\n') : text;
+  const dashText = ending === 'vote' ? plainText.split('\n').slice(0, -1).join('\n') : plainText;
   if ((dashText.match(/—|\s–\s/g) || []).length > 3) p.push('слишком много тире — перестрой фразы через союзы');
   if (/^\s*([-•*]|\d+[.)])\s/m.test(text)) p.push('списки со значками — пиши обычными абзацами');
   if (ending) {

@@ -1,6 +1,6 @@
 // «Мозг» канала: каждое утро смотрит на рынок, новости, события, вопросы подписчиков и реакции
 // на прошлые посты — и решает, что поставить в свободные слоты. Раз в неделю разбирает канал целиком.
-import { GROUPS, BASE_SCORE, WEEKLY_CAP, RUBRIC_NAMES, kyivNow, ruDate } from './config.js';
+import { GROUPS, BASE_SCORE, WEEKLY_CAP, RUBRIC_NAMES, kyivNow, ruDate, MAJORS } from './config.js';
 import { EDITOR_SYSTEM, WEEKLY_SYSTEM } from './prompts.js';
 import { weightsBy, summary, subsGrowth, engagement, ENDING_NAMES } from './stats.js';
 import { termContext, numberCandidates, pickIfBought, followupCandidates } from './facts-live.js';
@@ -98,8 +98,9 @@ export async function candidates(ctx, mc) {
   // ——— «Рынок и истории» ———
   await safe(() => {
     const recent = new Set((state.recentMovers || []).map((r) => r.id));
-    const movers = regular(mc.markets)
-      .filter((c) => Number.isFinite(ch24(c)) && !recent.has(c.id))
+    // «Почему вырос/упал» — только главные монеты
+    const movers = mc.markets
+      .filter((c) => MAJORS.includes(c.id) && Number.isFinite(ch24(c)) && Math.abs(ch24(c)) >= 3 && !recent.has(c.id))
       .sort((a, b) => Math.abs(ch24(b)) - Math.abs(ch24(a)));
     const c = movers[0];
     if (!c) return null;
@@ -110,6 +111,18 @@ export async function candidates(ctx, mc) {
       why: `${label(c)} ${fmtPct(ch24(c))} за сутки${news ? ', и об этом пишут' : ''}`,
       score: BASE_SCORE.why * Math.max(0.6, Math.min(1.8, 0.6 + 0.5 * strength)) * (news ? 1.2 : 1),
       job: {},
+    });
+  });
+  await safe(() => {
+    // «По графику»: чаще, когда биткоин сильно двинулся
+    const btc = mc.markets.find((c) => c.id === 'bitcoin');
+    if (!btc) return null;
+    const move = Math.max(Math.abs(ch24(btc) || 0) / 4, Math.abs(btc.price_change_percentage_7d_in_currency || 0) / 8);
+    return cand('chart', {
+      title: 'Биткоин по графику: уровни и сценарии',
+      why: move >= 1 ? `биткоин ${fmtPct(ch24(btc))} за сутки — всем интересно, где дно и куда дальше` : 'спокойный разбор уровней',
+      score: BASE_SCORE.chart * Math.max(0.6, Math.min(1.7, 0.6 + 0.6 * move)),
+      job: { coinId: 'bitcoin' },
     });
   });
   await safe(async () => {

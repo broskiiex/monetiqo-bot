@@ -15,7 +15,8 @@ import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
 import { makeMarkets, GLOBAL, FNG, CHAIN, makeChart, RSS, RSS_RU } from './fixtures.js';
 import { findSequels } from '../src/news.js';
-import { detectMarketMove, detectAlert, marketMoveFacts } from '../src/facts.js';
+import { detectMarketMove, detectAlert, marketMoveFacts, detectAth, altsDigest } from '../src/facts.js';
+import { technicals, rsi } from '../src/ta.js';
 
 test('словарь: ответы короткие, id уникальные, слова находятся в живой речи', () => {
   assert.ok(GLOSSARY.length >= 120, `слов: ${GLOSSARY.length}`);
@@ -286,4 +287,34 @@ test('молния: медленное сползание биткоина за 
   assert.equal(mv?.coin.id, 'bitcoin');
   assert.equal(mv.period, 'h24');
   assert.equal(detectMarketMove([coinAt('bitcoin', 'btc', 1, 50000, -0.3, -1.2, 50500)], {}, now), null, 'обычный день — тишина');
+});
+
+test('отдельные посты — только главные монеты: мемы и мелкие альты молний и рекордов не дают', () => {
+  const now = new Date('2026-12-05T10:00:00Z');
+  const doge = coinAt('dogecoin', 'doge', 8, 0.31, -15, -20, 0.4);
+  const sol = coinAt('solana', 'sol', 5, 150, -5.2, -9, 170);
+  assert.equal(detectAlert([doge], {}, now, {}), null, 'DOGE −15% за час — не отдельный пост');
+  assert.equal(detectAlert([doge, sol], {}, now, {})?.id, 'solana', 'Solana — главная монета, молния есть');
+  const meme = { ...coinAt('bitway', 'btw', 40, 1.2, 2, 30, 0.8), ath_date: now.toISOString(), ath_change_percentage: 0 };
+  assert.equal(detectAth([meme], {}, now), null, 'рекорд мелкой монеты — только в итогах дня');
+  const digest = altsDigest([meme, doge, sol, coinAt('pepe', 'pepe', 30, 0.00001, 1, 12, 0.00001)], now);
+  assert.match(digest['мемкоины за сутки'], /DOGE −20,0%.*PEPE \+12,0%|DOGE −20%.*PEPE \+12%/);
+  assert.match(digest['новый рекорд цены за сутки'], /BTW/);
+});
+
+test('теханализ: после обвала — Фибо от падения, поддержки ниже, оба сценария и перепроданность', () => {
+  const closes = [...Array.from({ length: 330 }, (_, i) => 50000 + (i / 329) * 10000), ...Array.from({ length: 20 }, () => 60000), ...Array.from({ length: 15 }, (_, i) => 60000 - (i + 1) * 1200)];
+  const price = closes.at(-1); // 42 000
+  const ta = technicals({ id: 'bitcoin', daily: closes.map((p, i) => ({ t: i, p })), hourly: [], price });
+  assert.ok(ta.swing.down, 'последнее движение — падение');
+  assert.equal(Math.round(ta.swing.H), 60000);
+  const f382 = ta.fib.find((x) => x.f === 0.382).price;
+  assert.ok(Math.abs(f382 - (42000 + 18000 * 0.382)) < 300, `0,382 ≈ 48 876, а не ${f382}`);
+  assert.ok(ta.supports.every((x) => x.price < price) && ta.resistances.every((x) => x.price > price));
+  assert.ok(ta.supports.some((x) => x.price === 40000), 'круглый уровень 40 000 — поддержка');
+  assert.ok(ta.rsi < 30, 'после 15 красных дней подряд RSI в перепроданности');
+  assert.match(ta.facts['сценарий, если удержит поддержку'], /отскок/);
+  assert.match(ta.facts['сценарий, если пробьёт поддержку'], /40\s000/u);
+  assert.match(ta.today, /поддержка .* сопротивление/);
+  assert.equal(Math.round(rsi([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])), 100);
 });

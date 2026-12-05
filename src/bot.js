@@ -155,7 +155,8 @@ export async function produce(ctx, job) {
         text = await writePost({
           llm: ctx.llm,
           rubric,
-          length: job.length || pickLength(rubric, ctx.random),
+          // с блоком «По графику» нужен запас по длине
+          length: job.length || (rubric === 'chart' || Object.keys(built.facts || {}).some((k) => k.startsWith('тех. картина')) ? 'long' : pickLength(rubric, ctx.random)),
           ending,
           facts: built.facts,
           mode: built.mode,

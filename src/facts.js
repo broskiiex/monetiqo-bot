@@ -4,7 +4,7 @@ import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
 import { fngColor as fngColorHex } from './cards.js';
 import { storyLines, storyMark } from './news.js';
-import { KEY_COINS, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, MARKET_MOVE, FOLLOW_SUPPRESS_H, ruDate, TZ, kyivNow } from './config.js';
+import { KEY_COINS, MAJORS, MEMES, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, MARKET_MOVE, FOLLOW_SUPPRESS_H, ruDate, TZ, kyivNow } from './config.js';
 
 const RU_NAMES = {
   bitcoin: 'Биткоин',
@@ -107,6 +107,23 @@ export function marketFacts({ markets, extra = [], global, fng, now = new Date()
 // Плитка для тепловой карты: символ, цена, изменение, капитализация (от неё размер)
 export const tileOf = (c) => ({ symbol: sym(c), change24: ch24(c), changeText: fmtPct(ch24(c)), priceText: fmtPrice(c.current_price), mcap: c.market_cap || 0, image: c.image || null });
 
+// Итог дня по альтам и мемам: отдельных постов про них нет, всё — здесь
+export function altsDigest(markets, now = new Date()) {
+  const alts = regular(markets, 100).filter((c) => !MAJORS.includes(c.id) && Number.isFinite(ch24(c)));
+  const line = (list) => list.map((c) => `${sym(c)} ${fmtPct(ch24(c))}`).join(', ');
+  const up = [...alts].sort((a, b) => ch24(b) - ch24(a)).slice(0, 4);
+  const down = [...alts].sort((a, b) => ch24(a) - ch24(b)).slice(0, 4);
+  const memes = markets.filter((c) => MEMES.includes(c.id) && Number.isFinite(ch24(c))).slice(0, 6);
+  const records = regular(markets, 100).filter((c) => !MAJORS.includes(c.id) && c.ath_date && now.getTime() - Date.parse(c.ath_date) < 24 * 3600e3 && c.ath_change_percentage >= -3);
+  const out = {
+    'альты дня (топ-100 без главных монет): сильнее всех выросли': line(up),
+    'альты дня: сильнее всех упали': line(down),
+  };
+  if (memes.length) out['мемкоины за сутки'] = line(memes);
+  if (records.length) out['новый рекорд цены за сутки'] = records.slice(0, 3).map((c) => `${label(c)} ${fmtPrice(c.current_price)}`).join(', ');
+  return out;
+}
+
 export function heatmapFacts({ markets, now = new Date() }) {
   const top = regular(markets, 30);
   const up = top.filter((c) => ch24(c) > 0).length;
@@ -120,6 +137,7 @@ export function heatmapFacts({ markets, now = new Date() }) {
     'биткоин за 24 часа': btc ? fmtPct(ch24(btc)) : '—',
     'лучшая из топ-30': `${label(gainer)} ${fmtPct(ch24(gainer))}`,
     'худшая из топ-30': `${label(loser)} ${fmtPct(ch24(loser))}`,
+    ...altsDigest(markets, now),
   };
   const card = {
     type: 'heatmap',
@@ -143,8 +161,9 @@ export function matchHeadlines(coin, headlines) {
 
 export function whyFacts({ markets, headlines = [], recentMovers = [], now = new Date() }) {
   const recent = new Set(recentMovers.map((r) => r.id));
-  const candidates = regular(markets)
-    .filter((c) => Number.isFinite(ch24(c)) && !recent.has(c.id))
+  // «Почему вырос/упал» — только про главные монеты
+  const candidates = markets
+    .filter((c) => MAJORS.includes(c.id) && Number.isFinite(ch24(c)) && Math.abs(ch24(c)) >= 3 && !recent.has(c.id))
     .sort((a, b) => Math.abs(ch24(b)) - Math.abs(ch24(a)))
     .slice(0, 8);
   if (!candidates.length) throw new Error('Нет монет для разбора');
@@ -301,7 +320,8 @@ export function detectMarketMove(markets, moves = {}, now = new Date()) {
 
 // ——— Молния: резкое движение альткоина за час ———
 export function detectAlert(markets, alertsState = {}, now = new Date(), moves = {}) {
-  const top = regular(markets, ALERT_RULES.topN).filter((c) => !(c.id in MARKET_MOVE));
+  // только главные монеты (без биткоина и эфира — у них своя проверка); альты и мемы — в итогах дня
+  const top = markets.filter((c) => c.id in ALERT_RULES);
   const cooldown = ALERT_COIN_COOLDOWN_H * 3600e3;
   const btc = markets.find((c) => c.id === 'bitcoin');
   const btcMove = moves.bitcoin && now.getTime() - Date.parse(moves.bitcoin.at) < FOLLOW_SUPPRESS_H * 3600e3 ? moves.bitcoin : null;
@@ -309,7 +329,7 @@ export function detectAlert(markets, alertsState = {}, now = new Date(), moves =
   for (const c of top) {
     const ch = ch1h(c);
     if (!Number.isFinite(ch)) continue;
-    const limit = ALERT_RULES[c.id] ?? ALERT_RULES.other;
+    const limit = ALERT_RULES[c.id];
     if (Math.abs(ch) < limit) continue;
     const last = alertsState[c.id];
     if (last && now.getTime() - Date.parse(last) < cooldown) continue;
@@ -391,7 +411,8 @@ export function marketMoveFacts({ move, markets, now = new Date() }) {
 
 // ——— Новый рекорд (исторический максимум) ———
 export function detectAth(markets, athState = {}, now = new Date()) {
-  for (const c of regular(markets, ATH_TOP_N)) {
+  // отдельный пост о рекорде — только для главных монет; рекорды остальных попадают в итоги дня
+  for (const c of markets.filter((m) => MAJORS.includes(m.id))) {
     if (!c.ath_date || !Number.isFinite(c.ath_change_percentage)) continue;
     const age = now.getTime() - Date.parse(c.ath_date);
     if (age < 0 || age > 3 * 3600e3) continue;
