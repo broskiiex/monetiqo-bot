@@ -168,6 +168,8 @@ export async function fetchHeadlines(maxAgeHours = 36, now = Date.now()) {
 const STABLE_SYMBOLS = new Set([
   'usdt', 'usdc', 'dai', 'fdusd', 'tusd', 'usde', 'usds', 'pyusd', 'usdd', 'frax', 'busd', 'usd1', 'rlusd',
   'usdtb', 'eurc', 'eurt', 'gusd', 'usdp', 'lusd', 'susd', 'bsc-usd', 'usdx', 'usd0', 'usdg', 'xaut', 'paxg',
+  // рублёвый и прочие «стейблы» с тонким рынком: их скачки в сотни процентов — шум, а не новость
+  'a7a5', 'usd0++', 'eurs', 'xsgd', 'brz',
 ]);
 const WRAPPED_SYMBOLS = new Set([
   'wbtc', 'weth', 'steth', 'wsteth', 'weeth', 'cbbtc', 'reth', 'wbeth', 'lbtc', 'solvbtc', 'jitosol', 'msol',

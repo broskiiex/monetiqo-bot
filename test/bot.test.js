@@ -202,3 +202,28 @@ test('«По графику»: разбор биткоина с картинко
   assert.ok(tg.log.some((l) => l.m === 'photo' && l.chat === 42 && l.size > 100000), 'картинка с графиком и уровнями');
   assert.ok(calls.some((c) => String(c).includes('тех. картина') && String(c).includes('RSI')), 'уровни и RSI посчитаны кодом и переданы нейросети');
 });
+
+test('правка своими словами: ответ на превью дописывает абзац или заменяет пост', async () => {
+  const now = new Date('2026-12-05T12:00:00Z');
+  const state = quietState(emptyState(), '2026-12-05', now);
+  state.queue.push({ rubric: 'plain', source: 'manual' });
+  const tg = fakeTg();
+  await run(ctxFor(now, state, tg, []));
+  const draft = Object.values(state.drafts)[0];
+  const msg = (n, text) => ({ update_id: n, message: { message_id: 900 + n, chat: { id: 42, type: 'private' }, from: { id: 42 }, text, reply_to_message: { message_id: draft.ownerMessageId } } });
+
+  tg.updates.push(msg(1, '+ Я сам храню фразу в двух местах: на бумаге и в сейфе.'));
+  await run(ctxFor(new Date('2026-12-05T12:03:00Z'), state, tg, []));
+  assert.match(draft.body, /Я сам храню фразу в двух местах/);
+  assert.ok(draft.edited);
+  assert.ok(tg.log.some((l) => l.m === 'text' && l.chat === 42 && l.text.includes('Обновил черновик')));
+
+  const newHook = 'Ключ от кошелька — это бумажка у тебя дома';
+  tg.updates.push(msg(2, `${draft.hooks[0]}\n\nПолностью мой текст поста. Без нейросети.`));
+  await run(ctxFor(new Date('2026-12-05T12:06:00Z'), state, tg, []));
+  assert.equal(draft.body, 'Полностью мой текст поста. Без нейросети.');
+  tg.updates.push(msg(3, `Просто новый текст, заголовок оставь.`));
+  await run(ctxFor(new Date('2026-12-05T12:09:00Z'), state, tg, []));
+  assert.equal(draft.body, 'Просто новый текст, заголовок оставь.');
+  assert.ok(newHook);
+});

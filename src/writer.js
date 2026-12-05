@@ -4,24 +4,27 @@ import { parseLlmJson, review, allowedNumbers } from './quality.js';
 import { escapeHtml } from './format.js';
 
 // Веса концовок по рубрикам: чередуем, чтобы посты не звучали одинаково
+// Концовки. «Пожелание» убрано: оно давало «заваривай кофе» — сразу видно нейросеть.
+// Чаще всего пост просто заканчивается фактом (plain); голосование реакциями — примерно в каждом пятом посте.
 const ENDING_WEIGHTS = {
-  default: { punch: 36, vote: 22, more: 16, share: 10, wish: 16 },
-  market: { punch: 30, wish: 25, vote: 25, more: 20 },
-  heatmap: { wish: 35, punch: 30, vote: 20, more: 15 },
-  news: { punch: 35, more: 30, vote: 25, share: 10 },
-  plain: { share: 40, punch: 30, more: 15, wish: 10, vote: 5 },
-  scam: { share: 50, punch: 35, more: 15 },
-  alert: { punch: 65, vote: 25, more: 10 },
-  ath: { punch: 55, vote: 30, more: 15 },
-  slang: { share: 35, punch: 30, vote: 15, more: 20 },
-  number: { punch: 45, vote: 30, more: 25 },
-  ifbought: { punch: 45, vote: 35, share: 20 },
-  followup: { punch: 60, vote: 40 },
-  sequel: { punch: 50, more: 30, vote: 20 },
-  calendar: { wish: 35, share: 35, punch: 30 },
-  answer: { share: 35, punch: 30, more: 20, wish: 15 },
-  idea: { punch: 35, more: 35, share: 30 },
-  result: { punch: 50, wish: 30, vote: 20 },
+  default: { plain: 40, punch: 25, vote: 15, more: 10, share: 10 },
+  market: { plain: 40, punch: 25, vote: 20, more: 15 },
+  heatmap: { plain: 45, punch: 30, vote: 15, more: 10 },
+  news: { plain: 35, punch: 30, more: 20, vote: 10, share: 5 },
+  plain: { share: 35, plain: 30, punch: 25, more: 10 },
+  scam: { share: 45, plain: 30, punch: 25 },
+  alert: { plain: 55, punch: 35, vote: 10 },
+  ath: { plain: 45, punch: 35, vote: 20 },
+  slang: { share: 35, plain: 30, punch: 20, more: 15 },
+  number: { plain: 35, punch: 35, vote: 20, more: 10 },
+  ifbought: { plain: 30, punch: 30, vote: 25, share: 15 },
+  followup: { plain: 50, punch: 35, vote: 15 },
+  sequel: { plain: 50, punch: 30, more: 20 },
+  chart: { plain: 55, punch: 25, more: 20 },
+  calendar: { share: 45, plain: 35, punch: 20 },
+  answer: { share: 35, plain: 35, punch: 20, more: 10 },
+  idea: { plain: 35, punch: 30, more: 20, share: 15 },
+  result: { plain: 50, punch: 35, vote: 15 },
 };
 
 function weightedPick(weights, rnd) {

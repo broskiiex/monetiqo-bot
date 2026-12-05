@@ -36,6 +36,7 @@ calendar — неделя впереди · week — неделя в цифра�
 plain — простыми словами · scam — как разводят
 quiz — викторина · vote — опрос «о чём написать» · poll — прогноз по биткоину
 answer — ответ подписчику · idea — разбор идеи · best — лучшее за неделю
+chart — биткоин по графику · sequel — продолжение истории
 
 <b>Мозг бота</b>
 /plan — план на сегодня (кнопки «Заменить»)
@@ -50,6 +51,11 @@ answer — ответ подписчику · idea — разбор идеи · 
 /alerts on или off — молнии и рекорды
 /replies on или off — ответы на «что такое …» в комментариях
 /pics — сколько постов с картинкой, а сколько просто текстом
+
+✍️ <b>Правка своими словами:</b> ответь на черновик сообщением.
+«+ текст» — допишу твой абзац в конец поста.
+Скопировал пост, поправил и прислал ответом — заменю целиком (первая строка — заголовок).
+Просто текст — заменю текст поста, заголовок останется.
 /word памп — проверить словарь
 
 Кнопки срабатывают в течение ~5 минут.`;
@@ -301,6 +307,52 @@ export async function handleCommand(ctx, text) {
 }
 
 // ——— Кнопки ———
+// ——— Владелец правит черновик своими словами: отвечает на превью сообщением ———
+export async function handleDraftReply(ctx, m) {
+  const { state, tg, cfg } = ctx;
+  const replyId = m.reply_to_message?.message_id;
+  if (!replyId) return false;
+  const draft = Object.values(state.drafts).find((d) => d.ownerMessageId === replyId && d.status === 'pending');
+  if (!draft) return false;
+  const reply = (text) => tg.sendText(cfg.ownerId, text);
+  if (!['post', 'text'].includes(draft.kind) || draft.html || !draft.body) {
+    await reply('Этот черновик правится только кнопками.');
+    return true;
+  }
+  const before = { body: draft.body, hooks: [...draft.hooks], hookIdx: draft.hookIdx };
+  const text = String(m.text || '').trim();
+  const hook = draft.hooks[draft.hookIdx || 0];
+  // строки с ценами (🟢/🔴) и служебные пометки бот добавляет сам — из скопированного текста их убираем
+  const clean = (t) => t.split('\n').filter((l) => !/^\s*(🟢|🔴|↩️|🖼|📝|—\s*черновик)/u.test(l)).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (text.startsWith('+')) {
+    const add = text.slice(1).trim();
+    const paras = draft.body.split(/\n\s*\n/);
+    // голосование реакциями остаётся последним
+    if (draft.ending === 'vote' && paras.length > 1) paras.splice(paras.length - 1, 0, add);
+    else paras.push(add);
+    draft.body = paras.join('\n\n');
+  } else {
+    const lines = clean(text).split('\n');
+    const first = lines[0].trim();
+    if (lines.length > 1 && (draft.hooks.some((h) => h.trim() === first) || first === hook)) {
+      draft.hooks = [first, ...draft.hooks.filter((h) => h.trim() !== first)];
+      draft.hookIdx = 0;
+      draft.body = lines.slice(1).join('\n').trim();
+    } else {
+      draft.body = clean(text);
+    }
+  }
+  if (draft.kind === 'post' && captionOf(draft).replace(/<[^>]+>/g, '').length > 1024) {
+    Object.assign(draft, before);
+    await reply('Для подписи к картинке получилось длиннее 1024 знаков — сократи немного или убери картинку кнопкой «📝 Без картинки».');
+    return true;
+  }
+  draft.edited = true;
+  await refreshPreview(ctx, draft);
+  await reply('✍️ Обновил черновик — проверь и жми «✅ Опубликовать».');
+  return true;
+}
+
 export async function handleCallback(ctx, cq) {
   const { tg, cfg, state } = ctx;
   const [action, id] = String(cq.data || '').split(':');

@@ -16,7 +16,7 @@ import { applyReactionCount, applyPollUpdate, weightsBy } from './stats.js';
 import { makePlan, chosen, nextOption } from './brain.js';
 import { handleGroupMessage, handleDm } from './community.js';
 import { sendPreview, publish, doneKeyboard, quotesOf } from './drafts.js';
-import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList } from './owner.js';
+import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList, handleDraftReply } from './owner.js';
 
 export { draftKeyboard } from './drafts.js';
 
@@ -268,7 +268,7 @@ async function handleUpdates(ctx) {
         if (m.chat?.type === 'private') {
           if (m.from?.id === cfg.ownerId) {
             if (String(m.text || '').startsWith('/')) await handleCommand(ctx, m.text);
-            else if (m.text) await handleDm(ctx, m);
+            else if (m.text && !(await handleDraftReply(ctx, m))) await handleDm(ctx, m);
           } else if (m.text && state.settings.replies !== false) {
             await handleDm(ctx, m);
           }

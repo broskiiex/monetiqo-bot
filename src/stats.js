@@ -133,7 +133,8 @@ export function subsGrowth(state, now = new Date(), days = 7) {
 }
 
 export const ENDING_NAMES = {
-  punch: 'сильная последняя фраза',
+  plain: 'без концовки, на факте',
+  punch: 'цепляющая деталь в конце',
   vote: 'голосование реакциями',
   more: '«накидай 🔥 — разберу»',
   share: '«сохрани и перешли»',
