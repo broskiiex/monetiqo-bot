@@ -6,7 +6,8 @@
   "2026-12-05:market": "done",
   "2026-12-05:news": "done",
   "2026-12-05:poll": "done",
-  "2026-12-05:flex1": "done"
+  "2026-12-05:flex1": "done",
+  "2026-12-05:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -768,7 +769,7 @@
   "2026-12-05:alert": 4,
   "2026-12-05:move": 3
  },
- "lastAlertCheck": "2026-12-05T13:16:36.825Z",
+ "lastAlertCheck": "2026-12-05T13:31:10.351Z",
  "lastPlanDate": "2026-12-05",
  "newsUsed": [
   {
@@ -783,14 +784,27 @@
     "млрд"
    ],
    "at": "2026-12-05T08:31:11.663Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+etf+flare-networks+hack+quant-network+strategy",
+   "tokens": [
+    "cloudflare",
+    "speeds",
+    "quantum",
+    "deadline",
+    "saylor",
+    "bitcoin",
+    "upgrade"
+   ],
+   "at": "2026-12-05T13:31:10.351Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "wish",
   "punch",
   "vote",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -802,7 +816,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 21,
+ "nextId": 22,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -1022,6 +1036,70 @@
     ]
    },
    "gist": "Биткоин за сутки рухнул на 16,7% и сейчас торгуется по 42 729 $. Суточный разброс впечатляет: с пика в 51 929 $ монета свалилась прямо к текущему минимуму, без малейших тормозов пробив круглую отметку 45 000 $. За последние четыре часа падение ускорилось еще на 4,9%. Вместе с дедом посыпался практически весь рынок: из топ-20 в красной зоне сидят 17 монет. Тя"
+  },
+  "15": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "19,9% смыло за сутки на фоне оттоков из фондов",
+   "hookType": "number",
+   "ending": "punch",
+   "at": "2026-12-05T13:31:10.351Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 41818,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+etf+flare-networks+hack+quant-network+strategy",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase"
+    ]
+   },
+   "gist": "Фонды на биткоин потеряли 1,8 миллиарда долларов за сутки, а отскок у гиганта BlackRock не продержался дольше одного дня, пишет Crypto News. На фоне такого бегства крупного капитала в медиа снова всплыли старые страхи: CryptoSlate уже рассуждает об уязвимости ETF на 38 миллиардов долларов перед квантовыми компьютерами, пока Cloudflare сдвигает сроки по защит"
   }
  },
  "polls": {
@@ -1134,6 +1212,11 @@
    "rubric": "alert",
    "at": "2026-12-05T12:16:34.477Z",
    "title": "Молния: Биткоин (BTC) −16,7% за сутки"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-05T13:31:10.351Z",
+   "title": "Cloudflare Speeds Up Quantum Deadline as Saylor Says Bitcoin Can Upgrade"
   }
  ],
  "plan": {
