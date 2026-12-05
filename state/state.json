@@ -4,7 +4,8 @@
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done",
   "2026-12-05:market": "done",
-  "2026-12-05:news": "done"
+  "2026-12-05:news": "done",
+  "2026-12-05:poll": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -665,6 +666,44 @@
    "ending": "punch",
    "exempt": [],
    "ownerMessageId": 43
+  },
+  "18": {
+   "id": "18",
+   "rubric": "poll",
+   "kind": "poll",
+   "job": {
+    "rubric": "poll"
+   },
+   "track": null,
+   "memory": null,
+   "replyTo": null,
+   "title": "Опрос: где будет биткоин",
+   "status": "pending",
+   "createdAt": "2026-12-05T09:03:15.410Z",
+   "poll": {
+    "question": "Где будет биткоин в воскресенье, 13 декабря? Сейчас 45 117 $",
+    "options": [
+     "Ниже 43 000 $",
+     "От 43 000 до 47 000 $",
+     "Выше 47 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ]
+   },
+   "pollMeta": {
+    "kind": "predict",
+    "question": "Где будет биткоин в воскресенье, 13 декабря? Сейчас 45 117 $",
+    "options": [
+     "Ниже 43 000 $",
+     "От 43 000 до 47 000 $",
+     "Выше 47 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ],
+    "lo": 43000,
+    "hi": 47000,
+    "price": 45117,
+    "resolveDate": "2026-12-13"
+   },
+   "ownerMessageId": 45
   }
  },
  "queue": [],
@@ -734,7 +773,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 18,
+ "nextId": 19,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -1025,6 +1064,11 @@
    "rubric": "alert",
    "at": "2026-12-05T09:01:32.816Z",
    "title": "Молния: Биткоин (BTC) −11,6% за сутки"
+  },
+  {
+   "rubric": "poll",
+   "at": "2026-12-05T09:03:15.410Z",
+   "title": "Опрос: где будет биткоин"
   }
  ],
  "plan": {
