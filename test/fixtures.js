@@ -178,3 +178,20 @@ export function makeChart({ now = new Date('2026-12-04T06:10:00Z'), from = 160, 
 }
 
 export const CHAIN = { height: 976_800, fees: { fastestFee: 6, halfHourFee: 4, hourFee: 3 } };
+
+// Почасовые цены и объёмы за 90 дней (для свечей)
+export function makeHourly({ now = new Date('2026-12-04T06:10:00Z'), from = 60000, to = 97450, seed = 5 } = {}) {
+  const r = rng(seed);
+  const prices = [];
+  const volumes = [];
+  let noise = 0;
+  const n = 90 * 24;
+  for (let i = 0; i <= n; i++) {
+    const f = i / n;
+    noise = noise * 0.97 + (r() - 0.5) * 0.012;
+    const t = now.getTime() - (n - i) * 3600e3;
+    prices.push([t, (from + (to - from) * f) * (1 + noise)]);
+    volumes.push([t, 3e10 * (0.7 + r() * 0.6)]);
+  }
+  return { prices, volumes };
+}

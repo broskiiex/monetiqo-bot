@@ -9,12 +9,21 @@ import {
 import { rankStories, storyLines, storyMark, storyMemory, coinMemory, findSequels } from './news.js';
 import { kyivNow } from './config.js';
 import { technicals } from './ta.js';
+import { candlesFrom } from './charts.js';
 import { fmtPrice, fmtPct } from './format.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { termById, pickTerm } from './glossary.js';
 import { upcomingEvents } from './events.js';
 
 export class SkipError extends Error {}
+
+// Свечи для карточки: 4-часовые за последние days дней или дневные. Нет данных — карточка нарисует линию.
+async function candlesFor(d, coinId, { hours = 24, days = 60 } = {}) {
+  const h = await d.hourly(coinId).catch(() => null);
+  if (!h?.prices?.length) return null;
+  const all = candlesFrom(h.prices, h.volumes, hours);
+  return all.slice(-Math.round((days * 24) / hours));
+}
 
 // Теханализ по монете: дневной график за год + почасовой за неделю. Не получилось — пост выйдет без него.
 async function taFor(d, coin) {
@@ -147,7 +156,10 @@ export async function buildContent(ctx, job) {
       const coin = markets.find((c) => c.id === (job.coinId || 'bitcoin'));
       const ta = await taFor(d, coin);
       if (!ta) throw new SkipError('не удалось получить график для теханализа');
-      return { ...chartContent(coin, ta, now), meta: { ta: now.toISOString() } };
+      const built = chartContent(coin, ta, now);
+      const candles = await candlesFor(d, coin.id, { hours: 24, days: 90 });
+      if (candles) built.card.data.candles = candles;
+      return { ...built, meta: { ta: now.toISOString() } };
     }
     case 'heatmap': {
       const markets = await d.markets();
@@ -174,6 +186,9 @@ export async function buildContent(ctx, job) {
       if (photo) {
         built.card.photo = photo;
         built.meta = { ...built.meta, photo: photo.id };
+      } else {
+        // без живого фото новость выходит текстом — шаблонная карточка с заголовком смотрится как нейросеть
+        built.preferText = true;
       }
       return { ...built, mode: 'strict', title: story.items[0].title, memory: storyMemory(story), track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
     }
@@ -187,6 +202,8 @@ export async function buildContent(ctx, job) {
     case 'why': {
       const built = whyFacts({ markets: await d.markets(), headlines: await d.headlines(), recentMovers: state.recentMovers, now });
       const coin = (await d.markets()).find((c) => c.id === built.meta.mover.id);
+      const candles = coin ? await candlesFor(d, coin.id, { hours: 24, days: 45 }) : null;
+      if (candles) Object.assign(built.card.data, { candles, candleHours: 24 });
       const title = `Почему ${built.card.data.name} ${built.card.data.change24 > 0 ? 'вырос' : 'упал'}`;
       return { ...built, mode: 'strict', title, memory: coin ? coinMemory(coin.id, title) : null, track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
     }
@@ -204,6 +221,8 @@ export async function buildContent(ctx, job) {
     case 'alert': {
       if (job.move) {
         const built = marketMoveFacts({ move: job.move, markets: await d.markets(), now });
+        const candles = await candlesFor(d, job.move.coin.id, { hours: 4, days: 6 });
+        if (candles) Object.assign(built.card.data, { candles, candleHours: 4 });
         // блок «По графику» — не чаще раза в 8 часов, иначе он повторяется в каждой молнии
         const taFresh = !state.lastTaAt || now.getTime() - Date.parse(state.lastTaAt) > 8 * 3600e3;
         const ta = taFresh ? await taFor(d, job.move.coin) : null;
@@ -214,6 +233,8 @@ export async function buildContent(ctx, job) {
         return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['движение']}`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
       }
       const built = alertFacts({ coin: job.coin, markets: await d.markets(), now });
+      const candles = await candlesFor(d, job.coin.id, { hours: 4, days: 4 });
+      if (candles) Object.assign(built.card.data, { candles, candleHours: 4 });
       return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['изменение за последний час']} за час`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
     }
     case 'ath': {

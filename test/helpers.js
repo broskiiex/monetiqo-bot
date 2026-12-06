@@ -1,7 +1,7 @@
 // Поддельные Telegram и нейросеть для тестов: бот гоняется целиком, без сети.
 import { loadEnv } from '../src/config.js';
 import { parseRss } from '../src/data.js';
-import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU, makeChart, CHAIN } from './fixtures.js';
+import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU, makeChart, CHAIN, makeHourly } from './fixtures.js';
 
 export const CHANNEL_ID = -1001234;
 
@@ -109,6 +109,7 @@ export function ctxFor(now, state, tg, llmCalls, { markets, llmOpts, random = ()
       headlines: async () => [...parseRss(RSS, 'CoinDesk'), ...parseRss(RSS_RU, 'ForkLog')],
       trending: async () => TRENDING.map((t) => ({ ...t })),
       chart: async () => makeChart({ now }),
+      hourly: async () => makeHourly({ now }),
       chain: async () => CHAIN,
     },
   };

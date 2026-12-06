@@ -3,6 +3,7 @@
 import sharp from 'sharp';
 import { escapeXml as x } from './format.js';
 import { coinIcon } from './icons.js';
+import { candleChartSvg, embedSvg } from './charts.js';
 
 export const OUT_SIZE = 2560; // максимум, который Telegram хранит у фото в HD
 const W = 1080;
@@ -255,6 +256,11 @@ export function heatFill(ch) {
 // Чем больше плитка — тем крупнее всё внутри; в мелких остаётся только символ.
 function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
   const items = tiles.filter((tl) => tl.mcap > 0).map((tl) => ({ ...tl, value: tl.mcap ** power }));
+  // одна монета (обычно биткоин) занимает не больше 30% карты — иначе остальные плитки нечитаемо мелкие
+  const total = items.reduce((a, b) => a + b.value, 0);
+  const rest = total - Math.max(...items.map((x) => x.value));
+  for (const it of items) if (it.value > rest * 0.43) it.value = rest * 0.43;
+  items.sort((a, b) => b.value - a.value);
   let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#05070B"/>`;
   for (const tl of squarify(items, x0, y0, w, h)) {
     const x = tl.x + gap / 2;
@@ -350,12 +356,16 @@ export function alertSvg(d, brand) {
   const body = `${header('МОЛНИЯ', d.time || '', C.gold, true)}
 ${t(60, 230, d.name, { size: 52, weight: 800 })}
 ${t(60 + d.name.length * 31 + 20, 230, d.symbol, { size: 34, weight: 700, color: C.muted })}
-${t(60, 390, d.changeText, { size: 150, weight: 800, color })}
+${d.candles ? `${t(60, 345, d.changeText, { size: 110, weight: 800, color })}
+${t(64, 392, d.periodText || 'за последний час', { size: 28, weight: 600, color: C.muted })}
+${t(1020, 300, d.priceText, { size: 52, weight: 800, anchor: 'end' })}
+${t(1020, 346, d.subText || `за сутки ${d.change24Text}`, { size: 28, weight: 700, color: trendColor(d.subChange ?? d.change24), anchor: 'end' })}
+${embedSvg(candleChartSvg({ candles: d.candles, hours: d.candleHours || 4, width: 1000, height: 520, levels: d.levels || [] }), 40, 418, 1000, 520)}` : `${t(60, 390, d.changeText, { size: 150, weight: 800, color })}
 ${t(66, 478, d.periodText || 'за последний час', { size: 32, weight: 600, color: C.muted })}
 ${t(1020, 330, d.priceText, { size: 56, weight: 800, anchor: 'end' })}
 ${t(1020, 380, `за сутки ${d.change24Text}`, { size: 30, weight: 700, color: trendColor(d.change24), anchor: 'end' })}
 ${chart(d.spark24 || [], { x0: 60, y0: 540, w: 960, h: 380, color, id: 'a1' })}
-${t(60, 950, 'График за 24 часа', { size: 24, weight: 600, color: C.muted })}`;
+${t(60, 950, 'График за 24 часа', { size: 24, weight: 600, color: C.muted })}`}`;
   return frame(body + footer(brand), { glow: color });
 }
 
@@ -375,12 +385,16 @@ export function whySvg(d, brand) {
   const body = `${header('ПОЧЕМУ ЭТО СЛУЧИЛОСЬ', d.date)}
 ${t(60, 230, d.name, { size: 56, weight: 800 })}
 ${t(60, 280, `${d.symbol} · №${d.rank} по капитализации`, { size: 30, weight: 600, color: C.muted })}
-${t(60, 440, d.changeText, { size: 150, weight: 800, color })}
+${d.candles ? `${t(60, 395, d.changeText, { size: 110, weight: 800, color })}
+${t(64, 440, 'за сутки', { size: 28, weight: 600, color: C.muted })}
+${t(1020, 360, d.priceText, { size: 52, weight: 800, anchor: 'end' })}
+${t(1020, 406, `за неделю ${d.change7dText}`, { size: 28, weight: 700, color: trendColor(d.change7d), anchor: 'end' })}
+${embedSvg(candleChartSvg({ candles: d.candles, hours: d.candleHours || 24, width: 1000, height: 470, maPeriod: 20 }), 40, 462, 1000, 470)}` : `${t(60, 440, d.changeText, { size: 150, weight: 800, color })}
 ${t(66, 528, 'за сутки', { size: 32, weight: 600, color: C.muted })}
 ${t(1020, 420, d.priceText, { size: 54, weight: 800, anchor: 'end' })}
 ${t(1020, 470, `за неделю ${d.change7dText}`, { size: 30, weight: 700, color: trendColor(d.change7d), anchor: 'end' })}
 ${chart(d.spark7d || [], { x0: 60, y0: 575, w: 960, h: 345, color, id: 'w1' })}
-${t(60, 958, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`;
+${t(60, 958, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`}`;
   return frame(body + footer(brand), { glow: color });
 }
 
@@ -605,45 +619,17 @@ ${t(60, 170, 'События, которые могут качнуть рыно�
 
 // «По графику»: дневной график за 60 дней, уровни Фибоначчи, поддержка и сопротивление, RSI
 export function taSvg(d, brand) {
-  const x0 = 60;
-  const y0 = 300;
-  const w = 720;
-  const h = 560;
-  const vals = d.closes.filter(Number.isFinite);
-  const levels = (d.levels || []).filter((l) => Number.isFinite(l.price));
-  const all = [...vals, ...levels.map((l) => l.price)];
-  const min = Math.min(...all);
-  const max = Math.max(...all);
-  const pad = (max - min) * 0.06 || 1;
-  const Y = (p) => y0 + h - ((p - (min - pad)) / (max - min + 2 * pad)) * h;
-  const X = (i) => x0 + (i / (vals.length - 1)) * w;
   const color = d.change7 >= 0 ? C.green : C.red;
-  const path = vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
-  const area = `${path} L${X(vals.length - 1).toFixed(1)},${y0 + h} L${x0},${y0 + h} Z`;
   const kindColor = { fib: C.gold, support: C.green, resistance: C.red };
-  let lines = '';
-  const used = [];
-  for (const l of levels) {
-    const y = Y(l.price);
-    lines += `<line x1="${x0}" y1="${y.toFixed(1)}" x2="${x0 + w}" y2="${y.toFixed(1)}" stroke="${kindColor[l.kind] || C.muted}" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.85"/>`;
-    // подписи справа не налезают друг на друга
-    let ly = y;
-    while (used.some((u) => Math.abs(u - ly) < 34)) ly += 34;
-    used.push(ly);
-    lines += t(x0 + w + 14, ly + 9, `${l.label} · ${l.priceText}`, { size: 23, weight: 700, color: kindColor[l.kind] || C.muted });
-  }
-  const last = vals.at(-1);
+  const levels = (d.levels || []).map((l) => ({ price: l.price, label: `${l.label} · ${l.priceText}`, color: kindColor[l.kind] || C.muted }));
+  const chartSvg = d.candles ? candleChartSvg({ candles: d.candles, hours: 24, width: 1000, height: 640, levels, maPeriod: 50 }) : null;
   const body = `${header(d.title, d.date)}
 ${t(60, 200, d.priceText, { size: 76, weight: 800 })}
 ${t(60 + d.priceText.length * 44 + 24, 200, `за неделю ${d.change7Text}`, { size: 32, weight: 700, color })}
 ${t(60, 252, d.subtitle || '', { size: 26, weight: 600, color: C.muted })}
-<defs><linearGradient id="taFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity="0.28"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
-<path d="${area}" fill="url(#taFill)"/>
-${lines}
-<path d="${path}" fill="none" stroke="${color}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="${X(vals.length - 1).toFixed(1)}" cy="${Y(last).toFixed(1)}" r="11" fill="${color}" stroke="${C.bg1}" stroke-width="4"/>
-${t(60, 905, 'Дневной график за 60 дней', { size: 22, weight: 600, color: C.muted })}
-${d.rsiText ? t(1020, 905, d.rsiText, { size: 24, weight: 800, color: d.rsi < 30 ? C.green : d.rsi > 70 ? C.red : C.muted, anchor: 'end' }) : ''}`;
+${chartSvg ? embedSvg(chartSvg, 40, 270, 1000, 640) : chart(d.closes || [], { x0: 60, y0: 300, w: 960, h: 560, color, id: 'ta1' })}
+${t(60, 935, d.candles ? 'Дневные свечи · жёлтая линия — средняя за 50 дней' : 'Дневной график', { size: 22, weight: 600, color: C.muted })}
+${d.rsiText ? t(1020, 935, d.rsiText, { size: 24, weight: 800, color: d.rsi < 30 ? C.green : d.rsi > 70 ? C.red : C.muted, anchor: 'end' }) : ''}`;
   return frame(body + footer(brand));
 }
 

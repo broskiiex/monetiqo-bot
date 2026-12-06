@@ -83,6 +83,7 @@ function makeData(ctx) {
     headlines: () => once('headlines', () => f.headlines().catch(() => [])),
     trending: () => once('trending', () => f.trending()),
     chart: (id) => once(`chart:${id}`, () => f.chart(id)),
+    hourly: (id) => once(`hourly:${id}`, () => (f.hourly ? f.hourly(id) : Promise.reject(new Error('нет почасовых данных')))),
     chain: () => once('chain', () => (f.chain ? f.chain() : Promise.reject(new Error('нет источника')))),
     photo: (queries, used) => (f.photo ? f.photo(queries, used) : Promise.resolve(null)),
   };
@@ -159,7 +160,7 @@ export async function produce(ctx, job) {
     let kind = built.kind || (built.card ? 'post' : 'text');
     // Текстовый пост: картинку не рисуем, но описание карточки храним — вдруг владелец захочет её вернуть
     let cardSpec = null;
-    if (kind === 'post' && textOnly) {
+    if (kind === 'post' && (textOnly || built.preferText)) {
       kind = 'text';
       const { photo, ...rest } = built.card;
       cardSpec = rest;

@@ -93,7 +93,9 @@ test('все рубрики собираются без ошибок', async () 
     state.queue.push({ rubric: r, source: 'manual' });
     const tg = fakeTg();
     await run(ctxFor(new Date('2026-12-04T13:05:00Z'), state, tg, []));
-    assert.ok(tg.log.some((l) => l.m === 'photo'), `рубрика ${r} дала черновик`);
+    // «Простыми словами» и «Как разводят» теперь всегда текстом
+    const textual = ['plain', 'scam'].includes(r);
+    assert.ok(tg.log.some((l) => (textual ? l.m === 'text' && l.chat === 42 && l.kb : l.m === 'photo')), `рубрика ${r} дала черновик`);
     assert.ok(!tg.log.some((l) => l.m === 'text' && l.text.includes('⚠️')), `рубрика ${r} без ошибок`);
   }
 });

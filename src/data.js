@@ -69,6 +69,12 @@ export async function fetchChart(id, key, days = 365) {
   return (j.prices || []).map(([t, p]) => ({ t, p })).filter((x) => Number.isFinite(x.p));
 }
 
+// Почасовые цены и объёмы за 90 дней — из них собираются свечи (дневные и 4-часовые)
+export async function fetchHourly(id, key, days = 90) {
+  const j = await getJson(`${CG}/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`, cgHeaders(key));
+  return { prices: j.prices || [], volumes: j.total_volumes || [] };
+}
+
 // Сеть биткоина: высота блока (для отсчёта до халвинга) и комиссии
 export async function fetchChain() {
   const [heightRes, fees] = await Promise.all([

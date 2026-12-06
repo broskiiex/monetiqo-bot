@@ -400,6 +400,9 @@ export function marketMoveFacts({ move, markets, now = new Date() }) {
       change1h: move.change,
       changeText: fmtPct(move.change),
       periodText: PERIOD_RU[move.period],
+      // справа — другой период, чтобы не повторять большую цифру
+      subText: move.period === 'h24' ? `за 4 часа ${fmtPct(move.changes.h4)}` : `за сутки ${fmtPct(ch24(c))}`,
+      subChange: move.period === 'h24' ? move.changes.h4 : ch24(c),
       change24: ch24(c),
       change24Text: fmtPct(ch24(c)),
       priceText: fmtPrice(c.current_price),
