@@ -1,5 +1,5 @@
 {
- "offset": 542303732,
+ "offset": 542303733,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done",
@@ -1367,14 +1367,139 @@
    },
    "photoFileId": "AgACAgIAAxkDAANEaxWuE_YaJW6H31jmJ468j0Nyrr4AAo0taxuR_bFIczpTM3gLk08BAAMCAAN3AAM9BA",
    "ownerMessageId": 68
+  },
+  "41": {
+   "id": "41",
+   "rubric": "news",
+   "kind": "post",
+   "job": {
+    "rubric": "news"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 46077
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+hack+just+quant-network",
+    "tokens": [
+     "bitcoin",
+     "forecast",
+     "quantum",
+     "computing",
+     "fears",
+     "drag",
+     "utxo",
+     "management",
+     "just",
+     "locked",
+     "post",
+     "vault",
+     "elon",
+     "musk",
+     "agrees",
+     "extremely",
+     "safe",
+     "encryption",
+     "risk",
+     "transactions",
+     "introduced",
+     "tested",
+     "mainnet",
+     "a16z",
+     "backed",
+     "project",
+     "shield",
+     "attacks",
+     "today",
+     "laptop"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "just",
+     "hack"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Decrypt",
+     "url": "https://decrypt.co/384650/a16z-espresso-shield-bitcoin-quantum-attacks",
+     "tier": 2
+    },
+    {
+     "name": "ForkLog",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMkx2MnI1c1E1TGJDaFVGTFFNVElwd1RHSWJZcWpvNWVjX0VqTUFIMHZJVEJ0VWZZb2dnYmpRaWpzbHptdVNKZHRhR0pPRHJTb21zQmJjcDJnbEppc0RITjV1SjlOWFItOTRZaWJGWXBtRkFoTkpTRjZTWWdiS1ROUWJhNndEWlpsR0FBZWxtMWhBSGwtR3JjaV9hdS15X0E2WUx5Q0dPSmFieE1DNlY4dWtBV1RlcWZFWGcw?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Forbes",
+     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNMWo2c2p1eml4S0xaZnBtSG5LenlTTldPQklLcnFSRVZ5UHhrNUtfZ3NUU01aZ3JFLUNwNEVwNndwd1VHcTVVQzVoTEgzNmxsWEVtTDVsMC1EVGFRbFBOcDhlUnZSUGRLT2lSSk1oX0Y0dFlwZFJUTEZJaVRYZUh4UHB5S2JVMS1oNk9HY1JNRXB2RUtzcXhpYjRkN09vWFBkMzBLVXFXcXAwUDJYcEk1QTVKXzkwY29CbHRqWDZTcTVaVk9wM05rT0tJVW01cGdWdlRNb3AzMzRTYW53TlE?oc=5",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1796577702000,
+   "pct": [
+    [
+     610,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     2280,
+     [
+      "7д"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "Bitcoin forecast: quantum computing fears drag BTC to $50,000",
+   "status": "pending",
+   "createdAt": "2026-12-06T18:49:09.674Z",
+   "quotes": [
+    {
+     "symbol": "BTC",
+     "priceText": "46 077 $",
+     "changeText": "+6,1%",
+     "up": true
+    }
+   ],
+   "hooks": [
+    "Защиту биткоина от квантовых атак представили разработчики",
+    "Espresso Systems предложила метод защиты биткоина от квантовых угроз",
+    "Метод защиты биткоина от квантовых атак реализовали без обновления сети"
+   ],
+   "hookTypes": [
+    "context",
+    "who",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "Проект Espresso Systems представил метод защиты биткоина от квантовых атак без обновления сети, сообщает Decrypt. Инструмент позволяет владельцам монет заблокировать средства с помощью ноутбука.\n\nБиткоин торгуется на отметке 46 077 долларов после снижения на 22,8% за 7 дней.",
+   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— 10,8% за сутки прибавил биткоин\n— 9,1% за сутки прибавил рипл\n— 99,6% биткоинов можно защитить от квантовых компьютеров за 64 дня\n— 10,8% выжал эфир за 24 часа\n— 1,8 млрд долларов вывели из биткоин-ETF за неделю\nНи один заголовок не начинай с цифры.\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"дата\": \"6 декабря\",\n  \"кто сообщил\": \"Decrypt, ForkLog, Forbes\",\n  \"сколько изданий написали об этом\": \"8\",\n  \"монета в новости\": \"Биткоин (BTC)\",\n  \"цена сейчас\": \"46 077 $\",\n  \"за 24 часа\": \"+6,1%\",\n  \"за 7 дней\": \"−22,8%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin forecast: quantum computing fears drag BTC to $50,000 (StoneX, пересказ)\n- UTXO Management Just Locked Bitcoin In A Post-Quantum Vault (Bitcoin Magazine, пересказ)\n- Elon Musk Agrees Bitcoin is ‘Extremely Safe’ From Quantum and AI Encryption Risk (BeInCrypto, пересказ)\n- Quantum-safe Bitcoin transactions introduced and tested on mainnet (Digital Watch Observatory, пересказ)\n- This a16z-Backed Project Says It Can Shield Bitcoin From Quantum Attacks Today—With a Laptop (Decrypt, профильное издание) — Espresso Systems unveiled an experimental method that it says lets Bitcoin holders lock coins against future quantum attacks without a network upgrade.",
+   "allowed": [
+    6,
+    8,
+    46077,
+    6.1,
+    22.8,
+    50
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAANFaxWuyXMWPhCw2pM0aL8jvpolzP4AApEtaxuR_bFI0guj1je1n_EBAAMCAAN3AAM9BA",
+   "ownerMessageId": 69
   }
  },
- "queue": [
-  {
-   "rubric": "news",
-   "source": "manual"
-  }
- ],
+ "queue": [],
  "used": {
   "plain": [],
   "scam": [
@@ -1388,7 +1513,9 @@
   "ifbought": {
    "zcash": "2026-12-05T16:01:30.917Z"
   },
-  "photos": []
+  "photos": [
+   "b32352a2-9300-4e37-a135-5708d09cbc0b"
+  ]
  },
  "recentMovers": [
   {
@@ -1489,14 +1616,26 @@
     "убытков"
    ],
    "at": "2026-12-06T16:01:30.538Z"
+  },
+  {
+   "key": "bitcoin+hack+just+quant-network",
+   "tokens": [
+    "bitcoin",
+    "forecast",
+    "quantum",
+    "computing",
+    "fears",
+    "drag"
+   ],
+   "at": "2026-12-06T18:49:09.674Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "vote",
   "punch",
   "plain",
-  "vote"
+  "vote",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -1508,7 +1647,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 40,
+ "nextId": 42,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -2292,6 +2431,11 @@
    "rubric": "onchain",
    "at": "2026-12-06T18:46:01.973Z",
    "title": "Сеть биткоина"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-06T18:49:09.674Z",
+   "title": "Bitcoin forecast: quantum computing fears drag BTC to $50,000"
   }
  ],
  "plan": {
@@ -2421,7 +2565,15 @@
   "messageId": 55
  },
  "questions": [],
- "ideas": [],
+ "ideas": [
+  {
+   "id": "i40",
+   "type": "idea",
+   "title": "Почему графики падают так быстро и стоит ли паниковать",
+   "status": "new",
+   "at": "2026-12-06T18:49:09.674Z"
+  }
+ ],
  "subs": {
   "2026-12-05": 2,
   "2026-12-06": 4
@@ -2490,7 +2642,8 @@
  ],
  "layouts": {
   "asset": 0,
-  "onchain": 1
+  "onchain": 1,
+  "news": 0
  },
  "lastOnchainAt": "2026-12-06T18:46:01.973Z"
 }
