@@ -156,3 +156,12 @@ test('пустышки «буквально», «по сути» убирают�
   const { stripFillers } = await import('../src/writer.js');
   assert.equal(stripFillers('По сути, комиссия выросла вдвое. Это буквально рекорд года.'), 'Комиссия выросла вдвое. Это рекорд года.');
 });
+
+test('новости: то же событие другими словами — повтор (живой случай с квантовой защитой)', async () => {
+  const { sameStory } = await import('../src/news.js');
+  const tok = (t) => new Set(t.toLowerCase().replace(/[^\p{L}\d ]+/gu, ' ').split(/\s+/).filter((w) => w.length >= 4));
+  const mem = new Set(['bitcoin', 'attempts', 'recovery', 'toward', 'quantum', 'scare', 'selloff', 'espresso', 'move', 'holdings', 'safe', 'addresses', 'days', 'elon', 'musk']);
+  assert.ok(sameStory(tok('a16z-Backed Espresso Unveils Tool to Shield Bitcoin From Quantum Attacks Without a Fork'), mem));
+  assert.ok(!sameStory(tok('Bitcoin ETFs see record outflows as price falls'), mem));
+  assert.ok(!sameStory(tok('Espresso Systems raises funding round'), mem));
+});

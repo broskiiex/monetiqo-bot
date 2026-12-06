@@ -108,11 +108,20 @@ function clusterKey(c) {
 
 // Повтором считается история, которую разбирали за 3 дня, или которая совпадает с постом канала за 3 дня.
 // Развитие такой истории — уже не новая новость, а продолжение (findSequels).
+// Слова, которые есть почти в каждой крипто-новости: по ним одно событие от другого не отличить
+const COMMON = new Set('bitcoin bitcoins биткоин биткоина биткоине ethereum эфир эфира crypto cryptocurrency криптовалюта криптовалюты etfs fund funds фонд фонды фондов investors traders trading today week weekly falls rises drops surges record billion million млрд млн долларов dollar dollars price prices news update analysis'.split(' '));
+// Одна история: заметная доля «особых» слов заголовка уже была в посте (минимум два таких слова)
+export function sameStory(tok, memTok) {
+  if (jaccard(tok, memTok) >= 0.4) return true;
+  const spec = [...tok].filter((w) => !COMMON.has(w));
+  const shared = spec.filter((w) => memTok.has(w));
+  return shared.length >= 2 && shared.length / Math.max(1, spec.length) >= 0.15;
+}
 function wasUsed(c, used = [], now = Date.now(), posts = {}) {
   const recent = used.filter((u) => now - Date.parse(u.at) < 72 * 3600e3);
-  if (recent.some((u) => (u.key === clusterKey(c) && u.key !== '') || c.items.some((i) => jaccard(i.tok, new Set(u.tokens || [])) >= 0.4))) return true;
+  if (recent.some((u) => (u.key === clusterKey(c) && u.key !== '') || c.items.some((i) => sameStory(i.tok, new Set(u.tokens || []))))) return true;
   const written = Object.values(posts || {}).filter((p) => p.memory?.kind === 'news' && now - Date.parse(p.at) < 72 * 3600e3);
-  return written.some((p) => c.items.some((i) => jaccard(i.tok, new Set(p.memory.tokens || [])) >= 0.4));
+  return written.some((p) => c.items.slice(0, 3).some((i) => sameStory(i.tok, new Set(p.memory.tokens || []))));
 }
 
 // ——— Надёжность источников ———
