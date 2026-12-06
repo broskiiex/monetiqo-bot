@@ -106,22 +106,58 @@ function clusterKey(c) {
   return [...c.entities].sort().join('+') || [...c.items[0].tok].slice(0, 4).sort().join('+');
 }
 
-function wasUsed(c, used = [], now = Date.now()) {
-  const recent = used.filter((u) => now - Date.parse(u.at) < 24 * 3600e3);
-  return recent.some((u) => u.key === clusterKey(c) && u.key !== '' || c.items.some((i) => jaccard(i.tok, new Set(u.tokens || [])) >= 0.4));
+// Повтором считается история, которую разбирали за 3 дня, или которая совпадает с постом канала за 3 дня.
+// Развитие такой истории — уже не новая новость, а продолжение (findSequels).
+function wasUsed(c, used = [], now = Date.now(), posts = {}) {
+  const recent = used.filter((u) => now - Date.parse(u.at) < 72 * 3600e3);
+  if (recent.some((u) => (u.key === clusterKey(c) && u.key !== '') || c.items.some((i) => jaccard(i.tok, new Set(u.tokens || [])) >= 0.4))) return true;
+  const written = Object.values(posts || {}).filter((p) => p.memory?.kind === 'news' && now - Date.parse(p.at) < 72 * 3600e3);
+  return written.some((p) => c.items.some((i) => jaccard(i.tok, new Set(p.memory.tokens || [])) >= 0.4));
 }
 
-export function rankStories({ headlines, markets, used = [], now = new Date(), maxAgeH = 18 }) {
+// ——— Надёжность источников ———
+// 1 — первоисточники и информагентства, 2 — профильные издания, 3 — пересказы и агрегаторы, 4 — Telegram и соцсети
+const TIER1 = /reuters|bloomberg|associated press|^ap$|ap news|financial times|wall street journal|^wsj|cnbc|new york times|^sec$|sec\.gov|securities and exchange commission|federal reserve|cftc|treasury|интерфакс|interfax/i;
+const TIER2 = /coindesk|the block|theblock|decrypt|cointelegraph|blockworks|dl news|forklog|bits\.media|incrypted|рбк|rbc|коммерсант|kommersant|ведомости|vedomosti|forbes|fortune|axios|barron|marketwatch|the information|techcrunch|financial news/i;
+const TIER4 = /t\.me|telegram|twitter|x\.com|reddit|youtube/i;
+export function outletTier(name = '') {
+  const n = String(name).trim();
+  if (TIER4.test(n)) return 4;
+  if (TIER1.test(n)) return 1;
+  if (TIER2.test(n)) return 2;
+  return 3;
+}
+
+// Подтверждена ли история: есть первоисточник/агентство или хотя бы одно профильное издание.
+// Одни пересказы и Telegram — не подтверждение.
+export function isConfirmed(c) {
+  return c.items.some((i) => outletTier(i.source) <= 2);
+}
+
+// Источники истории для ссылок: по одному на издание, сначала самые надёжные
+export function storySources(c, max = 3) {
+  const seen = new Map();
+  for (const i of c.items) {
+    const tier = outletTier(i.source);
+    if (tier >= 4 || seen.has(i.source)) continue;
+    seen.set(i.source, { name: i.source, url: i.link || null, tier });
+  }
+  return [...seen.values()].sort((a, b) => a.tier - b.tier || (b.url ? 1 : 0) - (a.url ? 1 : 0)).slice(0, max);
+}
+
+export function rankStories({ headlines, markets, used = [], posts = {}, now = new Date(), maxAgeH = 18 }) {
   const fresh = headlines.filter((h) => !h.time || now.getTime() - h.time <= maxAgeH * 3600e3);
   const clusters = clusterHeadlines(tagHeadlines(fresh, markets));
   return clusters
-    .filter((c) => !wasUsed(c, used, now.getTime()))
+    .filter((c) => !wasUsed(c, used, now.getTime(), posts))
+    .filter(isConfirmed)
     .map((c) => ({ ...c, score: scoreCluster(c, now.getTime()), key: clusterKey(c) }))
     .sort((a, b) => b.score - a.score);
 }
 
+const TIER_NAME = { 1: 'первоисточник или информагентство', 2: 'профильное издание', 3: 'пересказ' };
 export function storyLines(c, max = 5) {
-  return c.items.slice(0, max).map((i) => `${i.title} (${i.source})${i.summary ? ` — ${i.summary.slice(0, 280)}` : ''}`);
+  return c.items.slice(0, max).map((i) => `${i.title} (${i.source}, ${TIER_NAME[outletTier(i.source)] || 'пересказ'})${i.summary ? ` — ${i.summary.slice(0, 280)}` : ''}`);
 }
 
 export function storyMark(c, now = new Date()) {

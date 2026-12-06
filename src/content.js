@@ -6,7 +6,7 @@ import {
   slangFacts, numberCandidates, numberFacts, pickIfBought, ifboughtFacts, followupFacts, calendarFacts, answerFacts, ideaFacts,
   resultFacts, bestPost, quizContent, voteContent, termContext, followupCandidates,
 } from './facts-live.js';
-import { rankStories, storyLines, storyMark, storyMemory, coinMemory, findSequels } from './news.js';
+import { rankStories, storyLines, storyMark, storyMemory, coinMemory, findSequels, storySources } from './news.js';
 import { kyivNow } from './config.js';
 import { technicals } from './ta.js';
 import { candlesFrom } from './charts.js';
@@ -14,6 +14,7 @@ import { fmtPrice, fmtPct } from './format.js';
 import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { termById, pickTerm } from './glossary.js';
 import { upcomingEvents } from './events.js';
+import { assetFacts, onchainFacts, nextAsset } from './reports.js';
 
 export class SkipError extends Error {}
 
@@ -30,7 +31,8 @@ async function taFor(d, coin) {
   if (!coin) return null;
   const daily = await d.chart(coin.id).catch(() => null);
   if (!daily?.length) return null;
-  return technicals({ id: coin.id, daily, hourly: coin.sparkline_in_7d?.price || [], price: coin.current_price });
+  const h = await d.hourly(coin.id).catch(() => null);
+  return technicals({ id: coin.id, daily, hourly: coin.sparkline_in_7d?.price || [], price: coin.current_price, volume24: coin.total_volume, volumes: h?.volumes || [] });
 }
 
 function chartContent(coin, ta, now) {
@@ -84,6 +86,8 @@ function sequelContent(s, now) {
       'что нужно сделать': 'рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)',
     },
     news: storyLines(story),
+    sources: storySources(story),
+    newsAt: Math.max(...story.items.map((i) => i.time || 0)) || null,
     mode: 'strict',
     kind: 'text',
     card: null,
@@ -161,6 +165,26 @@ export async function buildContent(ctx, job) {
       if (candles) built.card.data.candles = candles;
       return { ...built, meta: { ta: now.toISOString() } };
     }
+    case 'asset': {
+      // Шаблон E: обзор одной из главных монет — по кругу, кого давно не было
+      const markets = await d.markets();
+      const id = job.coinId || nextAsset(state.used.asset || []);
+      const coin = markets.find((c) => c.id === id) || (await d.coinsByIds([id]).catch(() => []))[0];
+      if (!coin) throw new SkipError(`нет данных по ${id}`);
+      const daily = await d.chart(coin.id).catch(() => []);
+      const ta = await taFor(d, coin);
+      const candles = await candlesFor(d, coin.id, { hours: 24, days: 90 });
+      const built = assetFacts({ coin, daily, ta, candles, now });
+      const title = `Обзор: ${built.card.data.name}`;
+      return { ...built, mode: 'strict', title, memory: coinMemory(coin.id, title), track: { coinId: coin.id, symbol: sym(coin), price: coin.current_price } };
+    }
+    case 'onchain': {
+      // Шаблон F: сеть биткоина — комиссии, мемпул, хешрейт, сложность, халвинг
+      const onchain = await d.onchain().catch(() => null);
+      const btc = (await d.markets()).find((c) => c.id === 'bitcoin');
+      const built = onchainFacts({ onchain, btc, now });
+      return { ...built, mode: 'strict', title: 'Сеть биткоина' };
+    }
     case 'heatmap': {
       const markets = await d.markets();
       const stories = rankStories({ headlines: await d.headlines(), markets, now }).slice(0, 3);
@@ -177,7 +201,7 @@ export async function buildContent(ctx, job) {
         const s = findSequels({ headlines: await d.headlines(), markets, posts: state.posts, used: state.newsUsed, now })[0];
         if (s && (s.sim >= 0.25 || new Set(s.story.items.map((i) => i.source)).size >= 2)) return sequelContent(s, now);
       }
-      const [story] = rankStories({ headlines: await d.headlines(), markets, used: state.newsUsed, now });
+      const [story] = rankStories({ headlines: await d.headlines(), markets, used: state.newsUsed, posts: state.posts, now });
       if (!story) throw new Error('нет свежих новостей, которые ещё не разбирали');
       const built = newsFacts({ story, now });
       const coin = story.items.flatMap((i) => i.coins)[0];
@@ -336,6 +360,8 @@ export function applyMeta(state, meta = {}, now = new Date()) {
   }
   if (meta.alert) state.alerts[meta.alert.id] = meta.alert.at;
   if (meta.ta) state.lastTaAt = meta.ta;
+  if (meta.asset) state.used.asset = [...(state.used.asset || []).filter((x) => x.id !== meta.asset.id), meta.asset].slice(-12);
+  if (meta.onchain) state.lastOnchainAt = meta.onchain;
   if (meta.move) state.moves = { ...(state.moves || {}), [meta.move.id]: meta.move };
   if (meta.ath) state.ath[meta.ath.id] = meta.ath.at;
   if (meta.story) state.newsUsed = [...(state.newsUsed || []), meta.story];

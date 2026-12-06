@@ -1,8 +1,8 @@
 // Черновики: как они выглядят у владельца и как уходят в канал.
 import { RUBRIC_NAMES, isQuiet } from './config.js';
 import { escapeHtml } from './format.js';
-import { toCaption } from './writer.js';
 import { recordPost } from './stats.js';
+import { preflight, quickCheck, qaNote, PublishBlocked } from './verify.js';
 
 // Кнопка автопубликации: «выйдет сам в 10:45 — нажми, чтобы не выходил»
 const autoRow = (id, autoAt) => {
@@ -70,20 +70,48 @@ export const pollKeyboard = (id, quiz = false, autoAt = null) => ({
 export const doneKeyboard = (text) => ({ inline_keyboard: [[{ text, callback_data: 'noop' }]] });
 
 // Текст поста так, как он выйдет в канал
+// Источник — кликабельным словом: первое упоминание издания в тексте становится ссылкой на оригинал.
+// Если издание в тексте не названо, а пост про новость — внизу строка «Источник: <ссылка-слово>».
+const NEWS_RUBRICS = new Set(['news', 'sequel']);
+const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const hrefOf = (url) => String(url).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '%3C').replace(/>/g, '%3E');
+export function linkSources(bodyHtml, sources = [], rubric = '') {
+  let out = bodyHtml;
+  const linked = [];
+  for (const s of sources || []) {
+    if (!s?.url || !/^https?:\/\//i.test(s.url)) continue;
+    const name = escapeHtml(s.name);
+    const re = new RegExp(`(?<![\\p{L}\\d])${reEsc(name)}(?![\\p{L}\\d])`, 'iu');
+    const m = out.match(re);
+    if (!m) continue;
+    out = out.slice(0, m.index) + `<a href="${hrefOf(s.url)}">${m[0]}</a>` + out.slice(m.index + m[0].length);
+    linked.push(s);
+  }
+  if (!linked.length && NEWS_RUBRICS.has(rubric)) {
+    const first = (sources || []).filter((s) => s?.url && /^https?:\/\//i.test(s.url)).slice(0, 2);
+    if (first.length) out += `\n\n${first.length > 1 ? 'Источники' : 'Источник'}: ${first.map((s) => `<a href="${hrefOf(s.url)}">${escapeHtml(s.name)}</a>`).join(', ')}`;
+  }
+  return out;
+}
+
 export function captionOf(draft) {
   if (draft.html) return draft.html;
   const hook = draft.hooks[draft.hookIdx || 0];
+  const body = linkSources(escapeHtml(draft.body), draft.sources, draft.rubric);
   if (draft.kind === 'text' && draft.quotes?.length) {
-    return `<b>${escapeHtml(hook)}</b>\n\n${quotesHtml(draft.quotes)}\n\n${escapeHtml(draft.body)}`;
+    return `<b>${escapeHtml(hook)}</b>\n\n${quotesHtml(draft.quotes)}\n\n${body}`;
   }
-  return toCaption(hook, draft.body);
+  return `<b>${escapeHtml(hook)}</b>\n\n${body}`;
 }
+
+// Длина, которую считает Telegram: без тегов и с раскрытыми сущностями
+export const visibleLength = (html) => String(html).replace(/<[^>]+>/g, '').replace(/&(amp|lt|gt|quot);/g, '_').length;
 
 // Что видит владелец: для ответов — пометка, к какому посту канала
 export function previewText(draft, state) {
   const target = draft.replyTo ? state.posts?.[draft.replyTo] || state.polls?.[draft.replyTo] : null;
   const note = draft.replyTo ? `<i>↩️ Выйдет ответом на пост канала${target?.title || target?.question ? ` «${escapeHtml((target.title || target.question).slice(0, 80))}»` : ''}</i>\n\n` : '';
-  return note + captionOf(draft);
+  return note + qaNote(draft.qa) + captionOf(draft);
 }
 
 export function pollPreview(draft) {
@@ -110,19 +138,31 @@ export async function sendPreview(ctx, draft, png) {
     msg = await tg.sendText(cfg.ownerId, pollPreview(draft), { reply_markup: keyboardOf(draft) });
   }
   draft.ownerMessageId = msg.message_id;
+  // У поста с картинкой подпись короткая — итог проверки отдельным сообщением ответом на черновик
+  if (draft.kind === 'post' && (draft.qa?.critical?.length || draft.qa?.fixed?.length)) {
+    await tg.sendText(cfg.ownerId, qaNote(draft.qa).trim(), { reply_parameters: { message_id: msg.message_id, allow_sending_without_reply: true } }).catch(() => null);
+  }
   return msg;
 }
 
 // Обновить черновик у владельца после смены заголовка или сокращения
 export async function refreshPreview(ctx, draft) {
   const { tg, cfg, state } = ctx;
+  // текст мог измениться — быстрая проверка заново (полная, с ценами, — при публикации)
+  if (draft.body) draft.qa = quickCheck(draft);
   if (draft.kind === 'post') return tg.editCaption(cfg.ownerId, draft.ownerMessageId, captionOf(draft), keyboardOf(draft));
   return tg.editText(cfg.ownerId, draft.ownerMessageId, previewText(draft, state), keyboardOf(draft));
 }
 
 // Публикация в канал + запись в статистику
-export async function publish(ctx, draft, png = null) {
+// Перед выходом — проверка. Критическая ошибка останавливает публикацию (кроме «опубликовать всё равно» от владельца).
+export async function publish(ctx, draft, png = null, { force = false, checked = null } = {}) {
   const { tg, cfg, state, now } = ctx;
+  if (!force && draft.body) {
+    const qa = checked || (await preflight(ctx, draft, { stage: 'publish' }));
+    draft.qa = qa;
+    if (qa.critical.length) throw new PublishBlocked(qa);
+  }
   const silent = isQuiet(now);
   const ch = cfg.channel;
   const replyTo = draft.replyTo || undefined;

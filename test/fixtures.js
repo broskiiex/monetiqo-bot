@@ -151,16 +151,16 @@ export const TRENDING = [
 ];
 
 export const RSS = `<?xml version="1.0"?><rss><channel>
-<item><title><![CDATA[SEC approves first spot Solana ETF, trading starts next week]]></title><description><![CDATA[<p>The U.S. Securities and Exchange Commission approved the first spot Solana exchange-traded fund on Thursday. Trading is expected to begin next week.</p>]]></description><pubDate>Fri, 04 Dec 2026 04:00:00 GMT</pubDate></item>
-<item><title>Bitcoin holds above $97K as ETF inflows continue</title><description>Spot bitcoin ETFs recorded a fifth day of inflows.</description><pubDate>Fri, 04 Dec 2026 03:00:00 GMT</pubDate></item>
-<item><title>DeFi protocol drained in exploit, attacker moves funds through mixer</title><description>An attacker drained a lending protocol on Ethereum; the team paused contracts.</description><pubDate>Fri, 04 Dec 2026 05:30:00 GMT</pubDate></item>
-<item><title>Hyperliquid hits record as trading volume surges</title><description>HYPE token reached a new all-time high.</description><pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate></item>
+<item><title><![CDATA[SEC approves first spot Solana ETF, trading starts next week]]></title><description><![CDATA[<p>The U.S. Securities and Exchange Commission approved the first spot Solana exchange-traded fund on Thursday. Trading is expected to begin next week.</p>]]></description><pubDate>Fri, 04 Dec 2026 04:00:00 GMT</pubDate><link>https://www.coindesk.com/policy/2026/12/04/sec-approves-solana-etf</link></item>
+<item><title>Bitcoin holds above $97K as ETF inflows continue</title><description>Spot bitcoin ETFs recorded a fifth day of inflows.</description><pubDate>Fri, 04 Dec 2026 03:00:00 GMT</pubDate><link>https://www.coindesk.com/markets/2026/12/04/bitcoin-holds-97k</link></item>
+<item><title>DeFi protocol drained in exploit, attacker moves funds through mixer</title><description>An attacker drained a lending protocol on Ethereum; the team paused contracts.</description><pubDate>Fri, 04 Dec 2026 05:30:00 GMT</pubDate><link>https://www.coindesk.com/tech/2026/12/04/defi-exploit</link></item>
+<item><title>Hyperliquid hits record as trading volume surges</title><description>HYPE token reached a new all-time high.</description><pubDate>Fri, 04 Dec 2026 05:00:00 GMT</pubDate><link>https://www.coindesk.com/markets/2026/12/04/hyperliquid-record</link></item>
 <item><title>Old news</title><pubDate>Mon, 01 Dec 2025 03:00:00 GMT</pubDate></item>
 </channel></rss>`;
 
 export const RSS_RU = `<?xml version="1.0"?><rss><channel>
-<item><title>SEC одобрила первый спотовый Solana-ETF</title><description>Комиссия по ценным бумагам США одобрила спотовый биржевой фонд на Solana. Торги начнутся на следующей неделе.</description><pubDate>Fri, 04 Dec 2026 04:20:00 GMT</pubDate></item>
-<item><title>Хакеры вывели средства из DeFi-протокола на Ethereum</title><description>Злоумышленник воспользовался уязвимостью в протоколе кредитования.</description><pubDate>Fri, 04 Dec 2026 05:45:00 GMT</pubDate></item>
+<item><title>SEC одобрила первый спотовый Solana-ETF</title><description>Комиссия по ценным бумагам США одобрила спотовый биржевой фонд на Solana. Торги начнутся на следующей неделе.</description><pubDate>Fri, 04 Dec 2026 04:20:00 GMT</pubDate><link>https://forklog.com/news/sec-odobrila-solana-etf</link></item>
+<item><title>Хакеры вывели средства из DeFi-протокола на Ethereum</title><description>Злоумышленник воспользовался уязвимостью в протоколе кредитования.</description><pubDate>Fri, 04 Dec 2026 05:45:00 GMT</pubDate><link>https://forklog.com/news/hakery-defi</link></item>
 </channel></rss>`;
 
 // Цена по дням за год (для «Если бы купил год назад»)
@@ -178,6 +178,15 @@ export function makeChart({ now = new Date('2026-12-04T06:10:00Z'), from = 160, 
 }
 
 export const CHAIN = { height: 976_800, fees: { fastestFee: 6, halfHourFee: 4, hourFee: 3 } };
+
+// Сеть биткоина за месяц (mempool.space)
+export const ONCHAIN = {
+  height: 976_800,
+  fees: { fastestFee: 6, halfHourFee: 4, hourFee: 3, economyFee: 2, minimumFee: 1 },
+  mempool: { count: 48_213, vsize: 31_400_000 },
+  difficulty: { progressPercent: 62.4, difficultyChange: 2.31, estimatedRetargetDate: Date.parse('2026-12-09T14:00:00Z'), remainingBlocks: 758, previousRetarget: -1.12 },
+  hashrate: { current: 1.012e21, series: Array.from({ length: 30 }, (_, i) => ({ t: Date.parse('2026-11-04T00:00:00Z') + i * 864e5, v: (0.95 + 0.06 * (i / 29) + 0.01 * Math.sin(i)) * 1e21 })) },
+};
 
 // Почасовые цены и объёмы за 90 дней (для свечей)
 export function makeHourly({ now = new Date('2026-12-04T06:10:00Z'), from = 60000, to = 97450, seed = 5 } = {}) {

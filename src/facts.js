@@ -3,7 +3,7 @@
 import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
 import { fngColor as fngColorHex, trendColor as trendColorHex } from './cards.js';
-import { storyLines, storyMark } from './news.js';
+import { storyLines, storyMark, storySources } from './news.js';
 import { KEY_COINS, MAJORS, MEMES, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, MARKET_MOVE, FOLLOW_SUPPRESS_H, ruDate, TZ, kyivNow } from './config.js';
 
 const RU_NAMES = {
@@ -205,6 +205,7 @@ export function whyFacts({ markets, headlines = [], recentMovers = [], now = new
     facts,
     card,
     newsAboutCoin: matched.slice(0, 6).map((h) => `${h.title} (${h.source})`),
+    sources: storySources({ items: matched.slice(0, 6) }),
     otherNews: headlines.filter((h) => !matched.includes(h)).slice(0, 8).map((h) => `${h.title} (${h.source})`),
     meta: { mover: { id: coin.id, at: now.toISOString() } },
   };
@@ -502,7 +503,13 @@ export function pollFacts({ markets, now = new Date() }) {
 export function newsFacts({ story, now = new Date() }) {
   const coin = story.items.flatMap((i) => i.coins)[0];
   const sources = [...new Set(story.items.map((i) => i.source))];
-  const facts = { дата: ruDate(now), 'сколько изданий написали об этом': `${sources.length}` };
+  const cite = storySources(story);
+  const facts = {
+    дата: ruDate(now),
+    'кто сообщил': cite.map((s) => s.name).join(', '),
+    'сколько изданий написали об этом': `${sources.length}`,
+  };
+  if (sources.length === 1) facts['подтверждение'] = `пока сообщает только ${sources[0]}`;
   if (coin) {
     Object.assign(facts, {
       'монета в новости': label(coin),
@@ -521,5 +528,6 @@ export function newsFacts({ story, now = new Date() }) {
       coin: coin ? { symbol: sym(coin), name: coinName(coin), priceText: fmtPrice(coin.current_price), changeText: fmtPct(ch24(coin)), change24: ch24(coin) } : null,
     },
   };
-  return { facts, card, news: storyLines(story), meta: { story: storyMark(story, now) } };
+  const newsAt = Math.max(...story.items.map((i) => i.time || 0)) || null;
+  return { facts, card, news: storyLines(story), sources: cite, newsAt, meta: { story: storyMark(story, now) } };
 }

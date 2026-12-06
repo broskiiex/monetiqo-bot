@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '*/5 * * * *'
   workflow_dispatch:
+    inputs:
+      post:
+        description: 'Черновики владельцу, через запятую (asset, asset:solana, onchain, news, chart…)'
+        required: false
+        default: ''
 
 concurrency:
   group: monetiqo-bot
@@ -47,6 +52,7 @@ jobs:
           COINGECKO_KEY: ${{ secrets.COINGECKO_KEY }}
           TG_GROUP_ID: ${{ secrets.TG_GROUP_ID }}
           AUTO_PUBLISH: ${{ vars.AUTO_PUBLISH }}
+          BOT_POST: ${{ github.event.inputs.post }}
         run: node src/main.js
 
       - name: Сохранить состояние

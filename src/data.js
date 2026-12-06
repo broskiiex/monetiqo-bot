@@ -41,14 +41,14 @@ function cgHeaders(key) {
 }
 
 export async function fetchMarkets(key) {
-  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=150&page=1&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
+  const url = `${CG}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=150&page=1&sparkline=true&price_change_percentage=1h,24h,7d,30d,1y`;
   return getJson(url, cgHeaders(key));
 }
 
 // Главные монеты, которых может не оказаться в топ-100 (например, TON)
 export async function fetchCoinsByIds(ids, key) {
   if (!ids.length) return [];
-  const url = `${CG}/coins/markets?vs_currency=usd&ids=${ids.join(',')}&sparkline=true&price_change_percentage=1h,24h,7d,1y`;
+  const url = `${CG}/coins/markets?vs_currency=usd&ids=${ids.join(',')}&sparkline=true&price_change_percentage=1h,24h,7d,30d,1y`;
   return getJson(url, cgHeaders(key));
 }
 
@@ -69,6 +69,31 @@ export async function fetchChart(id, key, days = 365) {
   return (j.prices || []).map(([t, p]) => ({ t, p })).filter((x) => Number.isFinite(x.p));
 }
 
+// Второй источник цены для сверки: Coinbase, запасной — Kraken. Только BTC, ETH, SOL, XRP.
+const KRAKEN = { BTC: 'XBTUSD', ETH: 'ETHUSD', SOL: 'SOLUSD', XRP: 'XRPUSD' };
+export async function fetchSpot(sym) {
+  try {
+    const j = await getJson(`https://api.coinbase.com/v2/prices/${sym}-USD/spot`, {}, 2);
+    const v = Number(j?.data?.amount);
+    if (Number.isFinite(v) && v > 0) return v;
+  } catch {
+    // ниже — запасной источник
+  }
+  const j = await getJson(`https://api.kraken.com/0/public/Ticker?pair=${KRAKEN[sym]}`, {}, 2);
+  const r = Object.values(j?.result || {})[0];
+  const v = Number(r?.c?.[0]);
+  if (!Number.isFinite(v) || v <= 0) throw new Error(`нет цены ${sym}`);
+  return v;
+}
+
+// Свежая цена из CoinGecko — для повторной проверки при расхождении источников
+export async function fetchCgPrice(id, key) {
+  const j = await getJson(`${CG}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=usd`, cgHeaders(key), 2);
+  const v = Number(j?.[id]?.usd);
+  if (!Number.isFinite(v)) throw new Error(`нет цены ${id}`);
+  return v;
+}
+
 // Почасовые цены и объёмы за 90 дней — из них собираются свечи (дневные и 4-часовые)
 export async function fetchHourly(id, key, days = 90) {
   const j = await getJson(`${CG}/coins/${encodeURIComponent(id)}/market_chart?vs_currency=usd&days=${days}`, cgHeaders(key));
@@ -82,6 +107,25 @@ export async function fetchChain() {
     getJson('https://mempool.space/api/v1/fees/recommended', {}, 2).catch(() => null),
   ]);
   return { height: Number(heightRes), fees };
+}
+
+// Ончейн-данные биткоина для рубрики «Сеть биткоина»: всё с mempool.space, каждое поле может не прийти
+export async function fetchOnchain() {
+  const MS = 'https://mempool.space/api';
+  const [height, fees, mempool, difficulty, hr] = await Promise.all([
+    fetch(`${MS}/blocks/tip/height`, { signal: AbortSignal.timeout(15000) }).then((r) => (r.ok ? r.text() : null)).catch(() => null),
+    getJson(`${MS}/v1/fees/recommended`, {}, 2).catch(() => null),
+    getJson(`${MS}/mempool`, {}, 2).catch(() => null),
+    getJson(`${MS}/v1/difficulty-adjustment`, {}, 2).catch(() => null),
+    getJson(`${MS}/v1/mining/hashrate/1m`, {}, 2).catch(() => null),
+  ]);
+  return {
+    height: Number(height) || null,
+    fees,
+    mempool: mempool ? { count: mempool.count, vsize: mempool.vsize } : null,
+    difficulty,
+    hashrate: hr ? { current: hr.currentHashrate, series: (hr.hashrates || []).map((x) => ({ t: x.timestamp * 1000, v: x.avgHashrate })) } : null,
+  };
 }
 
 // Фото к новости из открытых лицензий (Openverse: Flickr, Wikimedia и др.). Ключ не нужен.
@@ -147,7 +191,10 @@ export function parseRss(xml, source) {
       if (title.endsWith(tail)) title = title.slice(0, -tail.length).trim();
       if (summary.startsWith(title)) summary = '';
     }
-    if (title) items.push({ title, summary, source: src, time: Number.isFinite(date) ? date : null });
+    // Ссылка на оригинал: <link>, иначе <guid>, если это адрес. У Google News — переадресация на статью издания.
+    const rawLink = pick('link') || pick('guid');
+    const link = /^https?:\/\/\S+$/i.test(rawLink) ? rawLink : null;
+    if (title) items.push({ title, summary, source: src, link, time: Number.isFinite(date) ? date : null });
   }
   return items;
 }

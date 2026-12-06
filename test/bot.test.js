@@ -30,7 +30,7 @@ test('кнопки: другой заголовок, короче, опубли�
   const cq = (n, data) => ({ update_id: n, callback_query: { id: `q${n}`, data, from: { id: 42 } } });
   tg.updates.push(cq(1, `h:${id}`), cq(2, `s:${id}`), cq(3, `p:${id}`));
   await run(ctxFor(new Date('2026-12-04T06:11:00Z'), state, tg, []));
-  assert.ok(tg.log.some((l) => l.m === 'editCaption' && l.caption.includes('Пока все спали')), 'заголовок сменился');
+  assert.ok(tg.log.some((l) => l.m === 'editCaption' && l.caption.includes('Рынок за ночь: главные изменения')), 'заголовок сменился');
   assert.ok(tg.log.some((l) => l.m === 'editCaption' && l.caption.includes('Коротко')), 'сократил');
   const pub = tg.log.find((l) => l.m === 'photoId');
   assert.equal(pub.chat, '@MONETIQO');
@@ -270,4 +270,29 @@ test('автопубликация выключена, пока владелец
   state.lastAlertCheck = new Date('2026-12-04T06:05:00Z').toISOString();
   await run(ctxFor(new Date('2026-12-04T06:06:00Z'), state, fakeTg(), []));
   assert.equal(Object.values(state.drafts)[0].autoAt, undefined);
+});
+
+test('шаблоны «Обзор актива» и «Сеть биткоина»: черновик с картинкой, данные с периодами, проверка пройдена', async () => {
+  for (const r of ['asset', 'onchain']) {
+    const state = emptyState();
+    state.lastAlertCheck = new Date('2026-12-04T13:00:00Z').toISOString();
+    state.lastPlanDate = '2026-12-04';
+    state.settings.pics = 1;
+    state.queue.push({ rubric: r, source: 'manual' });
+    const calls = [];
+    const tg = fakeTg();
+    const ctx = ctxFor(new Date('2026-12-04T13:05:00Z'), state, tg, calls);
+    ctx.random = () => 0.99;
+    await run(ctx);
+    const d = Object.values(state.drafts)[0];
+    assert.ok(d, `${r}: черновик есть`);
+    assert.equal(d.kind, 'post');
+    assert.deepEqual(d.qa.critical, [], `${r}: проверка без ошибок`);
+    if (r === 'asset') {
+      assert.ok(calls.some((c) => c.includes('изменение за 30 дней') && c.includes('MACD(12,26,9), дневной график')), 'нейросеть получила 30 дней и MACD');
+      assert.equal(state.used.asset.at(-1).id, 'bitcoin');
+    } else {
+      assert.ok(calls.some((c) => c.includes('хешрейт сети сейчас') && c.includes('следующая корректировка сложности')), 'нейросеть получила данные сети');
+    }
+  }
 });

@@ -19,6 +19,7 @@ import { sendPreview, publish, doneKeyboard, quotesOf, keyboardOf } from './draf
 import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList, handleDraftReply } from './owner.js';
 
 export { draftKeyboard } from './drafts.js';
+import { preflight, qaNote, serializePeriods, PublishBlocked, PRICE_RUBRICS, forceKeyboard } from './verify.js';
 
 // Длина поста по рубрике. Обычные новости и молнии — коротко: ленту листают, длинное не читают.
 // Длинно — только разборы, где без объяснений никак: «По графику», «Простыми словами», ответы и идеи.
@@ -38,6 +39,8 @@ const LENGTH_PLAN = {
   heatmap: { normal: 100 },
   calendar: { normal: 100 },
   chart: { long: 100 },
+  asset: { normal: 40, long: 60 },
+  onchain: { short: 30, normal: 70 },
   plain: { normal: 60, long: 40 },
   scam: { normal: 60, long: 40 },
   answer: { normal: 50, long: 50 },
@@ -85,6 +88,7 @@ function makeData(ctx) {
     chart: (id) => once(`chart:${id}`, () => f.chart(id)),
     hourly: (id) => once(`hourly:${id}`, () => (f.hourly ? f.hourly(id) : Promise.reject(new Error('нет почасовых данных')))),
     chain: () => once('chain', () => (f.chain ? f.chain() : Promise.reject(new Error('нет источника')))),
+    onchain: () => once('onchain', () => (f.onchain ? f.onchain() : Promise.reject(new Error('нет источника')))),
     photo: (queries, used) => (f.photo ? f.photo(queries, used) : Promise.resolve(null)),
   };
   data.mc = () =>
@@ -184,6 +188,10 @@ export async function produce(ctx, job) {
       job: slimJob(job),
       track: built.track || null,
       memory: built.memory || null,
+      sources: built.sources?.length ? built.sources : null,
+      newsAt: built.newsAt || null,
+      // какие проценты к каким периодам относятся — для проверки перед публикацией
+      pct: built.facts ? serializePeriods(built.facts) : null,
       replyTo: built.replyTo || null,
       title: built.title || name,
       status: 'pending',
@@ -245,8 +253,19 @@ export async function produce(ctx, job) {
       if (built.card && kind === 'post') png = await renderCard(built.card, brand(cfg));
     }
 
-    if (auto) {
-      await publish(ctx, draft, png);
+    // Посты с ценами без отслеживаемой монеты сверяем по биткоину
+    if (!draft.track && PRICE_RUBRICS.has(rubric)) {
+      const btc = (await ctx.data.markets().catch(() => null))?.find((c) => c.id === 'bitcoin');
+      if (btc) draft.priceCheck = { coinId: 'bitcoin', symbol: 'BTC', price: btc.current_price };
+    }
+    // Проверка достоверности: периоды, картинка ↔ текст, источники, второй источник цены
+    const qa = draft.body ? await preflight(ctx, draft, { stage: 'draft', facts: built.facts, card: built.card }) : null;
+    if (qa) draft.qa = qa;
+    const blocked = Boolean(qa?.critical.length);
+    if (blocked) log(`Проверка не пройдена (${rubric}): ${qa.critical.join('; ')}`);
+
+    if (auto && !blocked) {
+      await publish(ctx, draft, png, { checked: qa });
       draft.status = 'published';
       const head = draft.poll ? draft.poll.question : draft.hooks[0];
       await tg.sendText(cfg.ownerId, `${rubric === 'alert' ? '⚡' : '📢'} Опубликовал «${escapeHtml(name)}»: ${escapeHtml(head)}`, { disable_notification: true });
@@ -254,7 +273,7 @@ export async function produce(ctx, job) {
       // Черновик по расписанию выйдет сам через AUTO_DELAY_MIN минут, если владелец не вмешается.
       // Что попросил сам владелец (/post), сам и публикует.
       const delay = state.settings.delay ?? 0;
-      if (delay > 0 && job.source !== 'manual') draft.autoAt = new Date(now.getTime() + delay * 60e3).toISOString();
+      if (delay > 0 && job.source !== 'manual' && !blocked) draft.autoAt = new Date(now.getTime() + delay * 60e3).toISOString();
       await sendPreview(ctx, draft, png);
       state.drafts[draft.id] = draft;
     }
@@ -381,7 +400,17 @@ async function publishDue(ctx) {
   if (!next) return false;
   const last = recentPosts(state, 1)[0];
   if (last && now.getTime() - Date.parse(last.at) < 15 * 60e3) return false;
-  await publish(ctx, next);
+  try {
+    await publish(ctx, next);
+  } catch (e) {
+    if (!(e instanceof PublishBlocked)) throw e;
+    // не прошёл проверку — сам не выходит, решает владелец
+    delete next.autoAt;
+    await tg.editMarkup(cfg.ownerId, next.ownerMessageId, keyboardOf(next)).catch(() => null);
+    await tg.sendText(cfg.ownerId, `${qaNote(e.qa)}Черновик не вышел сам.`, { reply_markup: forceKeyboard(next.id), reply_parameters: { message_id: next.ownerMessageId, allow_sending_without_reply: true } }).catch(() => null);
+    ctx.log(`Черновик ${next.id} не прошёл проверку: ${e.message}`);
+    return false;
+  }
   next.status = 'published';
   await tg.editMarkup(cfg.ownerId, next.ownerMessageId, doneKeyboard('✅ Вышел сам')).catch(() => null);
   ctx.log(`Черновик ${next.id} «${next.rubric}» вышел сам`);

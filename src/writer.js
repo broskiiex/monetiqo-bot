@@ -41,7 +41,10 @@ function weightedPick(weights, rnd) {
 export function pickEnding(rubric, recent = [], rnd = Math.random, learned = {}) {
   const weights = { ...(ENDING_WEIGHTS[rubric] || ENDING_WEIGHTS.default) };
   // Не повторяем концовку двух последних постов
-  for (const e of recent.slice(-2)) if (Object.keys(weights).length > 2) delete weights[e];
+  // последняя концовка не повторяется никогда, предпоследняя — если есть из чего выбрать
+  const [prev2, prev1] = [recent.at(-2), recent.at(-1)];
+  if (prev1 && Object.keys(weights).length > 1) delete weights[prev1];
+  if (prev2 && Object.keys(weights).length > 2) delete weights[prev2];
   for (const k of Object.keys(weights)) weights[k] *= learned[k] || 1;
   return weightedPick(weights, rnd);
 }
@@ -110,8 +113,8 @@ export function fallbackText(rubric, facts) {
   if (rubric === 'alert') {
     const up = !String(facts['изменение за последний час']).startsWith('−');
     return {
-      hooks: [`${facts['изменение за последний час']} за час: ${facts['монета']} ${up ? 'рванул вверх' : 'резко просел'}`],
-      body: `Цена сейчас ${facts['цена сейчас']}, за сутки ${facts['изменение за 24 часа']}.\n\nПричину в первые минуты не знает никто. Следим дальше.`,
+      hooks: [`${facts['изменение за последний час']} за час: ${facts['монета']} ${up ? 'вырос' : 'снизился'}`],
+      body: `Цена сейчас ${facts['цена сейчас']}, за сутки ${facts['изменение за 24 часа']}.\n\nОфициальной причины движения пока нет.`,
     };
   }
   if (rubric === 'ath') {

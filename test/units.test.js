@@ -315,8 +315,13 @@ test('теханализ: после обвала — Фибо от падени
   assert.ok(ta.supports.every((x) => x.price < price) && ta.resistances.every((x) => x.price > price));
   assert.ok(ta.supports.some((x) => x.price === 40000), 'круглый уровень 40 000 — поддержка');
   assert.ok(ta.rsi < 30, 'после 15 красных дней подряд RSI в перепроданности');
-  assert.match(ta.facts['сценарий, если удержит поддержку'], /отскок/);
-  assert.match(ta.facts['сценарий, если пробьёт поддержку'], /40\s000/u);
+  const sc = ta.facts['сценарии (условные, не прогноз)'];
+  assert.match(sc['если поддержка удержится'], /отскок/);
+  assert.match(sc['если поддержка будет пробита'], /40\s000/u);
+  assert.match(ta.facts['факты']['RSI(14), дневной график'], /^\d+$/);
+  assert.match(ta.facts['интерпретация индикаторов']['RSI'], /перепроданност/);
+  assert.ok(ta.macd && Number.isFinite(ta.macd.hist), 'MACD посчитан');
+  assert.ok(!JSON.stringify(ta.facts).includes('цель'), 'без ценовых целей');
   assert.match(ta.today, /поддержка .* сопротивление/);
   assert.equal(Math.round(rsi([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])), 100);
 });

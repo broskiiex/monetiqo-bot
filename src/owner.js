@@ -3,7 +3,10 @@ import {
   kyivNow, todaySlots, toMinutes, PLAN_TIME, REPORT_TIME, RUBRIC_NAMES, isQuiet, AUTO_DELAY_MIN } from './config.js';
 import { escapeHtml, groupInt, plural } from './format.js';
 import { shortenPost } from './writer.js';
-import { draftKeyboard, doneKeyboard, publish, refreshPreview, sendPreview, captionOf, quotesOf, keyboardOf } from './drafts.js';
+import { qaNote, forceKeyboard, PublishBlocked } from './verify.js';
+import { ASSET_ROTATION } from './reports.js';
+const ASSET_TICKERS = { bitcoin: 'btc', ethereum: 'eth', solana: 'sol', ripple: 'xrp', binancecoin: 'bnb', 'the-open-network': 'ton' };
+import { draftKeyboard, doneKeyboard, publish, refreshPreview, sendPreview, captionOf, quotesOf, keyboardOf, visibleLength } from './drafts.js';
 import { renderCard } from './cards.js';
 import { makePlan, chosen, nextOption, resolvePolls, candidates, weeklyNumbers, weeklyThoughts, adjustmentsText, SLOT_TIME } from './brain.js';
 import { summary, weightsBy, subsGrowth, ENDING_NAMES } from './stats.js';
@@ -12,13 +15,13 @@ import { calendarRunsOut, CALENDAR_LAST_DATE } from './events.js';
 
 export const MANUAL_RUBRICS = [
   'market', 'news', 'heatmap', 'why', 'trending', 'plain', 'scam', 'week', 'poll',
-  'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'sequel', 'chart', 'result',
+  'quiz', 'number', 'ifbought', 'calendar', 'vote', 'best', 'answer', 'idea', 'followup', 'sequel', 'chart', 'result', 'asset', 'onchain',
 ];
 
 export const EMOJI = {
   market: '☀️', news: '📰', heatmap: '🌙', why: '🔍', trending: '🔥', plain: '🧠', scam: '🛡', week: '📊', poll: '🗳',
   slang: '📖', quiz: '🧩', number: '🔢', ifbought: '⏳', followup: '↩️', calendar: '📅', answer: '💬', idea: '💡',
-  vote: '🗳', result: '🎯', best: '🏆', alert: '⚡', ath: '🏆',
+  vote: '🗳', result: '🎯', best: '🏆', alert: '⚡', ath: '🏆', asset: '📊', onchain: '⛓', chart: '📐', sequel: '↩️',
 };
 
 export function autoList(ctx) {
@@ -36,6 +39,7 @@ plain — простыми словами · scam — как разводят
 quiz — викторина · vote — опрос «о чём написать» · poll — прогноз по биткоину
 answer — ответ подписчику · idea — разбор идеи · best — лучшее за неделю
 chart — биткоин по графику · sequel — продолжение истории
+asset — обзор актива (asset solana — конкретной монеты) · onchain — сеть биткоина
 
 <b>Мозг бота</b>
 /plan — план на сегодня (кнопки «Заменить»)
@@ -219,7 +223,9 @@ export async function handleCommand(ctx, text) {
     case '/post': {
       const r = (args[0] || '').toLowerCase();
       if (!MANUAL_RUBRICS.includes(r)) return reply(`Укажи рубрику: ${MANUAL_RUBRICS.join(', ')}`);
-      state.queue.push({ rubric: r, source: 'manual' });
+      // «/post asset solana» — обзор конкретной монеты из главных
+      const coinId = r === 'asset' && args[1] ? ASSET_ROTATION.find((id) => id.startsWith(args[1].toLowerCase()) || ASSET_TICKERS[id] === args[1].toLowerCase()) : null;
+      state.queue.push({ rubric: r, source: 'manual', ...(coinId ? { coinId } : {}) });
       return reply(`Ок, делаю «${RUBRIC_NAMES[r]}» — пришлю черновик в течение нескольких минут.`);
     }
     case '/pause':
@@ -359,7 +365,7 @@ export async function handleDraftReply(ctx, m) {
       draft.body = clean(text);
     }
   }
-  if (draft.kind === 'post' && captionOf(draft).replace(/<[^>]+>/g, '').length > 1024) {
+  if (draft.kind === 'post' && visibleLength(captionOf(draft)) > 1024) {
     Object.assign(draft, before);
     await reply('Для подписи к картинке получилось длиннее 1024 знаков — сократи немного или убери картинку кнопкой «📝 Без картинки».');
     return true;
@@ -410,11 +416,23 @@ export async function handleCallback(ctx, cq) {
     await tg.answer(cq.id, 'Этот черновик уже обработан');
     return;
   }
-  if (action === 'p') {
-    await publish(ctx, draft);
+  if (action === 'p' || action === 'f') {
+    try {
+      // «f» — «опубликовать всё равно»: владелец видел причины блокировки и решил сам
+      await publish(ctx, draft, null, { force: action === 'f' });
+    } catch (e) {
+      if (!(e instanceof PublishBlocked)) throw e;
+      await tg.answer(cq.id, '⛔ Не опубликовано: проверка нашла ошибки');
+      await tg.sendText(chat, `${qaNote(e.qa)}Исправь текст ответом на черновик, нажми «♻️ Переписать» или опубликуй под свою ответственность.`, {
+        reply_markup: forceKeyboard(draft.id),
+        reply_parameters: { message_id: draft.ownerMessageId, allow_sending_without_reply: true },
+      });
+      return;
+    }
     draft.status = 'published';
     await tg.answer(cq.id, 'Опубликовано');
     await tg.editMarkup(chat, draft.ownerMessageId, doneKeyboard('✅ Опубликовано')).catch(() => null);
+    if (action === 'f' && cq.message?.message_id !== draft.ownerMessageId) await tg.editMarkup(chat, cq.message.message_id, doneKeyboard('✅ Опубликовано под ответственность владельца')).catch(() => null);
   } else if (action === 'd') {
     draft.status = 'deleted';
     await tg.answer(cq.id, 'Удалено');

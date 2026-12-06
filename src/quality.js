@@ -1,6 +1,10 @@
 // Проверки текста: штампы, длина, заголовок и сверка цифр с данными.
 
+const NB = '(?<![а-яё])';
 const BANNED = [
+  // Редакционный стандарт: без драматизма и жаргона
+  [new RegExp(`лежит\\s+пластом|${NB}смыл(о|а|и)?(?![а-яё])|продавц\\S*\\s+(выдох|выдых)|выгоран\\S*\\s+продавц|${NB}дед(а|у|ом|е)?(?![а-яё])|спикир|рухн|посыпал|обычный\\s+день\\s+в\\s+крипт|нащупа\\S*\\s+дно|набежал\\S*\\s+плюс|в\\s+панике|${NB}паник(а|и|у|ой|е)(?![а-яё])|в\\s+пропасть|обвал\\s+века|кровав|${NB}пампит|${NB}дампит|ракет(а|ой|у)\\s|to\\s+the\\s+moon`, 'i'), 'драматизм или жаргон («смыло», «пластом», «паника»…) — нейтральнее, цифрами'],
+  [/!\s*$/m, 'восклицательный знак — не нужен в деловом тексте'],
   // Штампы, по которым читатели узнают нейросеть
   [/(?<![а-яё])не\s+(просто|только|столько|лишь)\s[^.!?\n]{1,80}?,\s*(а|но)\s/i, '«не просто X, а Y»'],
   [/(?<![а-яё])это\s+не\s+[^.!?\n]{1,60},\s*а\s/i, '«это не X, а Y»'],
@@ -128,7 +132,7 @@ export function checkNumbers(text, allowed, mode = 'strict') {
 }
 
 // exempt — обороты, которые можно в этом посте (например, «иксы», когда слово «иксы» и объясняем)
-function bannedIn(text, exempt = []) {
+export function bannedIn(text, exempt = []) {
   return BANNED.filter(([re, name]) => !exempt.includes(name) && re.test(text)).map(([, name]) => `запрещённый оборот: ${name}`);
 }
 
@@ -148,7 +152,7 @@ export function checkHook(hook, { allowed, mode, exempt = [] }) {
   return p;
 }
 
-const MAX_LEN = { short: 380, normal: 560, long: 850 };
+const MAX_LEN = { short: 310, normal: 440, long: 680 };
 
 // Пересказ, а не копия: 6 слов подряд из заголовка или описания новости — уже списано
 const words = (t) => String(t).toLowerCase().replace(/ё/g, 'е').match(/[\p{L}\d]+/gu) || [];
@@ -199,10 +203,35 @@ export function checkBody(body, { allowed, mode, length, ending, exempt = [], so
     p.push('последняя фраза — мораль или «мудрость»; закончи конкретным фактом');
   }
   p.push(...bannedIn(plainText, exempt));
+  p.push(...checkRepeats(plainText));
+  if ((text.match(/«/g) || []).length !== (text.match(/»/g) || []).length) p.push('незакрытые кавычки «»');
   p.push(...checkNumbers(body, allowed, mode));
   const copied = copiedFrom(body, sources);
   if (copied) p.push(`кусок списан из источника («${copied}…») — перескажи своими словами`);
   return [...new Set(p)];
+}
+
+// Одна и та же цифра в разных абзацах: процент называем один раз, цену — не больше чем в двух абзацах
+export function checkRepeats(text) {
+  const paras = String(text).split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  const pct = new Map();
+  const usd = new Map();
+  paras.forEach((para, i) => {
+    for (const m of para.matchAll(/[+−-]?\d{1,4}(?:[.,]\d{1,2})?\s?%/g)) {
+      const k = m[0].replace(/[+−-]|\s/g, '');
+      if (!pct.has(k)) pct.set(k, new Set());
+      pct.get(k).add(i);
+    }
+    for (const m of para.matchAll(/\d[\d\s\u00a0]{2,}(?:[.,]\d+)?\s?\$/g)) {
+      const k = m[0].replace(/[\s\u00a0$]/g, '');
+      if (!usd.has(k)) usd.set(k, new Set());
+      usd.get(k).add(i);
+    }
+  });
+  const out = [];
+  for (const [k, set] of pct) if (set.size >= 2) out.push(`${k} повторяется в нескольких абзацах — назови один раз`);
+  for (const [k, set] of usd) if (set.size >= 3) out.push(`цена ${k} $ повторяется в каждом абзаце — назови один-два раза`);
+  return out;
 }
 
 // Разбор ответа нейросети: {"hooks": [...], "body": "..."}

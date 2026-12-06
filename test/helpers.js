@@ -1,7 +1,7 @@
 // Поддельные Telegram и нейросеть для тестов: бот гоняется целиком, без сети.
 import { loadEnv } from '../src/config.js';
 import { parseRss } from '../src/data.js';
-import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU, makeChart, CHAIN, makeHourly } from './fixtures.js';
+import { makeMarkets, GLOBAL, FNG, TRENDING, RSS, RSS_RU, makeChart, CHAIN, ONCHAIN, makeHourly } from './fixtures.js';
 
 export const CHANNEL_ID = -1001234;
 
@@ -50,7 +50,7 @@ export function fakeTg() {
 // Концовка под задание в промпте
 function endingFor(user) {
   if (user.includes('голосованием реакциями')) return '🔥 — держу, 🐳 — уже продал.';
-  if (user.includes('предложением продолжить')) return 'Если тема зашла, накидай 🔥, разберу подробнее, кто за этим стоит.';
+  if (user.includes('поставьте 🔥')) return 'Если тема интересна, поставьте 🔥, разберём подробнее, кто за этим стоит.';
   if (user.includes('сохранить пост')) return 'Сохрани и перешли тому, кто только заходит в крипту.';
   if (user.includes('пожеланием')) return 'Спокойного вечера и ровных графиков.';
   return 'Рынок, как обычно, никого не спрашивает.';
@@ -83,11 +83,11 @@ export function fakeLlm(calls, { editor = { flex1: 'L1', flex2: 'M1' }, weekly =
     }
     const pctMatch = user.match(/[+−]\d+,\d%/);
     const evergreen = EVERGREEN.some((w) => user.includes(w));
-    const hook = evergreen || !pctMatch ? 'Твои монеты лежат не в телефоне, и вот где' : `${pctMatch[0]} за сутки: рынок снова удивил`;
+    const hook = evergreen || !pctMatch ? 'Твои монеты лежат не в телефоне, и вот где' : `${pctMatch[0]}: главное движение на рынке`;
     const body = evergreen || !pctMatch
       ? `Кошелёк в телефоне хранит ключ, а не сами монеты. Монеты записаны в блокчейне, приложение только открывает к ним доступ.\n\nПотерял ключ, значит потерял доступ. Поэтому секретную фразу пишут на бумаге и прячут подальше от телефона.\n\n${end}`
-      : `Главное: ${pctMatch[0]}, и это настроение толпы, которое легко развернуть.\n\nРынок качает без паники. Следим, удержится ли движение.\n\n${end}`;
-    return JSON.stringify({ hooks: [hook, 'Пока все спали, рынок не стоял на месте', 'Кто сегодня главный герой рынка?'], cardTitle: 'Главное за сутки на крипторынке', body });
+      : `Главное изменение: ${pctMatch[0]}. Крупные монеты двигаются в одном направлении.\n\nОбъёмы торгов держатся около обычного уровня.\n\n${end}`;
+    return JSON.stringify({ hooks: [hook, 'Рынок за ночь: главные изменения', 'Крупные монеты двигаются вместе'], cardTitle: 'Главное за сутки на крипторынке', body });
   };
 }
 
@@ -111,6 +111,7 @@ export function ctxFor(now, state, tg, llmCalls, { markets, llmOpts, random = ()
       chart: async () => makeChart({ now }),
       hourly: async () => makeHourly({ now }),
       chain: async () => CHAIN,
+      onchain: async () => ONCHAIN,
     },
   };
 }

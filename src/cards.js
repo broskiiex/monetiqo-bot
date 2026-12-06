@@ -29,7 +29,7 @@ const C = {
 const FONT = "Inter, 'DejaVu Sans', sans-serif";
 
 // Сколько композиций у каждого типа — бот чередует их, чтобы соседние посты не выглядели одинаково
-export const LAYOUTS = { alert: 3, why: 3, board: 2, heatmap: 2, number: 2, ta: 2, week: 2, ifbought: 2, ath: 2, news: 2 };
+export const LAYOUTS = { alert: 3, why: 3, board: 2, heatmap: 2, number: 2, ta: 2, week: 2, ifbought: 2, ath: 2, news: 2, asset: 2, onchain: 2 };
 
 export function trendColor(v) {
   if (!Number.isFinite(v) || Math.abs(v) < 0.05) return C.neutral;
@@ -675,7 +675,130 @@ ${rsi}
 ${source()}`);
 }
 
+
+// ——— E. Обзор актива: цена, периоды, свечи, индикаторы ———
+const TONE = { up: C.green, down: C.red, flat: C.muted };
+function statCells(items, x0, y, w, { valueSize = 40 } = {}) {
+  const cw = w / items.length;
+  let out = '';
+  items.forEach((it, i) => {
+    const xp = x0 + i * cw;
+    out += t(xp, y, it.label, { size: 22, weight: 600, color: C.muted });
+    out += t(xp, y + valueSize + 16, it.value, { size: valueSize, weight: 700, color: it.color || C.text });
+  });
+  return out;
+}
+// Индикаторы — ячейками: подпись с таймфреймом сверху, значение под ней
+function indicatorRow(list, y) {
+  const items = (list || []).slice(0, 4);
+  if (!items.length) return '';
+  const cw = (R - L) / items.length;
+  let out = '';
+  items.forEach((it, i) => {
+    const xp = L + i * cw;
+    out += t(xp, y, it.label, { size: 20, weight: 600, color: C.faint });
+    out += t(xp, y + 38, it.value, { size: 30, weight: 700, color: TONE[it.tone] || C.text });
+  });
+  return out;
+}
+export function assetSvg(d, brand, variant = 0) {
+  const stats = [
+    { label: '24 часа', value: d.change24Text, color: trendColor(d.change24) },
+    { label: '7 дней', value: d.change7dText, color: trendColor(d.change7d) },
+    { label: '30 дней', value: d.change30dText, color: trendColor(d.change30d) },
+    { label: 'до рекорда', value: d.athText, color: C.text },
+  ];
+  const color = d.change30d >= 0 ? C.green : C.red;
+  const chartAt = (y, h) => (d.candles?.length ? embedSvg(candleChartSvg({ candles: d.candles, hours: 24, width: 1000, height: h, maPeriod: 50 }), 40, y, 1000, h) : chart(d.closes || [], { x0: L, y0: y, w: R - L, h, color }));
+  const info = `№${d.rank} по капитализации · капитализация ${d.capText}`;
+  if (variant === 1) {
+    // график сверху, цифры внизу двумя колонками
+    let rows = '';
+    stats.forEach((s, i) => {
+      const yy = 1000 + i * 52;
+      rows += t(600, yy, s.label, { size: 26, weight: 500, color: C.muted });
+      rows += t(R, yy, s.value, { size: 28, weight: 700, color: s.color, anchor: 'end' });
+    });
+    return frame(`${kicker('ОБЗОР АКТИВА', d.date)}
+${chartAt(150, 700)}
+${hr(890)}
+${asset(d.name, d.symbol, 980, 44)}
+${t(L - 4, 1090, d.priceText, { size: 88, weight: 800 })}
+${d.volText ? t(L, 1140, `объём за 24 часа ${d.volText}`, { size: 24, weight: 500, color: C.muted }) : ''}
+${rows}
+${indicatorRow(d.indicators, 1206)}
+${source('Источник: CoinGecko · дневные свечи, серая линия — MA50')}`);
+  }
+  return frame(`${kicker('ОБЗОР АКТИВА', d.date)}
+${asset(d.name, d.symbol, 206, 52)}
+${t(L - 4, 336, d.priceText, { size: 112, weight: 800 })}
+${t(L, 386, info, { size: 24, weight: 500, color: C.faint })}
+${hr(424)}
+${statCells(stats, L, 474, R - L)}
+${chartAt(580, 560)}
+${hr(1160)}
+${indicatorRow(d.indicators, 1200)}
+${source('Источник: CoinGecko · дневные свечи, серая линия — MA50')}`);
+}
+
+// ——— F. Сеть биткоина: комиссии, мемпул, хешрейт, сложность, халвинг ———
+function tile(x0, y0, w, h, label, value, sub = '', subColor = C.muted, spark = null) {
+  return `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${C.surface}"/>
+${t(x0 + 32, y0 + 56, label, { size: 22, weight: 700, color: C.muted, spacing: 1.6 })}
+${t(x0 + 32, y0 + 140, value, { size: 52, weight: 800 })}
+${sub ? t(x0 + 32, y0 + 190, sub, { size: 24, weight: 600, color: subColor }) : ''}
+${spark?.length > 2 ? chart(spark, { x0: x0 + 32, y0: y0 + 214, w: w - 64, h: h - 240, color: C.muted, grid: false, dot: false, strokeW: 2.5 }) : ''}`;
+}
+export function onchainSvg(d, brand, variant = 0) {
+  const fee = d.fee ? `${d.fee.fast} сат/vB` : '—';
+  const cells = [
+    d.mempool && ['МЕМПУЛ', `${d.mempool.countText}`, `транзакций · ${d.mempool.vsizeText}`, C.muted],
+    d.hashrate && ['ХЕШРЕЙТ', d.hashrate.valueText, d.hashrate.changeText ? `за месяц ${d.hashrate.changeText}` : '', trendColor(d.hashrate.change), d.hashrate.series],
+    d.difficulty && ['СЛОЖНОСТЬ', d.difficulty.changeText, `оценка · ${d.difficulty.dateText}`, C.muted],
+    d.halving && ['ДО ХАЛВИНГА', `${d.halving.blocksText}`, `блоков · ~${d.halving.days} дн.`, C.muted],
+  ].filter(Boolean);
+  const rowList = [
+    d.fee && ['Комиссия, следующий блок', `${d.fee.fast} сат/vB`],
+    d.fee && ['Комиссия, около часа', `${d.fee.hour} сат/vB`],
+    d.mempool && ['Мемпул', `${d.mempool.countText} транзакций · ${d.mempool.vsizeText}`],
+    d.difficulty && ['Сложность, оценка', `${d.difficulty.changeText} · ${d.difficulty.dateText}`],
+    d.halving && ['До халвинга', `${d.halving.blocksText} блоков · ~${d.halving.days} дн.`],
+  ].filter(Boolean);
+  const src = source('Источник: mempool.space');
+  if (variant === 1) {
+    // график хешрейта сверху, ниже таблица строк
+    const hrc = d.hashrate?.series?.length > 2 ? chart(d.hashrate.series, { x0: L, y0: 200, w: R - L, h: 420, color: C.muted, dot: true }) : '';
+    let rows = '';
+    rowList.slice(0, 6).forEach((r, i) => {
+      const yy = 790 + i * 82;
+      rows += t(L, yy, r[0], { size: 28, weight: 500, color: C.muted });
+      rows += t(R, yy, r[1], { size: 28, weight: 700, anchor: 'end' });
+      rows += hr(yy + 30);
+    });
+    return frame(`${kicker('СЕТЬ БИТКОИНА', d.date)}
+${t(L, 176, d.hashrate ? `Хешрейт за месяц · ${d.hashrate.valueText}${d.hashrate.changeText ? ` · ${d.hashrate.changeText}` : ''}` : 'Сеть биткоина', { size: 26, weight: 600, color: C.text })}
+${hrc}
+${hr(690)}
+${rows}
+${src}`);
+  }
+  const tw = (R - L - 24) / 2;
+  let grid = '';
+  cells.slice(0, 4).forEach((c, i) => {
+    grid += tile(L + (i % 2) * (tw + 24), 540 + Math.floor(i / 2) * 324, tw, 300, ...c);
+  });
+  return frame(`${kicker('СЕТЬ БИТКОИНА', d.date)}
+${t(L, 210, 'Комиссия за транзакцию в следующем блоке', { size: 28, weight: 500, color: C.muted })}
+${t(L - 4, 360, fee, { size: 128, weight: 800 })}
+${d.fee ? t(L, 426, `если подождать около часа — ${d.fee.hour} сат/vB`, { size: 28, weight: 500, color: C.muted }) : ''}
+${hr(486)}
+${grid}
+${src}`);
+}
+
 const RENDER = {
+  asset: assetSvg,
+  onchain: onchainSvg,
   ta: taSvg,
   slang: slangSvg,
   number: numberSvg,

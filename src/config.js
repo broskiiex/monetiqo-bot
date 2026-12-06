@@ -33,15 +33,16 @@ export const GROUPS = {
   // Словарь сленга убран по решению владельца: канал не обучающий. Объяснения слов остались только в комментариях.
   learn: ['plain', 'scam', 'quiz', 'vote', 'answer', 'idea', 'result'],
   // «Что ищут на CoinGecko» (почти всегда мемы) убрано из плана — тренды теперь в итогах дня
-  market: ['sequel', 'chart', 'why', 'number', 'ifbought', 'followup', 'calendar', 'best'],
+  // asset — обзор актива (шаблон E), onchain — сеть биткоина (шаблон F)
+  market: ['sequel', 'chart', 'asset', 'onchain', 'why', 'number', 'ifbought', 'followup', 'calendar', 'best'],
 };
 // Базовая ценность рубрики; дальше её двигают поводы, реакции подписчиков и то, как давно рубрика выходила
 export const BASE_SCORE = {
   slang: 1.0, plain: 0.85, scam: 0.75, quiz: 0.9, vote: 0.7, answer: 1.7, idea: 1.3,
-  why: 0.9, trending: 0.6, number: 0.9, ifbought: 0.8, followup: 2.0, sequel: 2.6, chart: 1.9, calendar: 1.8, result: 3.0, best: 2.4,
+  why: 0.9, trending: 0.6, number: 0.9, ifbought: 0.8, followup: 2.0, sequel: 2.6, chart: 1.9, asset: 1.6, onchain: 1.3, calendar: 1.8, result: 3.0, best: 2.4,
 };
 // Не чаще, чем столько раз за 7 дней
-export const WEEKLY_CAP = { quiz: 2, vote: 1, ifbought: 2, trending: 2, chart: 3, scam: 2, number: 3, calendar: 3, best: 1 };
+export const WEEKLY_CAP = { quiz: 2, vote: 1, ifbought: 2, trending: 2, chart: 3, asset: 3, onchain: 2, scam: 2, number: 3, calendar: 3, best: 1 };
 // Ответы в комментариях на «что такое …»
 export const GROUP_REPLIES_PER_DAY = 30;
 
@@ -92,7 +93,7 @@ export const DEFAULT_AUTO = ['alert', 'ath'];
 // Рубрик, где картинка — и есть содержание (карта рынка, цифра дня, «если бы купил», календарь, неделя), тут нет.
 // Владелец меняет командой /pics (сколько процентов таких постов — с картинкой).
 // «Простыми словами», «Как разводят», ответы и идеи — всегда текстом: шаблонная карточка с заголовком выглядела как нейросеть
-export const TEXT_SHARE = { market: 0.4, news: 0.45, why: 0.3, trending: 0.35, plain: 1, scam: 1, answer: 1, idea: 1, alert: 0.25, ath: 0.3 };
+export const TEXT_SHARE = { onchain: 0.25, market: 0.4, news: 0.45, why: 0.3, trending: 0.35, plain: 1, scam: 1, answer: 1, idea: 1, alert: 0.25, ath: 0.3 };
 
 export const RUBRIC_NAMES = {
   market: 'Рынок за ночь',
@@ -113,6 +114,8 @@ export const RUBRIC_NAMES = {
   followup: 'Что было дальше',
   sequel: 'Продолжение истории',
   chart: 'По графику',
+  asset: 'Обзор актива',
+  onchain: 'Сеть биткоина',
   calendar: 'Неделя впереди',
   answer: 'Ответ подписчику',
   idea: 'Разбор',

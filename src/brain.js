@@ -10,6 +10,7 @@ import { PLAIN_TOPICS, SCAM_TOPICS, pickTopic } from './topics.js';
 import { regular, ch24, ch1y, label, coinName, sym, matchHeadlines } from './facts.js';
 import { fmtPct, groupInt } from './format.js';
 import { cleanShort, ideaProblems } from './quality.js';
+import { nextAsset } from './reports.js';
 
 export const groupOf = (rubric) => (GROUPS.learn.includes(rubric) ? 'learn' : 'market');
 const SLOT_GROUP = { flex1: 'learn', flex2: 'market' };
@@ -123,6 +124,31 @@ export async function candidates(ctx, mc) {
       why: move >= 1 ? `биткоин ${fmtPct(ch24(btc))} за сутки — всем интересно, где дно и куда дальше` : 'спокойный разбор уровней',
       score: BASE_SCORE.chart * Math.max(0.6, Math.min(1.7, 0.6 + 0.6 * move)),
       job: { coinId: 'bitcoin' },
+    });
+  });
+  await safe(() => {
+    // «Обзор актива»: главные монеты по кругу; заметное движение за неделю — повод поднять выше
+    const id = nextAsset(state.used.asset || []);
+    const c = mc.markets.find((x) => x.id === id);
+    if (!c) return null;
+    const w = Math.abs(c.price_change_percentage_7d_in_currency || 0);
+    return cand('asset', {
+      title: `Обзор актива: ${coinName(c)}`,
+      why: w >= 7 ? `${label(c)} ${fmtPct(c.price_change_percentage_7d_in_currency)} за неделю` : 'регулярный обзор главной монеты: цифры, уровни, индикаторы',
+      score: BASE_SCORE.asset * (w >= 7 ? 1.3 : 1),
+      job: { coinId: id },
+    });
+  });
+  await safe(() => {
+    // «Сеть биткоина»: высокие комиссии — повод
+    const fee = mc.chain?.fees?.fastestFee;
+    if (!mc.chain) return null;
+    const hot = Number.isFinite(fee) && fee >= 30;
+    return cand('onchain', {
+      title: 'Сеть биткоина: комиссии, хешрейт, сложность',
+      why: hot ? `комиссия ${fee} сат/vB — перевод заметно подорожал` : 'регулярный срез данных блокчейна',
+      score: BASE_SCORE.onchain * (hot ? 1.4 : 1),
+      job: {},
     });
   });
   await safe(async () => {
