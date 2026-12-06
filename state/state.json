@@ -23,7 +23,8 @@
   "2026-12-04:number:redo": 1,
   "2026-12-05:alert:alert": 1,
   "2026-12-05:heatmap:redo": 1,
-  "2026-12-06:alert:alert": 1
+  "2026-12-06:alert:alert": 1,
+  "2026-12-06:asset:manual": 1
  },
  "drafts": {
   "3": {
@@ -1282,7 +1283,16 @@
    "ownerMessageId": 65
   }
  },
- "queue": [],
+ "queue": [
+  {
+   "rubric": "onchain",
+   "source": "manual"
+  },
+  {
+   "rubric": "news",
+   "source": "manual"
+  }
+ ],
  "used": {
   "plain": [],
   "scam": [
@@ -1416,7 +1426,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 38,
+ "nextId": 39,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -2369,6 +2379,12 @@
    "rubric": "alert",
    "source": "alert",
    "msg": "fetch failed"
+  },
+  {
+   "at": "2026-12-06T18:42:17.451Z",
+   "rubric": "asset",
+   "source": "manual",
+   "msg": "текст не прошёл проверку: запрещённый оборот: слово-пустышка («буквально», «по сути», «является»…)"
   }
  ],
  "reportIdeas": [
@@ -2384,5 +2400,8 @@
    "title": "Почему графики падают так быстро и стоит ли паниковать",
    "why": "Говорим на тему эмоционального состояния новичка в моменты сильной волатильности без обещаний и прогнозов"
   }
- ]
+ ],
+ "layouts": {
+  "asset": 0
+ }
 }
