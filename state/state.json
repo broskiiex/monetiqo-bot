@@ -212,7 +212,7 @@
    "memory": null,
    "replyTo": null,
    "title": "Рынок за ночь",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-05T06:01:32.864Z",
    "cardSpec": {
     "type": "board",
