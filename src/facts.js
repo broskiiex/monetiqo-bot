@@ -2,7 +2,7 @@
 // и данные для картинки. Нейросеть получает только эти строки — других цифр у неё нет.
 import { fmtPrice, fmtPct, fmtBig, fmtShare, groupInt } from './format.js';
 import { isRegularCoin } from './data.js';
-import { fngColor as fngColorHex } from './cards.js';
+import { fngColor as fngColorHex, trendColor as trendColorHex } from './cards.js';
 import { storyLines, storyMark } from './news.js';
 import { KEY_COINS, MAJORS, MEMES, ALERT_RULES, ALERT_COIN_COOLDOWN_H, ATH_TOP_N, MARKET_MOVE, FOLLOW_SUPPRESS_H, ruDate, TZ, kyivNow } from './config.js';
 
@@ -271,8 +271,8 @@ export function weekFacts({ markets, fng, now = new Date() }) {
       btcPriceText: fmtPrice(btc.current_price),
       spark7d: spark7(btc),
       stats: [
-        { label: 'Эфир за неделю', value: fmtPct(ch7d(eth)), color: ch7d(eth) >= 0 ? '#16C784' : '#EA3943' },
-        { label: 'Лидер недели', value: fmtPct(ch7d(gainer)), color: '#16C784', sub: coinName(gainer).length <= 12 ? `${coinName(gainer)} (${sym(gainer)})` : sym(gainer) },
+        { label: 'Эфир за неделю', value: fmtPct(ch7d(eth)), color: trendColorHex(ch7d(eth)) },
+        { label: 'Лидер недели', value: fmtPct(ch7d(gainer)), color: trendColorHex(ch7d(gainer)), sub: coinName(gainer).length <= 12 ? `${coinName(gainer)} (${sym(gainer)})` : sym(gainer) },
         { label: 'Настроение рынка', value: capitalize(fngLabel(fNow)), color: fngColorHex(fNow.value), sub: `неделю назад: ${fngLabel(fWeek)}` },
       ],
     },

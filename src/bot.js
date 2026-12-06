@@ -9,7 +9,7 @@ import { marketContext } from './facts-live.js';
 import { buildContent, applyMeta, SkipError } from './content.js';
 import { timeOfDayHint, CHOSEN_NOTE } from './prompts.js';
 import { writePost, fallbackText, pickEnding } from './writer.js';
-import { renderCard } from './cards.js';
+import { renderCard, LAYOUTS } from './cards.js';
 import { escapeHtml } from './format.js';
 import { pruneState } from './state.js';
 import { applyReactionCount, applyPollUpdate, weightsBy } from './stats.js';
@@ -109,6 +109,16 @@ export function recentPosts(state, n = 5) {
     .slice(-n);
 }
 
+function nextLayout(state, type, rnd = Math.random) {
+  const n = LAYOUTS[type] || 1;
+  if (n < 2) return 0;
+  state.layouts = state.layouts || {};
+  let v = Math.floor(rnd() * n);
+  if (v === state.layouts[type]) v = (v + 1) % n;
+  state.layouts[type] = v;
+  return v;
+}
+
 export const brand = (cfg) => ({ title: cfg.channelTitle, handle: cfg.channelHandle });
 
 function markSlot(state, job, status) {
@@ -151,6 +161,8 @@ export async function produce(ctx, job) {
   try {
     const textOnly = wantsText(state, rubric, job, ctx.random);
     const built = await buildContent(ctx, { ...job, textOnly });
+    // Композиция картинки: те же цвета и шрифты, но не та же раскладка, что в прошлый раз
+    if (built.card) built.card.variant = nextLayout(state, built.card.type, ctx.random);
     // Сборщик может решить иначе: например, вместо новой новости — продолжение старой истории
     if (built.rubric && built.rubric !== rubric) {
       rubric = built.rubric;

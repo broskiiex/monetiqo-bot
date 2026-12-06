@@ -1,135 +1,114 @@
-// Картинки к постам. Рисуем вектором (SVG) в поле 1080×1080 и растеризуем в 2560×2560,
-// чтобы после сжатия Telegram текст и графики оставались резкими.
+// Картинки к постам — единая система в духе финансовых изданий (Bloomberg, FT, биржевые терминалы).
+// Формат 4:5 (1080×1350 в SVG → 2048×2560 PNG), фон #0B0E11, цвета: белый, серый, зелёный рост, красный падение.
+// Без названия канала, без рамок и полос по краям, без золота, свечения и декоративных значков.
+// У каждого типа карточки несколько композиций: цвета и шрифты одни, расположение меняется от поста к посту.
 import sharp from 'sharp';
 import { escapeXml as x } from './format.js';
 import { coinIcon } from './icons.js';
 import { candleChartSvg, embedSvg } from './charts.js';
 
-export const OUT_SIZE = 2560; // максимум, который Telegram хранит у фото в HD
+export const OUT_W = 2048;
+export const OUT_H = 2560;
+export const OUT_SIZE = OUT_H; // для совместимости
 const W = 1080;
-const H = 1080;
+const H = 1350;
+const L = 72; // поля слева и справа
+const R = W - L;
 
 const C = {
-  bg1: '#0C1017',
-  bg2: '#0C1017',
-  panel: '#141B28',
-  panel2: '#1A2233',
-  stroke: '#243049',
-  text: '#F4F6FA',
-  muted: '#8D97AB',
-  gold: '#F5B300',
-  green: '#16C784',
-  red: '#EA3943',
-  grey: '#5B6578',
+  bg: '#0B0E11',
+  surface: '#14181D',
+  line: '#1F242B',
+  text: '#EAECEF',
+  muted: '#848E9C',
+  faint: '#5E6673',
+  green: '#2EBD85',
+  red: '#F6465D',
+  neutral: '#6B7280',
 };
 const FONT = "Inter, 'DejaVu Sans', sans-serif";
 
+// Сколько композиций у каждого типа — бот чередует их, чтобы соседние посты не выглядели одинаково
+export const LAYOUTS = { alert: 3, why: 3, board: 2, heatmap: 2, number: 2, ta: 2, week: 2, ifbought: 2, ath: 2, news: 2 };
+
 export function trendColor(v) {
-  if (!Number.isFinite(v) || Math.abs(v) < 0.05) return C.grey;
+  if (!Number.isFinite(v) || Math.abs(v) < 0.05) return C.neutral;
   return v > 0 ? C.green : C.red;
 }
 
-function t(xp, yp, str, { size = 32, weight = 400, color = C.text, anchor = 'start', spacing = 0, opacity = 1 } = {}) {
+function t(xp, yp, str, { size = 32, weight = 500, color = C.text, anchor = 'start', spacing = 0, opacity = 1 } = {}) {
   return `<text x="${xp}" y="${yp}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" letter-spacing="${spacing}" opacity="${opacity}">${x(str)}</text>`;
 }
 
-// Фон однотонный, без градиентов: Telegram пережимает плавные градиенты в заметные «ступеньки».
-function frame(body, { glow = C.gold } = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-<rect width="${W}" height="${H}" fill="${C.bg1}"/>
-<rect x="0" y="0" width="${W}" height="10" fill="${glow}"/>
+// примерная ширина строки — чтобы ставить элементы рядом без наложений
+const textW = (str, size) => String(str).length * size * 0.6;
+
+function frame(body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_W}" height="${OUT_H}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<rect width="${W}" height="${H}" fill="${C.bg}"/>
 ${body}
 </svg>`;
 }
 
-function header(label, right = '', color = C.gold, icon = false) {
-  const iconW = icon ? 34 : 0;
-  const w = Math.round(label.length * 20.7 + 64 + iconW);
-  const textX = 60 + iconW + (w - iconW) / 2;
-  return `<rect x="60" y="56" width="${w}" height="56" rx="28" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-opacity="0.55" stroke-width="2"/>
-${icon ? bolt(88, 64, 0.92, color) : ''}
-${t(textX, 94, label, { size: 26, weight: 800, color, anchor: 'middle', spacing: 3 })}
-${right ? t(1020, 94, right, { size: 28, weight: 600, color: C.muted, anchor: 'end' }) : ''}`;
+// Рубрика и дата одной строкой, как в шапке колонки издания
+function kicker(label, right = '', y = 112) {
+  // заглавные с разрядкой шире обычного текста
+  const lw = String(label).length * (24 * 0.7 + 2.2);
+  return `${t(L, y, label, { size: 24, weight: 700, color: C.muted, spacing: 2.2 })}${right ? t(L + lw + 18, y, `·  ${right}`, { size: 24, weight: 500, color: C.faint }) : ''}`;
 }
 
-// Бесплатный план CoinGecko требует указывать источник данных — пишем его на каждой карточке с ценами
-function footer(brand, source = 'Данные: CoinGecko') {
-  const bare = (x) => String(x || '').replace(/^@/, '').toLowerCase();
-  // Название канала совпадает с юзернеймом (MONETIQO / @MONETIQO) — слева юзернейм, справа источник данных
-  if (bare(brand.title) === bare(brand.handle)) {
-    return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
-${t(60, 1040, brand.handle, { size: 30, weight: 800 })}
-${source ? t(1020, 1040, source, { size: 24, weight: 600, color: C.muted, anchor: 'end' }) : ''}`;
-  }
-  return `<line x1="60" y1="990" x2="1020" y2="990" stroke="${C.stroke}" stroke-width="2"/>
-${t(60, 1040, brand.title, { size: 30, weight: 800 })}
-${source ? t(540, 1040, source, { size: 22, weight: 600, color: C.muted, anchor: 'middle' }) : ''}
-${t(1020, 1040, brand.handle, { size: 28, weight: 600, color: C.muted, anchor: 'end' })}`;
+// Источник данных (CoinGecko требует подпись) — мелко внизу слева
+function source(text = 'Источник: CoinGecko') {
+  return text ? t(L, 1296, text, { size: 20, weight: 500, color: C.faint }) : '';
 }
 
-// Линия с заливкой. values — массив цен.
-function chart(values, { x0, y0, w, h, color, id, dot = true, grid = true, markMax = false, strokeW = 6 }) {
+const hr = (y, x1 = L, x2 = R) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.line}" stroke-width="2"/>`;
+
+// Линия цены: тонкая, с едва заметной заливкой, без свечения
+function chart(values, { x0, y0, w, h, color, grid = true, dot = true, strokeW = 3.5, markMax = false }) {
   const v = values.filter(Number.isFinite);
   if (v.length < 2) return '';
   const min = Math.min(...v);
   const max = Math.max(...v);
   const span = max - min || max * 0.01 || 1;
-  const pad = h * 0.08;
+  const pad = h * 0.06;
   const px = (i) => x0 + (i / (v.length - 1)) * w;
   const py = (val) => y0 + pad + (1 - (val - min) / span) * (h - pad * 2);
   const pts = v.map((val, i) => `${px(i).toFixed(1)},${py(val).toFixed(1)}`);
   const line = `M${pts.join(' L')}`;
-  const area = `${line} L${px(v.length - 1).toFixed(1)},${y0 + h} L${x0},${y0 + h} Z`;
   let out = '';
-  if (grid) {
-    for (let k = 0; k <= 3; k++) {
-      const gy = y0 + (h / 3) * k;
-      out += `<line x1="${x0}" y1="${gy}" x2="${x0 + w}" y2="${gy}" stroke="${C.stroke}" stroke-width="1.5" stroke-dasharray="6 10" opacity="0.7"/>`;
-    }
-  }
-  out += `<path d="${area}" fill="${color}" fill-opacity="0.13"/>`;
+  if (grid) for (let k = 0; k <= 4; k++) out += `<line x1="${x0}" y1="${(y0 + (h / 4) * k).toFixed(1)}" x2="${x0 + w}" y2="${(y0 + (h / 4) * k).toFixed(1)}" stroke="${C.line}" stroke-width="1.5"/>`;
+  out += `<path d="${line} L${px(v.length - 1).toFixed(1)},${y0 + h} L${x0},${y0 + h} Z" fill="${color}" fill-opacity="0.07"/>`;
   out += `<path d="${line}" fill="none" stroke="${color}" stroke-width="${strokeW}" stroke-linejoin="round" stroke-linecap="round"/>`;
   if (markMax) {
     const iMax = v.indexOf(max);
-    out += `<circle cx="${px(iMax)}" cy="${py(max)}" r="20" fill="${C.gold}" opacity="0.25"/><circle cx="${px(iMax)}" cy="${py(max)}" r="10" fill="${C.gold}"/>`;
+    out += `<circle cx="${px(iMax)}" cy="${py(max)}" r="7" fill="${C.bg}" stroke="${C.text}" stroke-width="3"/>`;
   }
-  if (dot) {
-    const lx = px(v.length - 1);
-    const ly = py(v[v.length - 1]);
-    out += `<circle cx="${lx}" cy="${ly}" r="22" fill="${color}" opacity="0.22"/><circle cx="${lx}" cy="${ly}" r="11" fill="${color}" stroke="${C.bg1}" stroke-width="4"/>`;
-  }
+  if (dot) out += `<circle cx="${px(v.length - 1)}" cy="${py(v[v.length - 1])}" r="7" fill="${color}"/>`;
   return out;
 }
 
-function pill(xp, yp, str, color, size = 30) {
-  const w = Math.round(str.length * size * 0.6 + 36);
-  const h = Math.round(size * 1.6);
-  return `<rect x="${xp}" y="${yp}" width="${w}" height="${h}" rx="${h / 2}" fill="${color}" fill-opacity="0.16"/>
-${t(xp + w / 2, yp + h / 2 + size * 0.36, str, { size, weight: 800, color, anchor: 'middle' })}`;
+// Свечи (если есть) или линия
+function priceChart(d, { x0, y0, w, h, hours, levels = [], maPeriod = 0, color }) {
+  if (d.candles?.length) return embedSvg(candleChartSvg({ candles: d.candles, hours: hours || d.candleHours || 24, width: w, height: h, levels, maPeriod }), x0, y0, w, h);
+  return chart(d.spark || [], { x0: x0 + 16, y0, w: w - 32, h, color });
 }
 
-// Шкала «страх — жадность» с отметкой текущего значения
-const FNG_COLORS = ['#EA3943', '#F0883E', '#F5B300', '#9BCB3C', '#16C784'];
+const FNG = [C.red, '#B4505E', C.neutral, '#3F8F72', C.green];
 export function fngColor(v) {
-  return FNG_COLORS[Math.min(4, Math.floor(Number(v) / 20.0001))] || C.grey;
+  return FNG[Math.min(4, Math.floor(Number(v) / 20.0001))] || C.neutral;
 }
-function meter(xp, yp, w, value, h = 16) {
-  const gap = 6;
+function meter(xp, yp, w, value, h = 10) {
+  const gap = 4;
   const seg = (w - gap * 4) / 5;
+  const active = Math.min(4, Math.floor(Number(value) / 20.0001));
   let out = '';
-  FNG_COLORS.forEach((col, i) => {
-    out += `<rect x="${xp + i * (seg + gap)}" y="${yp}" width="${seg}" height="${h}" rx="${h / 2}" fill="${col}" fill-opacity="${Math.floor(Number(value) / 20.0001) === i ? 1 : 0.35}"/>`;
+  FNG.forEach((col, i) => {
+    out += `<rect x="${(xp + i * (seg + gap)).toFixed(1)}" y="${yp}" width="${seg.toFixed(1)}" height="${h}" fill="${col}" fill-opacity="${i === active ? 1 : 0.28}"/>`;
   });
-  const mx = xp + Math.max(0, Math.min(100, Number(value))) / 100 * w;
-  out += `<circle cx="${mx}" cy="${yp + h / 2}" r="${h * 0.85}" fill="${C.text}" stroke="${C.bg1}" stroke-width="5"/>`;
+  const mx = xp + (Math.max(0, Math.min(100, Number(value))) / 100) * w;
+  out += `<rect x="${(mx - 2).toFixed(1)}" y="${yp - 8}" width="4" height="${h + 16}" fill="${C.text}"/>`;
   return out;
-}
-
-function bolt(xp, yp, s = 1, color = C.gold) {
-  const p = [[14, 0], [0, 26], [11, 26], [6, 44], [24, 16], [13, 16], [18, 0]]
-    .map(([a, b]) => `${xp + a * s},${yp + b * s}`)
-    .join(' ');
-  return `<polygon points="${p}" fill="${color}"/>`;
 }
 
 function wrap(text, maxChars) {
@@ -148,38 +127,161 @@ function wrap(text, maxChars) {
   return lines;
 }
 
-// ——— Карточки ———
+// Название актива и тикер одной строкой
+function asset(name, symbol, y, size = 56, xp = L) {
+  return `${t(xp, y, name, { size, weight: 700 })}${symbol ? t(xp + textW(name, size) + 18, y, symbol, { size: size * 0.6, weight: 600, color: C.muted }) : ''}`;
+}
 
-export function boardSvg(d, brand) {
-  const tw = 468;
-  const th = 218;
-  const gap = 24;
-  let tiles = '';
-  d.coins.slice(0, 6).forEach((c, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    const tx = 60 + col * (tw + gap);
-    const ty = 140 + row * (th + gap);
-    const color = trendColor(c.change24);
-    tiles += `<rect x="${tx}" y="${ty}" width="${tw}" height="${th}" rx="28" fill="${C.panel}" stroke="${C.stroke}" stroke-width="2"/>`;
-    tiles += t(tx + 28, ty + 58, c.symbol, { size: 38, weight: 800 });
-    tiles += t(tx + 28, ty + 92, c.name, { size: 24, weight: 600, color: C.muted });
-    tiles += chart(c.spark || [], { x0: tx + 280, y0: ty + 26, w: 160, h: 78, color, id: `s${i}`, grid: false, dot: false, strokeW: 4 });
-    tiles += t(tx + 28, ty + 154, c.priceText, { size: 50, weight: 800 });
-    tiles += t(tx + 28, ty + 198, c.changeText, { size: 30, weight: 800, color });
-    tiles += t(tx + tw - 28, ty + 198, 'за 24 ч', { size: 22, weight: 600, color: C.muted, anchor: 'end' });
-  });
+// ——— Резкое движение и «Почему двинулся»: одна структура, три композиции ———
+function moveCard(d, { label, right, info, change, changeText, periodText, priceText, subText, subColor, hours, maPeriod = 0 }, variant) {
+  const color = trendColor(change);
+  const big = (y, size) => t(L - 4, y, changeText, { size, weight: 800, color });
+  const levels = d.levels || [];
+  if (variant === 1) {
+    // график сверху, цифры снизу: цифра слева, цена справа столбиком
+    return frame(`${kicker(label, right)}
+${asset(d.name, d.symbol, 196, 40)}${info ? t(R, 196, info, { size: 22, weight: 500, color: C.faint, anchor: 'end' }) : ''}
+${priceChart(d, { x0: 40, y0: 230, w: 1000, h: 640, hours, levels, maPeriod, color })}
+${hr(920)}
+${big(1090, 150)}
+${t(L, 1150, periodText, { size: 28, weight: 500, color: C.muted })}
+${t(R, 1040, priceText, { size: 56, weight: 700, anchor: 'end' })}
+${t(R, 1092, subText, { size: 28, weight: 600, color: subColor, anchor: 'end' })}
+${source()}`);
+  }
+  if (variant === 2) {
+    // цифра крупно слева, справа колонка «цена / другой период», ниже широкий график
+    return frame(`${kicker(label, right)}
+${asset(d.name, d.symbol, 230, 52)}
+${info ? t(L, 272, info, { size: 24, weight: 500, color: C.faint }) : ''}
+${big(430, 140)}
+${t(L, 484, periodText, { size: 28, weight: 500, color: C.muted })}
+<line x1="700" y1="330" x2="700" y2="480" stroke="${C.line}" stroke-width="2"/>
+${t(732, 372, 'Цена', { size: 22, weight: 600, color: C.faint })}
+${t(732, 424, priceText, { size: 44, weight: 700 })}
+${t(732, 470, subText, { size: 24, weight: 600, color: subColor })}
+${priceChart(d, { x0: 40, y0: 540, w: 1000, h: 700, hours, levels, maPeriod, color })}
+${source()}`);
+  }
+  // 0: классика — название, цифра, цена, под ними график
+  return frame(`${kicker(label, right)}
+${asset(d.name, d.symbol, 236, 60)}
+${info ? t(L, 280, info, { size: 24, weight: 500, color: C.faint }) : ''}
+${big(460, 176)}
+${t(L, 520, periodText, { size: 30, weight: 500, color: C.muted })}
+${t(L, 600, priceText, { size: 48, weight: 700 })}
+${t(L + textW(priceText, 48) + 28, 600, subText, { size: 28, weight: 600, color: subColor })}
+${priceChart(d, { x0: 40, y0: 640, w: 1000, h: 600, hours, levels, maPeriod, color })}
+${source()}`);
+}
+
+export function alertSvg(d, brand, variant = 0) {
+  return moveCard(
+    { ...d, spark: d.spark24 },
+    {
+      label: 'РЕЗКОЕ ДВИЖЕНИЕ',
+      right: d.time || '',
+      change: d.change1h,
+      changeText: d.changeText,
+      periodText: d.periodText || 'за последний час',
+      priceText: d.priceText,
+      subText: d.subText || `за сутки ${d.change24Text}`,
+      subColor: trendColor(d.subChange ?? d.change24),
+      hours: d.candleHours || 4,
+    },
+    variant,
+  );
+}
+
+export function whySvg(d, brand, variant = 0) {
+  return moveCard(
+    { ...d, spark: d.spark7d },
+    {
+      label: 'ПОЧЕМУ ДВИНУЛСЯ',
+      right: d.date,
+      info: d.rank ? `№${d.rank} по капитализации` : '',
+      change: d.change24,
+      changeText: d.changeText,
+      periodText: 'за сутки',
+      priceText: d.priceText,
+      subText: `за неделю ${d.change7dText}`,
+      subColor: trendColor(d.change7d),
+      hours: d.candleHours || 24,
+      maPeriod: 20,
+    },
+    variant,
+  );
+}
+
+export function athSvg(d, brand, variant = 0) {
+  if (variant === 1) {
+    return frame(`${kicker('ИСТОРИЧЕСКИЙ МАКСИМУМ', d.date)}
+${asset(d.name, d.symbol, 196, 40)}
+${chart(d.spark7d || [], { x0: L, y0: 240, w: R - L, h: 620, color: C.green, markMax: true, dot: false })}
+${hr(920)}
+${t(L - 4, 1080, d.priceText, { size: 128, weight: 800 })}
+${t(L, 1140, 'новый рекорд цены', { size: 28, weight: 500, color: C.muted })}
+${t(R, 1140, `за неделю ${d.change7dText}`, { size: 28, weight: 600, color: trendColor(d.change7d), anchor: 'end' })}
+${source()}`);
+  }
+  return frame(`${kicker('ИСТОРИЧЕСКИЙ МАКСИМУМ', d.date)}
+${asset(d.name, d.symbol, 236, 60)}
+${t(L - 4, 420, d.priceText, { size: 150, weight: 800 })}
+${t(L, 482, 'новый рекорд цены', { size: 30, weight: 500, color: C.muted })}
+${t(L + 300, 482, `за неделю ${d.change7dText}`, { size: 30, weight: 600, color: trendColor(d.change7d) })}
+${chart(d.spark7d || [], { x0: L, y0: 580, w: R - L, h: 620, color: C.green, markMax: true, dot: false })}
+${t(L, 1240, 'График за 7 дней', { size: 22, weight: 500, color: C.faint })}
+${source()}`);
+}
+
+// ——— Рынок за ночь ———
+export function boardSvg(d, brand, variant = 0) {
+  const coins = d.coins.slice(0, 6);
   const capColor = trendColor(d.capChange);
-  const fc = fngColor(d.fngValue);
-  const stats = `<rect x="60" y="856" width="468" height="112" rx="24" fill="${C.panel2}"/>
-${t(88, 898, 'Весь рынок за сутки', { size: 24, weight: 600, color: C.muted })}
-<text x="88" y="944" font-family="${FONT}" font-size="32" font-weight="800" fill="${C.text}">${x(d.capText)}<tspan fill="${capColor}" dx="14">${x(d.capChangeText)}</tspan></text>
-<rect x="552" y="856" width="468" height="112" rx="24" fill="${C.panel2}"/>
-<text x="580" y="898" font-family="${FONT}" font-size="24" font-weight="600" fill="${C.muted}">Настроение рынка: <tspan fill="${fc}" font-weight="800" font-size="28">${x(d.fngWord)}</tspan></text>
-${meter(580, 924, 412, d.fngValue)}
-${t(580, 960, 'страх', { size: 18, weight: 600, color: C.muted })}
-${t(992, 960, 'жадность', { size: 18, weight: 600, color: C.muted, anchor: 'end' })}`;
-  return frame(`${header('РЫНОК ЗА НОЧЬ', d.date)}${tiles}${stats}${footer(brand)}`);
+  const bottom = (y) => `${hr(y - 52)}
+${t(L, y, 'Весь рынок за сутки', { size: 22, weight: 600, color: C.faint })}
+<text x="${L}" y="${y + 46}" font-family="${FONT}" font-size="34" font-weight="700" fill="${C.text}">${x(d.capText)}<tspan fill="${capColor}" dx="16" font-size="28">${x(d.capChangeText)}</tspan></text>
+${t(560, y, 'Страх и жадность', { size: 22, weight: 600, color: C.faint })}
+${t(560, y + 46, `${d.fngValue} · ${d.fngWord}`, { size: 34, weight: 700, color: fngColor(d.fngValue) })}
+${meter(560, y + 72, R - 560, d.fngValue)}`;
+  if (variant === 1 && coins.length) {
+    // герой — биткоин, остальные компактным списком
+    const [hero, ...rest] = coins;
+    const hc = trendColor(hero.change24);
+    let rows = '';
+    rest.slice(0, 5).forEach((c, i) => {
+      const y = 760 + i * 84;
+      rows += hr(y - 50);
+      rows += t(L, y, c.symbol, { size: 32, weight: 700 });
+      rows += t(L + 110, y, c.name, { size: 22, weight: 500, color: C.faint });
+      rows += t(760, y, c.priceText, { size: 32, weight: 600, anchor: 'end' });
+      rows += t(R, y, c.changeText, { size: 30, weight: 700, color: trendColor(c.change24), anchor: 'end' });
+    });
+    return frame(`${kicker('РЫНОК ЗА НОЧЬ', d.date)}
+${asset(hero.name, hero.symbol, 220, 44)}
+${t(L - 4, 340, hero.priceText, { size: 104, weight: 800 })}
+${t(L, 392, `${hero.changeText} за 24 часа`, { size: 30, weight: 700, color: hc })}
+${chart(hero.spark || [], { x0: L, y0: 430, w: R - L, h: 220, color: hc, grid: false })}
+${rows}
+${bottom(1196)}
+${source()}`);
+  }
+  // 0: таблица как в терминале
+  let rows = '';
+  coins.forEach((c, i) => {
+    const y = 160 + i * 150;
+    const color = trendColor(c.change24);
+    if (i) rows += hr(y);
+    rows += t(L, y + 66, c.symbol, { size: 44, weight: 700 });
+    rows += t(L, y + 104, c.name, { size: 22, weight: 500, color: C.faint });
+    rows += chart(c.spark || [], { x0: 360, y0: y + 30, w: 260, h: 84, color, grid: false, dot: false, strokeW: 3 });
+    rows += t(R, y + 66, c.priceText, { size: 44, weight: 700, anchor: 'end' });
+    rows += t(R, y + 104, c.changeText, { size: 28, weight: 700, color, anchor: 'end' });
+  });
+  return frame(`${kicker('РЫНОК ЗА НОЧЬ', d.date)}
+${rows}
+${bottom(1150)}
+${source()}`);
 }
 
 // ——— Тепловая карта как у Coin360: площадь плитки — капитализация, цвет — изменение за сутки ———
@@ -237,9 +339,9 @@ export function squarify(items, x, y, w, h) {
 
 // Цвет плитки как у TradingView: около нуля — графит, дальше темнее-ярче по мере роста или падения
 const HEAT = {
-  zero: [62, 68, 82],
-  red: [[0.6, [178, 40, 54]], [3.5, [255, 56, 76]]],
-  green: [[0.6, [12, 138, 96]], [3.5, [0, 210, 140]]],
+  zero: [52, 58, 66],
+  red: [[0.6, [140, 42, 56]], [3.5, [246, 70, 93]]],
+  green: [[0.6, [22, 112, 84]], [3.5, [46, 189, 133]]],
 };
 const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
 const hex = (rgb) => `#${rgb.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
@@ -261,7 +363,7 @@ function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
   const rest = total - Math.max(...items.map((x) => x.value));
   for (const it of items) if (it.value > rest * 0.43) it.value = rest * 0.43;
   items.sort((a, b) => b.value - a.value);
-  let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#05070B"/>`;
+  let out = `<rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="${C.bg}"/>`;
   for (const tl of squarify(items, x0, y0, w, h)) {
     const x = tl.x + gap / 2;
     const y = tl.y + gap / 2;
@@ -326,311 +428,251 @@ function treemapSvg(tiles, x0, y0, w, h, { power = 0.7, gap = 3 } = {}) {
   return out;
 }
 
-// Шкала цвета под картой: от −5% до +5%
+
+// Шкала цвета: от −5% до +5%
 function heatScale(x0, y, w) {
   const steps = 11;
   const sw = w / steps;
   let out = '';
-  for (let i = 0; i < steps; i++) {
-    const v = -5 + i;
-    out += `<rect x="${(x0 + i * sw).toFixed(1)}" y="${y}" width="${(sw - 2).toFixed(1)}" height="26" fill="${heatFill(v)}"/>`;
-  }
-  out += t(x0, y + 54, '−5%', { size: 20, weight: 600, color: C.muted });
-  out += t(x0 + w / 2, y + 54, '0', { size: 20, weight: 600, color: C.muted, anchor: 'middle' });
-  out += t(x0 + w - 2, y + 54, '+5%', { size: 20, weight: 600, color: C.muted, anchor: 'end' });
+  for (let i = 0; i < steps; i++) out += `<rect x="${(x0 + i * sw).toFixed(1)}" y="${y}" width="${(sw - 2).toFixed(1)}" height="14" fill="${heatFill(-5 + i)}"/>`;
+  out += t(x0, y + 40, '−5%', { size: 18, weight: 600, color: C.faint });
+  out += t(x0 + w / 2, y + 40, '0', { size: 18, weight: 600, color: C.faint, anchor: 'middle' });
+  out += t(x0 + w - 2, y + 40, '+5%', { size: 18, weight: 600, color: C.faint, anchor: 'end' });
   return out;
 }
 
-export function heatmapSvg(d, brand) {
-  const map = treemapSvg(d.tiles.slice(0, 30), 40, 128, 1000, 790);
-  const y = 950;
-  const legend = `${t(40, y, `Выросли ${d.up}`, { size: 28, weight: 800, color: C.green })}
-${t(222, y, `Упали ${d.down}`, { size: 28, weight: 800, color: C.red })}
-${t(380, y, 'за сутки · топ-30', { size: 22, weight: 600, color: C.muted })}
-${heatScale(740, y - 30, 300)}`;
-  return frame(`${header('ИТОГИ ДНЯ', d.date)}${map}${legend}${footer(brand)}`);
+export function heatmapSvg(d, brand, variant = 0) {
+  const total = d.up + d.down;
+  if (variant === 1) {
+    const upMore = d.up >= d.down;
+    return frame(`${kicker('ИТОГИ ДНЯ', d.date)}
+<text x="${L - 2}" y="226" font-family="${FONT}" font-size="76" font-weight="800" fill="${upMore ? C.green : C.red}">${upMore ? d.up : d.down}<tspan fill="${C.text}" font-size="44" font-weight="700" dx="16">из ${total} ${upMore ? 'выросли' : 'упали'} за сутки</tspan></text>
+${treemapSvg(d.tiles.slice(0, 30), 40, 270, 1000, 930)}
+${heatScale(R - 300, 1230, 300)}
+${source()}`);
+  }
+  return frame(`${kicker('ИТОГИ ДНЯ', d.date)}
+${treemapSvg(d.tiles.slice(0, 30), 40, 150, 1000, 1010)}
+${t(L, 1220, `Выросли ${d.up}`, { size: 28, weight: 700, color: C.green })}
+${t(L + 190, 1220, `Упали ${d.down}`, { size: 28, weight: 700, color: C.red })}
+${t(L + 360, 1220, 'за сутки · топ-30', { size: 22, weight: 500, color: C.faint })}
+${heatScale(R - 300, 1196, 300)}
+${source()}`);
 }
 
-export function alertSvg(d, brand) {
-  const color = trendColor(d.change1h);
-  const body = `${header('МОЛНИЯ', d.time || '', C.gold, true)}
-${t(60, 230, d.name, { size: 52, weight: 800 })}
-${t(60 + d.name.length * 31 + 20, 230, d.symbol, { size: 34, weight: 700, color: C.muted })}
-${d.candles ? `${t(60, 345, d.changeText, { size: 110, weight: 800, color })}
-${t(64, 392, d.periodText || 'за последний час', { size: 28, weight: 600, color: C.muted })}
-${t(1020, 300, d.priceText, { size: 52, weight: 800, anchor: 'end' })}
-${t(1020, 346, d.subText || `за сутки ${d.change24Text}`, { size: 28, weight: 700, color: trendColor(d.subChange ?? d.change24), anchor: 'end' })}
-${embedSvg(candleChartSvg({ candles: d.candles, hours: d.candleHours || 4, width: 1000, height: 520, levels: d.levels || [] }), 40, 418, 1000, 520)}` : `${t(60, 390, d.changeText, { size: 150, weight: 800, color })}
-${t(66, 478, d.periodText || 'за последний час', { size: 32, weight: 600, color: C.muted })}
-${t(1020, 330, d.priceText, { size: 56, weight: 800, anchor: 'end' })}
-${t(1020, 380, `за сутки ${d.change24Text}`, { size: 30, weight: 700, color: trendColor(d.change24), anchor: 'end' })}
-${chart(d.spark24 || [], { x0: 60, y0: 540, w: 960, h: 380, color, id: 'a1' })}
-${t(60, 950, 'График за 24 часа', { size: 24, weight: 600, color: C.muted })}`}`;
-  return frame(body + footer(brand), { glow: color });
-}
-
-export function athSvg(d, brand) {
-  const body = `${header('НОВЫЙ РЕКОРД', d.date, C.gold)}
-${t(60, 230, `${d.name} · ${d.symbol}`, { size: 48, weight: 800 })}
-${t(60, 370, d.priceText, { size: 130, weight: 800, color: C.gold })}
-${t(64, 428, 'исторический максимум цены', { size: 32, weight: 600, color: C.muted })}
-${t(1020, 428, `за неделю ${d.change7dText}`, { size: 32, weight: 800, color: trendColor(d.change7d), anchor: 'end' })}
-${chart(d.spark7d || [], { x0: 60, y0: 490, w: 960, h: 420, color: C.green, id: 'h1', markMax: true, dot: false })}
-${t(60, 950, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`;
-  return frame(body + footer(brand));
-}
-
-export function whySvg(d, brand) {
-  const color = trendColor(d.change24);
-  const body = `${header('ПОЧЕМУ ЭТО СЛУЧИЛОСЬ', d.date)}
-${t(60, 230, d.name, { size: 56, weight: 800 })}
-${t(60, 280, `${d.symbol} · №${d.rank} по капитализации`, { size: 30, weight: 600, color: C.muted })}
-${d.candles ? `${t(60, 395, d.changeText, { size: 110, weight: 800, color })}
-${t(64, 440, 'за сутки', { size: 28, weight: 600, color: C.muted })}
-${t(1020, 360, d.priceText, { size: 52, weight: 800, anchor: 'end' })}
-${t(1020, 406, `за неделю ${d.change7dText}`, { size: 28, weight: 700, color: trendColor(d.change7d), anchor: 'end' })}
-${embedSvg(candleChartSvg({ candles: d.candles, hours: d.candleHours || 24, width: 1000, height: 470, maPeriod: 20 }), 40, 462, 1000, 470)}` : `${t(60, 440, d.changeText, { size: 150, weight: 800, color })}
-${t(66, 528, 'за сутки', { size: 32, weight: 600, color: C.muted })}
-${t(1020, 420, d.priceText, { size: 54, weight: 800, anchor: 'end' })}
-${t(1020, 470, `за неделю ${d.change7dText}`, { size: 30, weight: 700, color: trendColor(d.change7d), anchor: 'end' })}
-${chart(d.spark7d || [], { x0: 60, y0: 575, w: 960, h: 345, color, id: 'w1' })}
-${t(60, 958, 'График за 7 дней', { size: 24, weight: 600, color: C.muted })}`}`;
-  return frame(body + footer(brand), { glow: color });
-}
-
-export function trendingSvg(d, brand) {
+export function trendingSvg(d) {
   let rows = '';
   d.items.slice(0, 7).forEach((it, i) => {
-    const y = 236 + i * 104;
-    const color = trendColor(it.change24);
-    rows += `<rect x="60" y="${y - 62}" width="960" height="88" rx="22" fill="${i % 2 ? C.panel : C.panel2}"/>`;
-    rows += `<circle cx="112" cy="${y - 18}" r="28" fill="${C.gold}" fill-opacity="${i < 3 ? 0.95 : 0.18}"/>`;
-    rows += t(112, y - 6, String(i + 1), { size: 30, weight: 800, color: i < 3 ? C.bg1 : C.gold, anchor: 'middle' });
-    rows += t(166, y - 6, it.symbol, { size: 36, weight: 800 });
-    rows += t(166 + Math.max(it.symbol.length, 3) * 24 + 24, y - 6, it.name.length > 20 ? it.name.slice(0, 19) + '…' : it.name, { size: 28, weight: 600, color: C.muted });
-    rows += t(1000, y - 6, it.changeText, { size: 34, weight: 800, color, anchor: 'end' });
+    const y = 250 + i * 136;
+    if (i) rows += hr(y - 86);
+    rows += t(L, y, String(i + 1).padStart(2, '0'), { size: 30, weight: 700, color: C.faint });
+    rows += t(L + 80, y, it.symbol, { size: 44, weight: 700 });
+    rows += t(L + 80, y + 38, it.name.length > 26 ? it.name.slice(0, 25) + '…' : it.name, { size: 24, weight: 500, color: C.faint });
+    rows += t(R, y, it.changeText, { size: 40, weight: 700, color: trendColor(it.change24), anchor: 'end' });
   });
-  const body = `${header('ЧТО СЕЙЧАС ИЩУТ', d.date, C.gold)}
-${t(60, 160, 'Самые популярные монеты в поиске CoinGecko', { size: 26, weight: 600, color: C.muted })}
+  return frame(`${kicker('ЧТО ИЩУТ НА COINGECKO', d.date)}
 ${rows}
-${t(1020, 960, 'Изменение цены за 24 часа', { size: 24, weight: 600, color: C.muted, anchor: 'end' })}`;
-  return frame(body + footer(brand));
+${t(R, 1240, 'изменение цены за 24 часа', { size: 22, weight: 500, color: C.faint, anchor: 'end' })}
+${source()}`);
 }
 
-export function weekSvg(d, brand) {
+export function weekSvg(d, brand, variant = 0) {
   const color = trendColor(d.btcChange7);
-  let stats = '';
-  d.stats.slice(0, 3).forEach((s, i) => {
-    const sx = 60 + i * 328;
-    stats += `<rect x="${sx}" y="796" width="304" height="160" rx="24" fill="${C.panel}" stroke="${C.stroke}" stroke-width="2"/>`;
-    stats += t(sx + 26, 846, s.label, { size: 26, weight: 600, color: C.muted });
-    stats += t(sx + 26, 906, s.value, { size: s.value.length > 9 ? 34 : 42, weight: 800, color: s.color || C.text });
-    if (s.sub) stats += t(sx + 26, 940, s.sub, { size: 22, weight: 600, color: C.muted });
-  });
-  const body = `${header('НЕДЕЛЯ В ЦИФРАХ', d.range)}
-${t(60, 220, 'Биткоин за 7 дней', { size: 34, weight: 700, color: C.muted })}
-${t(60, 350, d.btcChange7Text, { size: 130, weight: 800, color })}
-${t(1020, 330, d.btcPriceText, { size: 54, weight: 800, anchor: 'end' })}
-${chart(d.spark7d || [], { x0: 60, y0: 400, w: 960, h: 360, color, id: 'k1' })}
-${stats}`;
-  return frame(body + footer(brand), { glow: color });
+  const statCols = (y) => {
+    let out = hr(y - 70);
+    d.stats.slice(0, 3).forEach((s, i) => {
+      const sx = L + i * 316;
+      if (i) out += `<line x1="${sx - 24}" y1="${y - 40}" x2="${sx - 24}" y2="${y + 90}" stroke="${C.line}" stroke-width="2"/>`;
+      out += t(sx, y - 8, s.label, { size: 22, weight: 600, color: C.faint });
+      out += t(sx, y + 44, s.value, { size: s.value.length > 9 ? 32 : 40, weight: 700, color: s.color || C.text });
+      if (s.sub) out += t(sx, y + 80, s.sub, { size: 20, weight: 500, color: C.faint });
+    });
+    return out;
+  };
+  if (variant === 1) {
+    return frame(`${kicker('НЕДЕЛЯ В ЦИФРАХ', d.range)}
+${statCols(250)}
+${hr(400)}
+${t(L, 480, 'Биткоин за 7 дней', { size: 30, weight: 600, color: C.muted })}
+${t(L - 4, 610, d.btcChange7Text, { size: 140, weight: 800, color })}
+${t(R, 610, d.btcPriceText, { size: 48, weight: 700, anchor: 'end' })}
+${chart(d.spark7d || [], { x0: L, y0: 680, w: R - L, h: 540, color })}
+${source()}`);
+  }
+  return frame(`${kicker('НЕДЕЛЯ В ЦИФРАХ', d.range)}
+${t(L, 220, 'Биткоин за 7 дней', { size: 30, weight: 600, color: C.muted })}
+${t(L - 4, 370, d.btcChange7Text, { size: 150, weight: 800, color })}
+${t(L, 440, d.btcPriceText, { size: 44, weight: 700 })}
+${chart(d.spark7d || [], { x0: L, y0: 500, w: R - L, h: 520, color })}
+${statCols(1140)}
+${source()}`);
 }
 
-export function textSvg(d, brand) {
-  const accent = d.accent === 'red' ? C.red : C.gold;
-  let size = 78;
-  let lines = wrap(d.title, 19);
-  if (lines.length > 6) {
-    size = 64;
-    lines = wrap(d.title, 23);
-  }
-  const lh = Math.round(size * 1.18);
-  const blockH = lines.length * lh;
-  const startY = Math.max(380 + size * 0.85, 600 - blockH / 2 + size * 0.8);
-  const text = lines.map((l, i) => t(110, startY + i * lh, l, { size, weight: 800 })).join('');
-  const glyph = d.accent === 'red' ? '!' : '?';
-  const body = `${header(d.label, d.date || '', accent)}
-<circle cx="925" cy="245" r="92" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-opacity="0.45" stroke-width="4"/>
-${t(925, 290, glyph, { size: 128, weight: 800, color: accent, anchor: 'middle', opacity: 0.9 })}
-<rect x="60" y="${startY - size * 0.85}" width="12" height="${blockH}" rx="6" fill="${accent}"/>
-${text}
-${d.sub ? t(110, 900, d.sub, { size: 30, weight: 600, color: C.muted }) : ''}`;
-  return frame(body + footer(brand, null), { glow: accent });
-}
-
-export function newsSvg(d, brand) {
-  let size = 74;
-  let lines = wrap(d.title, 20);
-  if (lines.length > 5) {
-    size = 62;
-    lines = wrap(d.title, 24);
-  }
+export function textSvg(d) {
+  const lines = wrap(d.title, 22).slice(0, 7);
+  const size = lines.length > 5 ? 60 : 72;
   const lh = Math.round(size * 1.16);
-  const blockH = lines.length * lh;
-  const areaBottom = d.coin ? 730 : 900;
-  const top = Math.round(160 + (areaBottom - 160 - blockH) / 2);
-  const text = lines.map((l, i) => t(110, top + size * 0.85 + i * lh, l, { size, weight: 800 })).join('');
-  let chip = '';
+  const top = 360;
+  return frame(`${kicker(String(d.label || '').toUpperCase(), d.date || '')}
+${lines.map((l, i) => t(L, top + i * lh, l, { size, weight: 700 })).join('')}
+${d.sub ? t(L, top + lines.length * lh + 60, d.sub, { size: 28, weight: 500, color: C.muted }) : ''}`);
+}
+
+export function newsSvg(d) {
+  const lines = wrap(d.title, 24).slice(0, 6);
+  const size = lines.length > 4 ? 60 : 68;
+  const lh = Math.round(size * 1.16);
+  let coin = '';
   if (d.coin) {
     const color = trendColor(d.coin.change24);
-    chip = `<rect x="60" y="760" width="960" height="130" rx="28" fill="${C.panel2}" stroke="${C.stroke}" stroke-width="2"/>
-${t(96, 818, d.coin.symbol, { size: 44, weight: 800 })}
-${t(96, 858, d.coin.name, { size: 24, weight: 600, color: C.muted })}
-${t(700, 838, d.coin.priceText, { size: 44, weight: 800, anchor: 'end' })}
-${t(984, 838, d.coin.changeText, { size: 40, weight: 800, color, anchor: 'end' })}
-${t(984, 870, 'за 24 ч', { size: 20, weight: 600, color: C.muted, anchor: 'end' })}`;
+    coin = `${hr(1080)}${t(L, 1150, d.coin.symbol, { size: 40, weight: 700 })}${t(L + 140, 1150, d.coin.priceText, { size: 40, weight: 600 })}${t(R, 1150, `${d.coin.changeText} за 24 ч`, { size: 32, weight: 700, color, anchor: 'end' })}`;
   }
-  const src = d.sources?.length ? `Источники: ${d.sources.slice(0, 3).join(', ')}` : '';
-  const body = `${header('НОВОСТЬ', d.date)}
-<rect x="60" y="${top}" width="12" height="${blockH}" rx="6" fill="${C.gold}"/>
-${text}
-${chip}
-${src ? t(60, 950, src, { size: 26, weight: 600, color: C.muted }) : ''}`;
-  return frame(body + footer(brand));
+  return frame(`${kicker('НОВОСТЬ', d.date)}
+${lines.map((l, i) => t(L, 300 + i * lh, l, { size, weight: 700 })).join('')}
+${coin}
+${source(d.sources?.length ? `Источники: ${d.sources.slice(0, 3).join(', ')}` : '')}`);
 }
 
-
-// Раскладка «стопкой»: блоки по очереди сверху вниз, вся стопка по центру свободной области
-function stack(blocks, top, bottom) {
-  const total = blocks.reduce((a, bl) => a + bl.h, 0);
-  let y = top + Math.max(0, (bottom - top - total) / 2);
-  let out = '';
-  for (const bl of blocks) {
-    out += bl.draw(y);
-    y += bl.h;
-  }
-  return out;
-}
-
-// ——— Словарь криптана ———
-export function slangSvg(d, brand) {
-  const term = d.term;
-  const size = term.length <= 7 ? 132 : term.length <= 11 ? 104 : term.length <= 16 ? 84 : 68;
-  const termLines = term.length > 16 ? wrap(term, 18) : [term];
-  const origin = d.origin ? wrap(d.origin, 52).slice(0, 2) : [];
-  const defLines = wrap(d.short, 30).slice(0, 3);
-  const ex = wrap(d.example, 50).slice(0, 2);
-  const exH = 52 + ex.length * 42;
-  const blocks = [
-    { h: termLines.length * size * 1.05, draw: (y) => termLines.map((l, i) => t(60, y + size * 0.8 + i * size * 1.05, l, { size, weight: 800, color: C.gold })).join('') },
-  ];
-  if (origin.length) blocks.push({ h: 16 + origin.length * 40, draw: (y) => origin.map((l, i) => t(62, y + 30 + i * 40, l, { size: 30, weight: 600, color: C.muted })).join('') });
-  blocks.push({ h: 70, draw: (y) => `<rect x="60" y="${y + 30}" width="120" height="6" rx="3" fill="${C.gold}"/>` });
-  blocks.push({ h: defLines.length * 64 + 44, draw: (y) => defLines.map((l, i) => t(60, y + 44 + i * 64, l, { size: 50, weight: 800 })).join('') });
-  blocks.push({
-    h: exH,
-    draw: (y) =>
-      `<rect x="60" y="${y}" width="960" height="${exH}" rx="24" fill="${C.panel2}"/><rect x="60" y="${y}" width="10" height="${exH}" rx="5" fill="${C.gold}" fill-opacity="0.7"/>` +
-      ex.map((l, i) => t(100, y + 58 + i * 42, l, { size: 32, weight: 600, opacity: 0.92 })).join(''),
-  });
-  let out = header('СЛОВАРЬ КРИПТАНА', d.date) + stack(blocks, 150, d.live ? 860 : 960);
-  if (d.live) {
-    out += `<rect x="60" y="884" width="960" height="76" rx="22" fill="${C.green}" fill-opacity="0.1"/>`;
-    out += `<circle cx="96" cy="922" r="10" fill="${C.green}"/>`;
-    out += t(122, 933, `Сейчас: ${d.live}`, { size: 30, weight: 700 });
-  }
-  return frame(out + footer(brand));
+export function slangSvg(d) {
+  const size = d.term.length <= 8 ? 120 : d.term.length <= 14 ? 92 : 70;
+  const def = wrap(d.short, 32).slice(0, 3);
+  const ex = wrap(d.example, 48).slice(0, 3);
+  return frame(`${kicker('СЛОВАРЬ', d.date)}
+${t(L - 4, 330, d.term, { size, weight: 800 })}
+${d.origin ? t(L, 400, wrap(d.origin, 60)[0], { size: 26, weight: 500, color: C.faint }) : ''}
+${def.map((l, i) => t(L, 540 + i * 62, l, { size: 46, weight: 600 })).join('')}
+${hr(800)}
+${ex.map((l, i) => t(L, 870 + i * 46, l, { size: 32, weight: 500, color: C.muted })).join('')}
+${d.live ? t(L, 1180, `Сейчас: ${d.live}`, { size: 30, weight: 600, color: C.green }) : ''}`);
 }
 
 // ——— Цифра дня ———
-// Сверху — цифра и что она значит, ниже — карта главных монет с ценами
-export function numberSvg(d, brand) {
-  if (!d.tiles?.length) return numberBigSvg(d, brand);
+export function numberSvg(d, brand, variant = 0) {
+  if (!d.tiles?.length) return numberBigSvg(d);
   const big = d.big;
-  const size = big.length <= 6 ? 120 : big.length <= 9 ? 96 : 78;
-  const bigW = big.length * size * 0.6;
-  const capX = Math.min(60 + bigW + 36, 560);
-  const cap = wrap(d.caption, Math.max(16, Math.floor((1020 - capX) / 22))).slice(0, 3);
-  let out = header('ЦИФРА ДНЯ', d.date);
-  out += t(60, 150 + size * 0.82, big, { size, weight: 800, color: C.gold });
-  const capTop = 150 + size * 0.45 - ((cap.length - 1) * 42) / 2;
-  cap.forEach((l, i) => {
-    out += t(capX, capTop + i * 42 + 14, l, { size: 36, weight: 800 });
-  });
-  out += treemapSvg(d.tiles.slice(0, 24), 60, 312, 960, 618);
-  out += t(1020, 962, 'Топ-24 · размер = капитализация · 24 ч', { size: 22, weight: 600, color: C.muted, anchor: 'end' });
-  return frame(out + footer(brand));
+  if (variant === 1) {
+    const size = big.length <= 6 ? 200 : big.length <= 9 ? 150 : 112;
+    const cap = wrap(d.caption, 30).slice(0, 3);
+    return frame(`${kicker('ЦИФРА ДНЯ', d.date)}
+${t(L - 6, 200 + size * 0.8, big, { size, weight: 800 })}
+${cap.map((l, i) => t(L, 260 + size * 0.8 + i * 50, l, { size: 38, weight: 600, color: C.muted })).join('')}
+${treemapSvg(d.tiles.slice(0, 24), 40, 640, 1000, 590)}
+${source()}`);
+  }
+  const size = big.length <= 6 ? 140 : big.length <= 9 ? 110 : 88;
+  const capX = Math.min(L + textW(big, size) * 1.05 + 48, 640);
+  const cap = wrap(d.caption, Math.max(16, Math.floor((R - capX) / 21))).slice(0, 3);
+  return frame(`${kicker('ЦИФРА ДНЯ', d.date)}
+${t(L - 6, 180 + size * 0.8, big, { size, weight: 800 })}
+${cap.map((l, i) => t(capX, 180 + size * 0.45 - ((cap.length - 1) * 44) / 2 + i * 44 + 12, l, { size: 34, weight: 600, color: C.muted })).join('')}
+${treemapSvg(d.tiles.slice(0, 24), 40, 400, 1000, 820)}
+${t(R, 1250, 'топ-24 · размер — капитализация · за 24 часа', { size: 20, weight: 500, color: C.faint, anchor: 'end' })}
+${source()}`);
 }
 
-function numberBigSvg(d, brand) {
+function numberBigSvg(d) {
   const big = d.big;
-  const size = big.length <= 5 ? 250 : big.length <= 7 ? 200 : big.length <= 10 ? 150 : 118;
-  const cap = wrap(d.caption, 26).slice(0, 3);
-  const blocks = [
-    { h: size * 0.95, draw: (y) => t(540, y + size * 0.78, big, { size, weight: 800, color: C.gold, anchor: 'middle' }) },
-    { h: 40 + cap.length * 66, draw: (y) => cap.map((l, i) => t(540, y + 70 + i * 66, l, { size: 54, weight: 800, anchor: 'middle' })).join('') },
-  ];
+  const size = big.length <= 5 ? 260 : big.length <= 7 ? 210 : big.length <= 10 ? 156 : 120;
+  const cap = wrap(d.caption, 26).slice(0, 4);
+  let out = `${kicker('ЦИФРА ДНЯ', d.date)}
+${t(L - 8, 560, big, { size, weight: 800 })}
+${cap.map((l, i) => t(L, 680 + i * 62, l, { size: 48, weight: 600 })).join('')}`;
   if (Number.isFinite(d.bar)) {
     const fill = Math.max(0.01, Math.min(1, d.bar));
-    blocks.push({ h: 100, draw: (y) => `<rect x="160" y="${y + 50}" width="760" height="30" rx="15" fill="${C.panel2}"/><rect x="160" y="${y + 50}" width="${(760 * fill).toFixed(1)}" height="30" rx="15" fill="${C.gold}"/>` });
+    out += `<rect x="${L}" y="1010" width="${R - L}" height="10" fill="${C.line}"/><rect x="${L}" y="1010" width="${((R - L) * fill).toFixed(1)}" height="10" fill="${C.text}"/>`;
   }
-  if (d.line) blocks.push({ h: 80, draw: (y) => t(540, y + 62, d.line, { size: 32, weight: 600, color: C.muted, anchor: 'middle' }) });
-  return frame(header('ЦИФРА ДНЯ', d.date) + stack(blocks, 140, 970) + footer(brand));
+  if (d.line) out += t(L, 1100, d.line, { size: 28, weight: 500, color: C.muted });
+  return frame(out);
 }
 
 // ——— Если бы купил год назад ———
-export function ifboughtSvg(d, brand) {
+export function ifboughtSvg(d, brand, variant = 0) {
   const color = trendColor(d.change);
-  const body = `${header('ЕСЛИ БЫ КУПИЛ ГОД НАЗАД', '', C.gold)}
-${t(1020, 94, d.date, { size: 28, weight: 600, color: C.muted, anchor: 'end' })}
-${t(60, 205, `${d.name} · ${d.symbol}`, { size: 44, weight: 800 })}
-${t(60, 270, 'Вложил 100 $ — сейчас было бы', { size: 32, weight: 600, color: C.muted })}
-${t(60, 405, d.toText, { size: 132, weight: 800, color })}
-${t(1020, 405, d.changeText, { size: 56, weight: 800, color, anchor: 'end' })}
-${chart(d.series || [], { x0: 60, y0: 450, w: 960, h: 390, color, id: 'y1', markMax: true })}
-${t(60, 890, `Самая глубокая просадка по пути: ${d.ddText}`, { size: 30, weight: 700, color: C.red })}
-${t(60, 945, d.periodText, { size: 24, weight: 600, color: C.muted })}`;
-  return frame(body + footer(brand), { glow: color });
+  const ch = chart(d.series || [], { x0: L, y0: variant === 1 ? 240 : 560, w: R - L, h: variant === 1 ? 600 : 560, color, markMax: true });
+  if (variant === 1) {
+    return frame(`${kicker('ЕСЛИ БЫ КУПИЛ ГОД НАЗАД', d.date)}
+${asset(d.name, d.symbol, 196, 40)}
+${ch}
+${hr(900)}
+${t(L, 960, '100 $ год назад — сейчас', { size: 28, weight: 500, color: C.muted })}
+${t(L - 4, 1100, d.toText, { size: 130, weight: 800, color })}
+${t(R, 1100, d.changeText, { size: 52, weight: 700, color, anchor: 'end' })}
+${t(L, 1170, `Глубже всего по пути: ${d.ddText}`, { size: 26, weight: 600, color: C.muted })}
+${source()}`);
+  }
+  return frame(`${kicker('ЕСЛИ БЫ КУПИЛ ГОД НАЗАД', d.date)}
+${asset(d.name, d.symbol, 230, 52)}
+${t(L, 300, 'Вложил 100 $ — сейчас было бы', { size: 30, weight: 500, color: C.muted })}
+${t(L - 4, 460, d.toText, { size: 150, weight: 800, color })}
+${t(L, 528, d.changeText, { size: 40, weight: 700, color })}
+${ch}
+${t(L, 1190, `Самая глубокая просадка по пути: ${d.ddText}`, { size: 26, weight: 600, color: C.muted })}
+${t(L, 1236, d.periodText, { size: 22, weight: 500, color: C.faint })}
+${source()}`);
 }
 
 // ——— Неделя впереди ———
-export function calendarSvg(d, brand) {
-  let out = `${header('НЕДЕЛЯ ВПЕРЕДИ', d.date)}
-${t(60, 170, 'События, которые могут качнуть рынок', { size: 26, weight: 600, color: C.muted })}`;
-  const rows = d.rows.slice(0, 4);
-  const rh = 150;
+export function calendarSvg(d) {
+  let out = `${kicker('НЕДЕЛЯ ВПЕРЕДИ', d.date)}
+${t(L, 190, 'События, которые могут качнуть рынок', { size: 28, weight: 500, color: C.muted })}`;
+  const rows = d.rows.slice(0, 5);
+  const rh = 176;
   rows.forEach((r, i) => {
-    const y = 200 + i * (rh + 16);
-    out += `<rect x="60" y="${y}" width="960" height="${rh}" rx="26" fill="${r.today ? C.panel2 : C.panel}" stroke="${r.today ? C.gold : C.stroke}" stroke-width="${r.today ? 3 : 2}"/>`;
+    const y = 250 + i * rh;
+    out += hr(y);
     const [wd, ...rest] = String(r.day).split(', ');
-    out += t(100, y + 62, r.today ? 'СЕГОДНЯ' : wd, { size: r.today ? 26 : 40, weight: 800, color: C.gold, spacing: 1 });
-    if (!r.today) out += t(100, y + 106, rest.join(', '), { size: 28, weight: 700, color: C.muted });
-    const title = r.title.length > 30 ? `${wrap(r.title, 30)[0]}…` : r.title;
-    out += t(290, y + 56, title, { size: 36, weight: 800 });
-    // Время сразу для трёх городов; если там уже следующий день — помечаем
-    let x = 290;
+    out += t(L, y + 70, r.today ? 'СЕГОДНЯ' : wd, { size: r.today ? 26 : 40, weight: 700, color: r.today ? C.text : C.muted, spacing: 1 });
+    if (!r.today) out += t(L, y + 112, rest.join(', '), { size: 24, weight: 500, color: C.faint });
+    const title = r.title.length > 32 ? `${wrap(r.title, 32)[0]}…` : r.title;
+    out += t(280, y + 64, title, { size: 36, weight: 700 });
+    let xp = 280;
     for (const z of r.times || []) {
-      out += t(x, y + 108, z.time, { size: 34, weight: 800, color: z.nextDay ? C.muted : C.text });
-      out += t(x + 112, y + 108, `${z.name}${z.nextDay ? '*' : ''}`, { size: 24, weight: 600, color: C.muted });
-      x += 112 + z.name.length * 14 + 40;
+      out += t(xp, y + 120, z.time, { size: 32, weight: 700, color: z.nextDay ? C.muted : C.text });
+      out += t(xp + 100, y + 120, `${z.name}${z.nextDay ? '*' : ''}`, { size: 22, weight: 500, color: C.faint });
+      xp += 100 + z.name.length * 13 + 44;
     }
   });
-  const nightNote = rows.some((r) => (r.times || []).some((z) => z.nextDay));
-  if (!rows.length) out += t(60, 300, 'Крупных событий по ставке и инфляции нет', { size: 40, weight: 800 });
-  else if (nightNote) out += t(60, 200 + rows.length * (rh + 16) + 34, '* уже следующий день', { size: 24, weight: 600, color: C.muted });
+  if (!rows.length) out += t(L, 400, 'Крупных событий по ставке и инфляции нет', { size: 40, weight: 700 });
+  else if (rows.some((r) => (r.times || []).some((z) => z.nextDay))) out += t(L, 250 + rows.length * rh + 44, '* уже следующий день', { size: 22, weight: 500, color: C.faint });
   if (d.halving) {
-    const top = 838;
-    out += t(60, top + 40, d.halving.text, { size: 34, weight: 800 });
-    out += `<rect x="60" y="${top + 66}" width="960" height="24" rx="12" fill="${C.panel2}"/>`;
-    out += `<rect x="60" y="${top + 66}" width="${(960 * Math.max(0.01, Math.min(1, d.halving.progress))).toFixed(1)}" height="24" rx="12" fill="${C.gold}"/>`;
+    out += t(L, 1180, d.halving.text, { size: 30, weight: 600 });
+    out += `<rect x="${L}" y="1206" width="${R - L}" height="8" fill="${C.line}"/><rect x="${L}" y="1206" width="${((R - L) * Math.max(0.01, Math.min(1, d.halving.progress))).toFixed(1)}" height="8" fill="${C.text}"/>`;
   }
-  return frame(out + footer(brand, 'Источники: ФРС, BLS, mempool.space'));
+  return frame(out + source('Источники: ФРС, BLS, mempool.space'));
 }
 
-// «По графику»: дневной график за 60 дней, уровни Фибоначчи, поддержка и сопротивление, RSI
-export function taSvg(d, brand) {
+// ——— По графику: дневные свечи, уровни, RSI ———
+export function taSvg(d, brand, variant = 0) {
   const color = d.change7 >= 0 ? C.green : C.red;
-  const kindColor = { fib: C.gold, support: C.green, resistance: C.red };
+  const kindColor = { fib: '#B7BDC6', support: C.green, resistance: C.red };
   const levels = (d.levels || []).map((l) => ({ price: l.price, label: `${l.label} · ${l.priceText}`, color: kindColor[l.kind] || C.muted }));
-  const chartSvg = d.candles ? candleChartSvg({ candles: d.candles, hours: 24, width: 1000, height: 640, levels, maPeriod: 50 }) : null;
-  const body = `${header(d.title, d.date)}
-${t(60, 200, d.priceText, { size: 76, weight: 800 })}
-${t(60 + d.priceText.length * 44 + 24, 200, `за неделю ${d.change7Text}`, { size: 32, weight: 700, color })}
-${t(60, 252, d.subtitle || '', { size: 26, weight: 600, color: C.muted })}
-${chartSvg ? embedSvg(chartSvg, 40, 270, 1000, 640) : chart(d.closes || [], { x0: 60, y0: 300, w: 960, h: 560, color, id: 'ta1' })}
-${t(60, 935, d.candles ? 'Дневные свечи · жёлтая линия — средняя за 50 дней' : 'Дневной график', { size: 22, weight: 600, color: C.muted })}
-${d.rsiText ? t(1020, 935, d.rsiText, { size: 24, weight: 800, color: d.rsi < 30 ? C.green : d.rsi > 70 ? C.red : C.muted, anchor: 'end' }) : ''}`;
-  return frame(body + footer(brand));
+  const chartAt = (y, h) =>
+    d.candles ? embedSvg(candleChartSvg({ candles: d.candles, hours: 24, width: 1000, height: h, levels, maPeriod: 50 }), 40, y, 1000, h) : chart(d.closes || [], { x0: L, y0: y, w: R - L, h, color });
+  const rsi = d.rsiText ? t(R, variant === 1 ? 1000 : 1236, d.rsiText, { size: 24, weight: 700, color: d.rsi < 30 ? C.green : d.rsi > 70 ? C.red : C.muted, anchor: 'end' }) : '';
+  if (variant === 1) {
+    let list = '';
+    (d.levels || []).slice(0, 4).forEach((l, i) => {
+      list += t(560, 1080 + i * 46, l.label, { size: 26, weight: 600, color: kindColor[l.kind] || C.muted });
+      list += t(R, 1080 + i * 46, l.priceText, { size: 26, weight: 700, anchor: 'end' });
+    });
+    return frame(`${kicker(d.title, d.date)}
+${chartAt(150, 760)}
+${hr(950)}
+${rsi}
+${t(L - 4, 1110, d.priceText, { size: 84, weight: 800 })}
+${t(L, 1166, `за неделю ${d.change7Text}`, { size: 30, weight: 700, color })}
+${t(L, 1210, d.subtitle || '', { size: 22, weight: 500, color: C.faint })}
+${list}
+${source()}`);
+  }
+  return frame(`${kicker(d.title, d.date)}
+${t(L - 4, 260, d.priceText, { size: 100, weight: 800 })}
+${t(L + textW(d.priceText, 100) + 24, 260, `за неделю ${d.change7Text}`, { size: 30, weight: 700, color })}
+${t(L, 312, d.subtitle || '', { size: 24, weight: 500, color: C.faint })}
+${chartAt(350, 840)}
+${t(L, 1236, d.candles ? 'Дневные свечи · серая линия — средняя за 50 дней' : 'Дневной график', { size: 22, weight: 500, color: C.faint })}
+${rsi}
+${source()}`);
 }
 
 const RENDER = {
@@ -653,48 +695,52 @@ const RENDER = {
 export function cardSvg(card, brand) {
   const fn = RENDER[card.type];
   if (!fn) throw new Error(`Неизвестный тип картинки: ${card.type}`);
-  return fn(card.data, brand);
+  const n = LAYOUTS[card.type] || 1;
+  const variant = Number.isInteger(card.variant) ? ((card.variant % n) + n) % n : 0;
+  return fn(card.data, brand, variant);
 }
 
-// Новость с фото: снимок на весь кадр, снизу тёмная плашка с заголовком, внизу — автор фото и лицензия
+// ——— Новость с фото: снимок и текст не перекрывают друг друга ———
 const LICENSE_RU = { cc0: 'CC0', pdm: 'общественное достояние', by: 'CC BY' };
-export function newsPhotoSvg(d, brand, photo) {
-  let size = 62;
-  let lines = wrap(d.title, 25);
-  if (lines.length > 4) {
-    size = 52;
-    lines = wrap(d.title, 30).slice(0, 5);
-  }
-  const lh = Math.round(size * 1.15);
-  const coinH = d.coin ? 64 : 0;
-  const blockTop = 905 - coinH - lines.length * lh;
-  const panelTop = blockTop - 90;
-  let body = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="${C.bg1}" stop-opacity="0"/><stop offset="1" stop-color="${C.bg1}" stop-opacity="0.92"/></linearGradient></defs>
-<rect x="0" y="${panelTop - 180}" width="${W}" height="180" fill="url(#fade)"/>
-<rect x="0" y="${panelTop}" width="${W}" height="${H - panelTop}" fill="${C.bg1}" fill-opacity="0.92"/>
-<rect x="0" y="0" width="${W}" height="10" fill="${C.gold}"/>
-<rect x="60" y="56" width="214" height="56" rx="28" fill="${C.bg1}" fill-opacity="0.82" stroke="${C.gold}" stroke-opacity="0.8" stroke-width="2"/>
-${t(167, 94, 'НОВОСТЬ', { size: 26, weight: 800, color: C.gold, anchor: 'middle', spacing: 3 })}
-<rect x="${1020 - d.date.length * 17 - 40}" y="56" width="${d.date.length * 17 + 40}" height="56" rx="28" fill="${C.bg1}" fill-opacity="0.82"/>
-${t(1000, 94, d.date, { size: 28, weight: 600, color: C.text, anchor: 'end' })}
-<rect x="60" y="${blockTop}" width="10" height="${lines.length * lh - 14}" rx="5" fill="${C.gold}"/>`;
-  lines.forEach((l, i) => {
-    body += t(96, blockTop + size * 0.82 + i * lh, l, { size, weight: 800 });
-  });
-  if (d.coin) {
-    const color = trendColor(d.coin.change24);
-    const y = blockTop + lines.length * lh + 36;
-    body += t(96, y, `${d.coin.symbol} ${d.coin.priceText}`, { size: 34, weight: 800 });
-    body += t(96 + (d.coin.symbol.length + d.coin.priceText.length + 1) * 20 + 24, y, `${d.coin.changeText} за 24 ч`, { size: 34, weight: 800, color });
-  }
-  if (d.sources?.length) body += t(60, 955, `Источники: ${d.sources.slice(0, 3).join(', ')}`, { size: 22, weight: 600, color: C.muted });
+const PHOTO_H = 760; // высота фото в композиции 0 (в единицах карточки)
+function photoCredit(photo) {
   const lic = LICENSE_RU[photo.license] || String(photo.license || '').toUpperCase();
   const who = String(photo.creator || '').replace(/[<>&]/g, '').slice(0, 28);
-  const credit = `Фото: ${who ? `${who}, ` : ''}${lic}${photo.provider ? ` · ${photo.provider}` : ''}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_SIZE}" height="${OUT_SIZE}" viewBox="0 0 ${W} ${H}" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
-${body}
-${footer(brand, credit.slice(0, 56))}
+  return `Фото: ${who ? `${who}, ` : ''}${lic}${photo.provider ? ` · ${photo.provider}` : ''}`.slice(0, 60);
+}
+export function newsPhotoSvg(d, brand, photo, variant = 0) {
+  const credit = photoCredit(photo);
+  const srcLine = d.sources?.length ? `Источники: ${d.sources.slice(0, 3).join(', ')}` : '';
+  const coinLine = (y) => {
+    if (!d.coin) return '';
+    const color = trendColor(d.coin.change24);
+    return `${t(L, y, d.coin.symbol, { size: 32, weight: 700 })}${t(L + textW(d.coin.symbol, 32) + 20, y, d.coin.priceText, { size: 32, weight: 600 })}${t(L + textW(`${d.coin.symbol} ${d.coin.priceText}`, 32) + 44, y, `${d.coin.changeText} за 24 ч`, { size: 30, weight: 700, color })}`;
+  };
+  if (variant === 1) {
+    // фото на весь кадр, снизу сплошная плашка с текстом
+    const lines = wrap(d.title, 26).slice(0, 4);
+    const size = lines.length > 3 ? 52 : 58;
+    const lh = Math.round(size * 1.16);
+    const top = H - 150 - lines.length * lh - (d.coin ? 70 : 0) - 70;
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_W}" height="${OUT_H}" viewBox="0 0 ${W} ${H}">
+<rect x="0" y="${top}" width="${W}" height="${H - top}" fill="${C.bg}"/>
+${kicker('НОВОСТЬ', d.date, top + 64)}
+${lines.map((l, i) => t(L, top + 64 + 34 + size * 0.85 + i * lh, l, { size, weight: 700 })).join('')}
+${coinLine(top + 64 + 34 + lines.length * lh + 50)}
+${t(L, 1262, srcLine, { size: 20, weight: 500, color: C.faint })}
+${t(L, 1296, credit, { size: 20, weight: 500, color: C.faint })}
+</svg>`;
+  }
+  const lines = wrap(d.title, 24).slice(0, 5);
+  const size = lines.length > 3 ? 52 : 58;
+  const lh = Math.round(size * 1.16);
+  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${OUT_W}" height="${OUT_H}" viewBox="0 0 ${W} ${H}">
+<rect x="0" y="${PHOTO_H}" width="${W}" height="${H - PHOTO_H}" fill="${C.bg}"/>
+${t(R, PHOTO_H - 22, credit, { size: 18, weight: 500, color: '#FFFFFF', anchor: 'end', opacity: 0.75 })}
+${kicker('НОВОСТЬ', d.date, PHOTO_H + 70)}
+${lines.map((l, i) => t(L, PHOTO_H + 100 + size * 0.85 + i * lh, l, { size, weight: 700 })).join('')}
+${coinLine(PHOTO_H + 100 + lines.length * lh + 56)}
+${t(L, 1296, srcLine, { size: 20, weight: 500, color: C.faint })}
 </svg>`;
 }
 
@@ -708,12 +754,20 @@ export async function withLogos(card) {
 export async function renderCard(card, brand) {
   if (card.photo?.buffer) {
     try {
-      const overlay = Buffer.from(newsPhotoSvg(card.data, brand, card.photo));
-      return await sharp(card.photo.buffer)
-        .rotate()
-        .resize(OUT_SIZE, OUT_SIZE, { fit: 'cover', position: sharp.strategy.attention })
-        .modulate({ brightness: 0.82 })
-        .composite([{ input: overlay }])
+      const variant = ((card.variant || 0) % LAYOUTS.news + LAYOUTS.news) % LAYOUTS.news;
+      const overlay = Buffer.from(newsPhotoSvg(card.data, brand, card.photo, variant));
+      if (variant === 1) {
+        return await sharp(card.photo.buffer)
+          .rotate()
+          .resize(OUT_W, OUT_H, { fit: 'cover', position: sharp.strategy.attention })
+          .composite([{ input: overlay }])
+          .jpeg({ quality: 90, mozjpeg: true })
+          .toBuffer();
+      }
+      const photoH = Math.round((PHOTO_H / H) * OUT_H);
+      const photo = await sharp(card.photo.buffer).rotate().resize(OUT_W, photoH, { fit: 'cover', position: sharp.strategy.attention }).toBuffer();
+      return await sharp({ create: { width: OUT_W, height: OUT_H, channels: 3, background: C.bg } })
+        .composite([{ input: photo, top: 0, left: 0 }, { input: overlay }])
         .jpeg({ quality: 90, mozjpeg: true })
         .toBuffer();
     } catch {

@@ -120,7 +120,8 @@ test('фото к новости: запросы по теме, без имён 
   const out = await renderCard(card, { title: 'MONETIQO', handle: '@MONETIQO' });
   assert.equal(out[0], 0xff, 'фото-карточка уходит как JPEG');
   const meta = await sharp(out).metadata();
-  assert.equal(meta.width, 2560);
+  assert.equal(meta.width, 2048);
+  assert.equal(meta.height, 2560, 'формат 4:5');
   assert.match(newsPhotoSvg(card.data, { title: 'MONETIQO', handle: '@MONETIQO' }, photo), /Фото: Jane Doe, CC0/);
 });
 

@@ -4,12 +4,12 @@
 import * as echarts from 'echarts';
 
 const FONT = "Inter, 'DejaVu Sans', sans-serif";
-const INK = '#E8ECF2';
-const MUTED = '#8A93A6';
-const GRID = 'rgba(255,255,255,0.07)';
-const UP = '#16C784';
-const DOWN = '#EA3943';
-const BG = '#0B0F17';
+const INK = '#EAECEF';
+const MUTED = '#848E9C';
+const GRID = 'rgba(255,255,255,0.06)';
+const UP = '#2EBD85';
+const DOWN = '#F6465D';
+const BG = '#0B0E11';
 
 // ——— свечи из почасовых цен CoinGecko ———
 // prices: [[t, p]], volumes: [[t, v]] → [{t, o, h, l, c, v}] свечами по hours часов
@@ -127,7 +127,7 @@ export function candleChartSvg({ candles, width = 960, height = 600, hours = 24,
       data: sma(closes, maPeriod),
       showSymbol: false,
       smooth: true,
-      lineStyle: { color: '#F5B700', width: 2, opacity: 0.85 },
+      lineStyle: { color: '#B7BDC6', width: 2, opacity: 0.7 },
       z: 3,
     });
   }
@@ -136,7 +136,7 @@ export function candleChartSvg({ candles, width = 960, height = 600, hours = 24,
       type: 'bar',
       xAxisIndex: 1,
       yAxisIndex: 1,
-      data: data.map((c) => ({ value: c.v, itemStyle: { color: c.c >= c.o ? 'rgba(22,199,132,0.35)' : 'rgba(234,57,67,0.35)' } })),
+      data: data.map((c) => ({ value: c.v, itemStyle: { color: c.c >= c.o ? 'rgba(46,189,133,0.32)' : 'rgba(246,70,93,0.32)' } })),
       barMaxWidth: 22,
     });
   }
