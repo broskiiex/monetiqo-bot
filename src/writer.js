@@ -84,6 +84,16 @@ export async function shortenPost({ llm, original, hook, body, allowed, mode, en
   return res;
 }
 
+// Слова-пустышки, которые можно просто убрать без потери смысла
+export function stripFillers(text) {
+  return String(text)
+    .replace(/(?<![а-яё])(буквально|на самом деле|по сути(?: дела)?)(?![а-яё]),?\s*/gi, '')
+    .replace(/(^|[.!?]\s+|\n)([а-яё])/g, (m, a, ch) => a + ch.toUpperCase())
+    .replace(/ {2,}/g, ' ');
+}
+// Мелочи, из-за которых не стоит терять пост, если нейросеть не справилась за все попытки
+const SOFT = /слово-пустышка|слишком много тире/;
+
 async function runWithChecks({ llm, original, prompt, allowed, mode, length, ending, exempt, maxTries, sources = [] }) {
   let problems = [];
   for (let i = 0; i < maxTries; i++) {
@@ -96,8 +106,13 @@ async function runWithChecks({ llm, original, prompt, allowed, mode, length, end
       prompt = buildFixPrompt(original, String(raw).slice(0, 2000), problems);
       continue;
     }
+    if (parsed.body) parsed.body = stripFillers(parsed.body);
     const r = review(parsed, { allowed, mode, length, ending, exempt, sources });
     if (r.ok) return { hooks: r.hooks.slice(0, 3), hookIdx: r.hookIdx.slice(0, 3), body: r.body, cardTitle: r.cardTitle, original, allowed };
+    // последняя попытка и остались только мелочи — берём текст, хуки проверены отдельно
+    if (i === maxTries - 1 && r.problems.length && r.problems.every((p) => SOFT.test(p)) && r.hooks?.length) {
+      return { hooks: r.hooks.slice(0, 3), hookIdx: r.hookIdx.slice(0, 3), body: parsed.body, cardTitle: r.cardTitle, original, allowed };
+    }
     problems = r.problems;
     prompt = buildFixPrompt(original, JSON.stringify(parsed, null, 1), problems);
   }
