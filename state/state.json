@@ -13,7 +13,8 @@
   "2026-12-06:market": "done",
   "2026-12-06:news": "done",
   "2026-12-06:week": "done",
-  "2026-12-06:flex1": "done"
+  "2026-12-06:flex1": "done",
+  "2026-12-06:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -1215,7 +1216,7 @@
   "2026-12-06:move": 2,
   "2026-12-06:alert": 1
  },
- "lastAlertCheck": "2026-12-06T13:16:32.362Z",
+ "lastAlertCheck": "2026-12-06T13:31:31.533Z",
  "lastPlanDate": "2026-12-06",
  "newsUsed": [
   {
@@ -1259,14 +1260,27 @@
     "targets"
    ],
    "at": "2026-12-06T08:31:27.165Z"
+  },
+  {
+   "key": "bitcoin+just+quant-network",
+   "tokens": [
+    "bitcoin",
+    "attempts",
+    "recovery",
+    "toward",
+    "quantum",
+    "scare",
+    "selloff"
+   ],
+   "at": "2026-12-06T13:31:31.533Z"
   }
  ],
  "lastEndings": [
-  "share",
   "plain",
   "punch",
   "punch",
-  "plain"
+  "plain",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -1278,7 +1292,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 35,
+ "nextId": 36,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -1730,6 +1744,61 @@
     ]
    },
    "gist": "Ripple подскочил на 4,0% за последний час и торгуется на отметке 0,776 доллара, закрепившись на шестом месте по капитализации. Биткоин за этот же час вырос на 3,5%, подтягивая за собой весь остальной рынок."
+  },
+  "21": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "99,6% биткоинов можно защитить от квантовых компьютеров за 64 дня",
+   "hookType": "number",
+   "ending": "vote",
+   "at": "2026-12-06T13:31:31.533Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46503,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+just+quant-network",
+    "tokens": [
+     "bitcoin",
+     "attempts",
+     "recovery",
+     "toward",
+     "quantum",
+     "scare",
+     "selloff",
+     "espresso",
+     "move",
+     "holdings",
+     "safe",
+     "addresses",
+     "days",
+     "elon",
+     "musk",
+     "agrees",
+     "extremely",
+     "encryption",
+     "risk",
+     "rebound",
+     "quickly",
+     "suddenly",
+     "flips",
+     "utxo",
+     "management",
+     "just",
+     "locked",
+     "post",
+     "vault"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "just"
+    ]
+   },
+   "gist": "После распродаж из-за страхов перед квантовыми компьютерами биткоин отскакивает и торгуется по 46 503 $. Глава Espresso заявил, что 99,6% всех монет можно перевести на защищенные адреса за 64 дня, а Илон Маск назвал сеть устойчивой к таким угрозам. Рынок реагирует бодро: за 24 часа цена поднялась на 11,0%. 👍 — квантовая угроза преувеличена, ⚡️ — всё равно е"
   }
  },
  "polls": {
@@ -1897,6 +1966,11 @@
    "rubric": "alert",
    "at": "2026-12-06T13:01:22.785Z",
    "title": "Молния: Ripple (XRP) +4,0% за час"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-06T13:31:31.533Z",
+   "title": "Bitcoin attempts recovery toward $45,000 after quantum scare selloff"
   }
  ],
  "plan": {
