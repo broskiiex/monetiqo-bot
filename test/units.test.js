@@ -10,6 +10,7 @@ import { photoQueries } from '../src/content.js';
 import { renderCard, newsPhotoSvg } from '../src/cards.js';
 import sharp from 'sharp';
 import { makeLlm } from '../src/llm.js';
+import { pickHookTypes, writePost } from '../src/writer.js';
 import { wantsText, pickLength } from '../src/bot.js';
 import { checkBody } from '../src/quality.js';
 import { emptyState, normalizeState, pruneState } from '../src/state.js';
@@ -326,4 +327,31 @@ test('длина: обычные новости и молнии — коротк
   assert.deepEqual([...lens('alert')], ['short']);
   assert.deepEqual([...lens('alert', { withTa: true })], ['normal'], 'молния с блоком «По графику» — на ступень длиннее, но не длинная');
   assert.deepEqual([...lens('chart', { withTa: true })], ['long']);
+});
+
+test('заголовки: после двух «цифровых» подряд — без цифры в начале, и бот видит свои последние заголовки', async () => {
+  for (let i = 0; i < 20; i++) assert.ok(!pickHookTypes('strict', () => i / 20, {}, { allowNumber: false }).includes('number'));
+  let prompt = '';
+  await writePost({
+    llm: async (s, u) => {
+      prompt = u;
+      return JSON.stringify({ hooks: ['Биткоин снова у сорока тысяч'], body: 'Цена 42 000 долларов, рынок ждёт.' });
+    },
+    rubric: 'news',
+    length: 'short',
+    facts: { цена: '42 000 $' },
+    ending: 'plain',
+    recentHooks: ['14,1% за сутки потерял биткоин', '10,8% за сутки прибавил биткоин'],
+  }).catch(() => null);
+  assert.match(prompt, /Последние заголовки канала/);
+  assert.match(prompt, /Ни один заголовок не начинай с цифры/);
+});
+
+test('молнии: повтор по биткоину через пару часов и альты вслед за ним — тишина', () => {
+  const now = new Date('2026-12-06T12:46:00Z');
+  const btc = coinAt('bitcoin', 'btc', 1, 47113, 3.5, 10.8, 42000);
+  const moves = { bitcoin: { id: 'bitcoin', at: '2026-12-06T11:31:00Z', price: 45047, change: 2.6 } };
+  assert.equal(detectMarketMove([btc], moves, now), null, 'через час после молнии и +4,6% от неё — не новая молния');
+  const xrp = coinAt('ripple', 'xrp', 4, 0.776, 4.0, 9.1, 0.7);
+  assert.equal(detectAlert([btc, xrp], {}, now, moves), null, 'XRP растёт вместе с биткоином — не отдельная новость');
 });

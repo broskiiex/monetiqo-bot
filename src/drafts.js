@@ -4,8 +4,15 @@ import { escapeHtml } from './format.js';
 import { toCaption } from './writer.js';
 import { recordPost } from './stats.js';
 
+// Кнопка автопубликации: «выйдет сам в 10:45 — нажми, чтобы не выходил»
+const autoRow = (id, autoAt) => {
+  if (!autoAt) return [];
+  const hhmm = new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit' }).format(new Date(autoAt));
+  return [[{ text: `⏳ Выйдет сам в ${hhmm} · ⏸ остановить`, callback_data: `k:${id}` }]];
+};
+
 // pic: 'off' — пост с картинкой, можно убрать; 'on' — текстовый, картинку можно вернуть; null — кнопки нет
-export function draftKeyboard(id, { shorten = true, pic = null } = {}) {
+export function draftKeyboard(id, { shorten = true, pic = null, autoAt = null } = {}) {
   return {
     inline_keyboard: [
       [{ text: '✅ Опубликовать', callback_data: `p:${id}` }],
@@ -15,6 +22,7 @@ export function draftKeyboard(id, { shorten = true, pic = null } = {}) {
         { text: '♻️ Переписать', callback_data: `r:${id}` },
         { text: '🗑 Удалить', callback_data: `d:${id}` },
       ],
+      ...autoRow(id, autoAt),
     ],
   };
 }
@@ -24,7 +32,10 @@ export function picToggle(draft) {
   if (draft.kind === 'text' && !draft.replyTo && !draft.html && (draft.photoFileId || draft.cardSpec)) return 'on';
   return null;
 }
-const keyboardOf = (draft) => draftKeyboard(draft.id, { shorten: !draft.html, pic: picToggle(draft) });
+export const keyboardOf = (draft) =>
+  draft.kind === 'poll' || draft.kind === 'quiz' || draft.kind === 'vote'
+    ? pollKeyboard(draft.id, draft.kind === 'quiz', draft.autoAt)
+    : draftKeyboard(draft.id, { shorten: !draft.html, pic: picToggle(draft), autoAt: draft.autoAt });
 
 // Котировки в текстовом посте: картинки нет, поэтому главные цифры — строчками под заголовком
 export function quotesOf(card) {
@@ -35,7 +46,8 @@ export function quotesOf(card) {
   else if (d.coin) coins = [d.coin];
   // Молния: в строке — изменение за час; рекорд, «почему»: за сутки
   else if (['why', 'alert', 'ath'].includes(card.type) && d.symbol && d.priceText) {
-    coins = [{ symbol: d.symbol, priceText: d.priceText, changeText: card.type === 'alert' ? `${d.changeText} за час` : d.changeText ? `${d.changeText} за сутки` : '', change24: card.type === 'alert' ? d.change1h : d.change24 }];
+    const period = card.type === 'alert' ? d.periodText || 'за час' : 'за сутки';
+    coins = [{ symbol: d.symbol, priceText: d.priceText, changeText: d.changeText ? `${d.changeText} ${period.replace('за последний час', 'за час')}` : '', change24: card.type === 'alert' ? d.change1h : d.change24 }];
   }
   if (!coins?.length) return null;
   return coins.slice(0, 4).map((c) => ({ symbol: c.symbol, priceText: c.priceText, changeText: c.changeText || '', up: (c.change24 ?? 0) >= 0 }));
@@ -44,13 +56,14 @@ function quotesHtml(quotes) {
   return quotes.map((q) => `${q.up ? '🟢' : '🔴'} <b>${escapeHtml(q.symbol)}</b> ${escapeHtml(q.priceText)}${q.changeText ? ` · ${escapeHtml(q.changeText)}` : ''}`).join('\n');
 }
 
-export const pollKeyboard = (id, quiz = false) => ({
+export const pollKeyboard = (id, quiz = false, autoAt = null) => ({
   inline_keyboard: [
     [{ text: quiz ? '✅ Опубликовать викторину' : '✅ Опубликовать опрос', callback_data: `p:${id}` }],
     [
       { text: '♻️ Другой вариант', callback_data: `r:${id}` },
       { text: '🗑 Удалить', callback_data: `d:${id}` },
     ],
+    ...autoRow(id, autoAt),
   ],
 });
 
@@ -94,7 +107,7 @@ export async function sendPreview(ctx, draft, png) {
   } else if (draft.kind === 'text') {
     msg = await tg.sendText(cfg.ownerId, previewText(draft, state), { reply_markup: keyboardOf(draft) });
   } else {
-    msg = await tg.sendText(cfg.ownerId, pollPreview(draft), { reply_markup: pollKeyboard(draft.id, draft.kind === 'quiz') });
+    msg = await tg.sendText(cfg.ownerId, pollPreview(draft), { reply_markup: keyboardOf(draft) });
   }
   draft.ownerMessageId = msg.message_id;
   return msg;

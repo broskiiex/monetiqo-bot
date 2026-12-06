@@ -308,9 +308,10 @@ export function detectMarketMove(markets, moves = {}, now = new Date()) {
     if (last) {
       const since = now.getTime() - Date.parse(last.at);
       const further = Math.abs(price / last.price - 1) * 100;
-      // уже писали: повторяем, только если цена ушла заметно дальше или пробит новый уровень
-      if (since < 3 * 3600e3 && further < 4) continue;
-      if (since < 12 * 3600e3 && further < 3 && !crossed) continue;
+      // уже писали: повторяем, только если цена ушла сильно дальше или пробит новый уровень
+      if (since < 4 * 3600e3 && further < 7) continue;
+      if (since < 12 * 3600e3 && further < 5 && !crossed) continue;
+      if (since < 24 * 3600e3 && further < 3) continue;
     }
     const period = hits[0] || (Math.abs(ch.h4) >= Math.abs(ch.h1) ? 'h4' : 'h1');
     return { coin: c, period, change: ch[period], changes: ch, crossed, level: crossed ? (price > last.price ? lvl(price) : lvl(last.price)) * r.step : null };
@@ -334,7 +335,7 @@ export function detectAlert(markets, alertsState = {}, now = new Date(), moves =
     const last = alertsState[c.id];
     if (last && now.getTime() - Date.parse(last) < cooldown) continue;
     // Альт просто идёт за биткоином (тот же знак, после молнии по биткоину) — не отдельная новость
-    if (btcMove && Math.sign(ch) === Math.sign(btcMove.change) && Math.abs(ch - 2.5 * (ch1h(btc) || 0)) < limit) continue;
+    if (btcMove && Math.sign(ch) === Math.sign(btcMove.change) && Math.abs(ch) < 2 * limit) continue;
     const score = Math.abs(ch) / limit;
     if (!bestHit || score > bestHit.score) bestHit = { coin: c, score };
   }

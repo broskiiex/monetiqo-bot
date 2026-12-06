@@ -1,10 +1,9 @@
 // Пульт владельца: команды, кнопки, утренний план, вопросы подписчиков и недельный разбор.
 import {
-  kyivNow, todaySlots, toMinutes, PLAN_TIME, REPORT_TIME, RUBRIC_NAMES, isQuiet,
-} from './config.js';
+  kyivNow, todaySlots, toMinutes, PLAN_TIME, REPORT_TIME, RUBRIC_NAMES, isQuiet, AUTO_DELAY_MIN } from './config.js';
 import { escapeHtml, groupInt, plural } from './format.js';
 import { shortenPost } from './writer.js';
-import { draftKeyboard, doneKeyboard, publish, refreshPreview, sendPreview, captionOf, quotesOf } from './drafts.js';
+import { draftKeyboard, doneKeyboard, publish, refreshPreview, sendPreview, captionOf, quotesOf, keyboardOf } from './drafts.js';
 import { renderCard } from './cards.js';
 import { makePlan, chosen, nextOption, resolvePolls, candidates, weeklyNumbers, weeklyThoughts, adjustmentsText, SLOT_TIME } from './brain.js';
 import { summary, weightsBy, subsGrowth, ENDING_NAMES } from './stats.js';
@@ -51,6 +50,7 @@ chart — биткоин по графику · sequel — продолжени�
 /alerts on или off — молнии и рекорды
 /replies on или off — ответы на «что такое …» в комментариях
 /pics — сколько постов с картинкой, а сколько просто текстом
+/delay on — черновики по расписанию выходят сами через 45 мин, если не остановил (/delay off — выключить)
 
 ✍️ <b>Правка своими словами:</b> ответь на черновик сообщением.
 «+ текст» — допишу твой абзац в конец поста.
@@ -232,6 +232,23 @@ export async function handleCommand(ctx, text) {
       const on = (args[0] || '').toLowerCase() !== 'off';
       state.settings.alerts = on;
       return reply(on ? '⚡ Молнии и рекорды включены.' : 'Молнии и рекорды выключены.');
+    }
+    case '/delay': {
+      const arg = (args[0] || '').toLowerCase();
+      const cur = state.settings.delay ?? 0;
+      if (!arg) return reply(`⏳ Автопубликация черновиков: ${cur > 0 ? `включена, через ${cur} мин, если ты не удалил черновик и не нажал «⏸ остановить»` : 'выключена — всё только по кнопке «✅ Опубликовать»'}.\n\n/delay on — включить (через ${AUTO_DELAY_MIN} мин)\n/delay 30 — через 30 минут\n/delay off — только по кнопке`);
+      if (arg === 'on') {
+        state.settings.delay = AUTO_DELAY_MIN;
+        return reply(`⏳ Включил: черновик по расписанию выходит сам через ${AUTO_DELAY_MIN} мин, если ты не вмешался. Заказанное через /post — только по кнопке.`);
+      }
+      if (arg === 'off' || arg === '0') {
+        state.settings.delay = 0;
+        return reply('⏳ Выключил: черновики выходят только по кнопке «✅ Опубликовать».');
+      }
+      const n = Number(arg);
+      if (!Number.isFinite(n) || n < 5 || n > 600) return reply('Пример: /delay 30 (минут) или /delay off');
+      state.settings.delay = Math.round(n);
+      return reply(`⏳ Ок: черновик выходит сам через ${Math.round(n)} мин, если ты не вмешался.`);
     }
     case '/pics': {
       const arg = (args[0] || '').toLowerCase();
@@ -448,6 +465,11 @@ export async function handleCallback(ctx, cq) {
     await sendPreview(ctx, draft, png);
     await tg.deleteMessage(chat, old).catch(() => null);
     await tg.answer(cq.id, draft.kind === 'post' ? 'Вернул картинку' : 'Убрал картинку');
+  } else if (action === 'k') {
+    // Остановить автопубликацию: черновик ждёт ручного решения
+    delete draft.autoAt;
+    await tg.answer(cq.id, 'Ок, сам не выйдет — жду твоего решения');
+    await tg.editMarkup(chat, draft.ownerMessageId, keyboardOf(draft)).catch(() => null);
   } else if (action === 'r') {
     draft.status = 'replaced';
     // Для опросов и викторин — новый вариант, для постов — та же тема заново

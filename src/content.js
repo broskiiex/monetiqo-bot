@@ -134,7 +134,11 @@ export async function buildContent(ctx, job) {
       if (ta) {
         built.facts['уровни биткоина на сегодня (по графику)'] = ta.today;
         const big = Math.abs(btc.price_change_percentage_24h_in_currency ?? 0) >= 3 || Math.abs(btc.price_change_percentage_7d_in_currency ?? 0) >= 8;
-        if (big) built.facts['тех. картина биткоина (посчитано по графику)'] = ta.facts;
+        const taFresh = !state.lastTaAt || now.getTime() - Date.parse(state.lastTaAt) > 8 * 3600e3;
+        if (big && taFresh) {
+          built.facts['тех. картина биткоина (посчитано по графику)'] = ta.facts;
+          built.meta = { ...(built.meta || {}), ta: now.toISOString() };
+        }
       }
       return built;
     }
@@ -143,7 +147,7 @@ export async function buildContent(ctx, job) {
       const coin = markets.find((c) => c.id === (job.coinId || 'bitcoin'));
       const ta = await taFor(d, coin);
       if (!ta) throw new SkipError('не удалось получить график для теханализа');
-      return chartContent(coin, ta, now);
+      return { ...chartContent(coin, ta, now), meta: { ta: now.toISOString() } };
     }
     case 'heatmap': {
       const markets = await d.markets();
@@ -174,6 +178,7 @@ export async function buildContent(ctx, job) {
       return { ...built, mode: 'strict', title: story.items[0].title, memory: storyMemory(story), track: coin ? { coinId: coin.id, symbol: sym(coin), price: coin.current_price } : null };
     }
     case 'sequel': {
+      if (job.source !== 'manual' && sequelsToday(state, now)) throw new SkipError('продолжение истории сегодня уже было');
       const list = findSequels({ headlines: await d.headlines(), markets: await d.markets(), posts: state.posts, used: state.newsUsed, now });
       const s = (job.postMid && list.find((x) => String(x.mid) === String(job.postMid))) || list[0];
       if (!s) throw new SkipError('по прошлым постам канала пока ничего нового — продолжать нечего');
@@ -199,8 +204,13 @@ export async function buildContent(ctx, job) {
     case 'alert': {
       if (job.move) {
         const built = marketMoveFacts({ move: job.move, markets: await d.markets(), now });
-        const ta = await taFor(d, job.move.coin);
-        if (ta) built.facts['тех. картина (посчитано по графику)'] = ta.facts;
+        // блок «По графику» — не чаще раза в 8 часов, иначе он повторяется в каждой молнии
+        const taFresh = !state.lastTaAt || now.getTime() - Date.parse(state.lastTaAt) > 8 * 3600e3;
+        const ta = taFresh ? await taFor(d, job.move.coin) : null;
+        if (ta) {
+          built.facts['тех. картина (посчитано по графику)'] = ta.facts;
+          built.meta = { ...built.meta, ta: now.toISOString() };
+        }
         return { ...built, mode: 'strict', title: `Молния: ${built.facts['монета']} ${built.facts['движение']}`, memory: coinMemory(job.coin.id, job.coin.name || ''), track: { coinId: job.coin.id, symbol: sym(job.coin), price: job.coin.current_price } };
       }
       const built = alertFacts({ coin: job.coin, markets: await d.markets(), now });
@@ -304,6 +314,7 @@ export function applyMeta(state, meta = {}, now = new Date()) {
     if (!state.used[rubric].includes(idx)) state.used[rubric].push(idx);
   }
   if (meta.alert) state.alerts[meta.alert.id] = meta.alert.at;
+  if (meta.ta) state.lastTaAt = meta.ta;
   if (meta.move) state.moves = { ...(state.moves || {}), [meta.move.id]: meta.move };
   if (meta.ath) state.ath[meta.ath.id] = meta.ath.at;
   if (meta.story) state.newsUsed = [...(state.newsUsed || []), meta.story];

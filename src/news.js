@@ -152,6 +152,10 @@ export function findSequels({ headlines, markets, posts, used = [], now = new Da
     .filter((m) => nowMs - m.at > 2 * 3600e3 && nowMs - m.at < (m.p.memory.kind === 'coin' ? 1.5 : 7) * 864e5)
     .filter((m) => !m.p.lastSequelAt || nowMs - Date.parse(m.p.lastSequelAt) > 12 * 3600e3);
   if (!mem.length) return [];
+  // всё, о чём канал уже писал (с памятью), — чтобы не выдавать одну и ту же новость продолжением дважды
+  const written = Object.values(posts || {})
+    .filter((p) => p.memory?.tokens?.length)
+    .map((p) => ({ at: Date.parse(p.at), tok: new Set(p.memory.tokens) }));
   const usedTok = used.map((u) => new Set(u.tokens || []));
   const fresh = headlines.filter((h) => h.time && nowMs - h.time <= 24 * 3600e3);
   // Заголовки, которые мы уже разбирали, не считаются «новым»
@@ -160,7 +164,9 @@ export function findSequels({ headlines, markets, posts, used = [], now = new Da
   const out = [];
   for (const st of stories) {
     for (const m of mem) {
-      const newer = st.items.filter((i) => i.time > m.at + 30 * 60e3);
+      const later = written.filter((w) => w.at > m.at + 60e3);
+      // новое — только то, чего нет ни в этом посте, ни в постах после него
+      const newer = st.items.filter((i) => i.time > m.at + 30 * 60e3 && !later.some((w) => jaccard(i.tok, w.tok) >= 0.4));
       if (!newer.length) continue;
       const sim = Math.max(...newer.map((i) => jaccard(i.tok, m.tok)));
       const shared = [...st.entities].filter((e) => m.ent.has(e));

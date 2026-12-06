@@ -51,6 +51,8 @@ export const SLOT_WINDOW_MIN = 300;
 export const MAX_SLOT_ATTEMPTS = 3;
 // Через сколько часов неутверждённый черновик считается устаревшим.
 export const DRAFT_TTL_HOURS = 36;
+// Автопубликация черновиков выключена, пока владелец сам не включит её командой /delay (по умолчанию — 45 минут)
+export const AUTO_DELAY_MIN = 45;
 
 // Главные монеты для доски цен (id из CoinGecko)
 export const KEY_COINS = ['bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple', 'the-open-network'];
@@ -67,16 +69,17 @@ export const ALERT_RULES = {
 };
 export const ALERT_CHECK_EVERY_MIN = 15;
 export const ALERT_COIN_COOLDOWN_H = 6;
-export const ALERTS_PER_DAY = 3; // молнии по альткоинам
+export const ALERTS_PER_DAY = 1; // молнии по SOL, BNB, XRP, TON
 // Большие движения биткоина и эфира — главная новость, у них свой лимит и приоритет над альтами.
 // Срабатывает, если за час, за 4 часа или за сутки движение больше порога, или пробит круглый уровень.
 export const MARKET_MOVE = {
   bitcoin: { h1: 2, h4: 4, h24: 7, step: 5000 },
   ethereum: { h1: 3, h4: 6, h24: 10, step: 250 },
 };
-export const MOVES_PER_DAY = 4;
+export const MOVES_PER_DAY = 2; // по биткоину и эфиру вместе
+export const MOVE_GAP_H = 4; // между молниями о большом движении
 // После молнии по биткоину альты, которые просто падают или растут вместе с ним, молнией не считаются
-export const FOLLOW_SUPPRESS_H = 3;
+export const FOLLOW_SUPPRESS_H = 6;
 export const ATH_TOP_N = 50;
 export const ATH_PER_DAY = 2;
 // Ночью посты выходят без звука

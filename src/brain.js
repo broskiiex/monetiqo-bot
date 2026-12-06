@@ -142,6 +142,8 @@ export async function candidates(ctx, mc) {
     return cand('ifbought', { title: `Если бы купил ${coinName(c)} год назад`, why: `${label(c)} за год ${fmtPct(ch1y(c))}`, score: BASE_SCORE.ifbought * (Math.abs(ch1y(c)) >= 100 ? 1.3 : 1), job: { coinId: c.id } });
   });
   await safe(() => {
+    const today = kyivNow(now).date;
+    if ((state.history || []).some((h) => h.rubric === 'sequel' && kyivNow(new Date(h.at)).date === today)) return null;
     const s = findSequels({ headlines: ctx.headlinesCache || [], markets: mc.markets, posts: state.posts, used: state.newsUsed, now })[0];
     if (!s) return null;
     return cand('sequel', {

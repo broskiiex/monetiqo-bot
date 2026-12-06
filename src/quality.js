@@ -132,6 +132,10 @@ function bannedIn(text, exempt = []) {
   return BANNED.filter(([re, name]) => !exempt.includes(name) && re.test(text)).map(([, name]) => `запрещённый оборот: ${name}`);
 }
 
+export function checkHookNotNumber(h) {
+  return /^\s*[+−\-]?\d/.test(h) ? ['заголовок начинается с цифры, а последние уже так начинались'] : [];
+}
+
 export function checkHook(hook, { allowed, mode, exempt = [] }) {
   const p = [];
   if (!hook) return ['пустой заголовок'];

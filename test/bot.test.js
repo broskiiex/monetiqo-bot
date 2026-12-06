@@ -227,3 +227,45 @@ test('правка своими словами: ответ на превью д�
   assert.equal(draft.body, 'Просто новый текст, заголовок оставь.');
   assert.ok(newHook);
 });
+
+test('черновик по расписанию выходит сам через 45 минут; «⏸ остановить» оставляет его ждать', async () => {
+  const state = emptyState();
+  state.settings.delay = 45; // владелец включил /delay on
+  state.lastAlertCheck = new Date('2026-12-04T06:05:00Z').toISOString();
+  const tg = fakeTg();
+  await run(ctxFor(new Date('2026-12-04T06:06:00Z'), state, tg, []));
+  const draft = Object.values(state.drafts)[0];
+  assert.ok(draft.autoAt, 'у черновика по расписанию есть время автопубликации');
+  const prev = tg.log.find((l) => l.chat === 42 && l.kb?.inline_keyboard.flat().some((b) => b.callback_data === `k:${draft.id}`));
+  assert.ok(prev, 'в превью есть кнопка «⏳ Выйдет сам … ⏸ остановить»');
+
+  await run(ctxFor(new Date('2026-12-04T06:40:00Z'), state, tg, []));
+  assert.equal(draft.status, 'pending', 'раньше времени не выходит');
+  await run(ctxFor(new Date('2026-12-04T06:52:00Z'), state, tg, []));
+  // в этом запуске в канал ушла молния — черновик подождёт 15 минут, чтобы посты не шли впритык
+  await run(ctxFor(new Date('2026-12-04T07:09:00Z'), state, tg, []));
+  assert.equal(draft.status, 'published', 'через 45 минут вышел сам');
+  assert.ok(tg.log.some((l) => l.chat === '@MONETIQO'));
+
+  // Второй черновик владелец останавливает — сам он не выйдет
+  state.queue.push({ rubric: 'plain', source: 'schedule' });
+  await run(ctxFor(new Date('2026-12-04T07:20:00Z'), state, tg, []));
+  const d2 = Object.values(state.drafts).find((d) => d.rubric === 'plain');
+  tg.updates.push({ update_id: 5, callback_query: { id: 'q', data: `k:${d2.id}`, from: { id: 42 } } });
+  await run(ctxFor(new Date('2026-12-04T07:22:00Z'), state, tg, []));
+  assert.equal(d2.autoAt, undefined);
+  await run(ctxFor(new Date('2026-12-04T08:30:00Z'), state, tg, []));
+  assert.equal(d2.status, 'pending');
+
+  // То, что владелец заказал сам (/post), сам он и публикует
+  state.queue.push({ rubric: 'scam', source: 'manual' });
+  await run(ctxFor(new Date('2026-12-04T08:40:00Z'), state, tg, []));
+  assert.equal(Object.values(state.drafts).find((d) => d.rubric === 'scam').autoAt, undefined);
+});
+
+test('автопубликация выключена, пока владелец её не включил', async () => {
+  const state = emptyState();
+  state.lastAlertCheck = new Date('2026-12-04T06:05:00Z').toISOString();
+  await run(ctxFor(new Date('2026-12-04T06:06:00Z'), state, fakeTg(), []));
+  assert.equal(Object.values(state.drafts)[0].autoAt, undefined);
+});

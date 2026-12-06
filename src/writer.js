@@ -47,9 +47,12 @@ export function pickEnding(rubric, recent = [], rnd = Math.random, learned = {})
 }
 
 // Три разных захода для заголовков. В постах с цифрами первый всегда «цифрой».
-export function pickHookTypes(mode, rnd = Math.random, learned = {}) {
+// allowNumber=false — последние заголовки канала уже начинались с цифры, нужен другой заход
+export function pickHookTypes(mode, rnd = Math.random, learned = {}, { allowNumber = true } = {}) {
   const pool = Object.fromEntries(Object.keys(HOOK_TYPES).filter((h) => h !== 'number').map((h) => [h, learned[h] || 1]));
-  const out = mode === 'evergreen' ? [] : ['number'];
+  // «Цифра первым словом» — не всегда первым вариантом, иначе вся лента начинается с процентов
+  const out = [];
+  if (mode !== 'evergreen' && allowNumber && rnd() < 0.4) out.push('number');
   while (out.length < 3) {
     const k = weightedPick(pool, rnd);
     out.push(k);
@@ -58,8 +61,12 @@ export function pickHookTypes(mode, rnd = Math.random, learned = {}) {
   return out;
 }
 
-export async function writePost({ llm, rubric, length, facts, newsAboutCoin = [], otherNews = [], news = [], mode = 'strict', ending = 'punch', hookTypes, timeHint, note = '', exempt = [], maxTries = 3, rnd = Math.random, learnedHooks = {} }) {
-  const types = hookTypes || pickHookTypes(mode, rnd, learnedHooks);
+export async function writePost({ llm, rubric, length, facts, newsAboutCoin = [], otherNews = [], news = [], mode = 'strict', ending = 'punch', hookTypes, timeHint, note = '', exempt = [], maxTries = 3, rnd = Math.random, learnedHooks = {}, recentHooks = [] }) {
+  const numericRecent = recentHooks.slice(-2).filter((h) => /^\s*[+−\-]?\d/.test(h)).length;
+  const types = hookTypes || pickHookTypes(mode, rnd, learnedHooks, { allowNumber: numericRecent < 2 });
+  if (recentHooks.length) {
+    note = `${note ? `${note}\n\n` : ''}Последние заголовки канала (не повторяй их начало, построение и глаголы):\n${recentHooks.map((h) => `— ${h}`).join('\n')}${numericRecent >= 2 ? '\nНи один заголовок не начинай с цифры.' : ''}`;
+  }
   const original = buildUserPrompt({ rubric, length, facts, newsAboutCoin, otherNews, news, ending, hookTypes: types, timeHint, note });
   const allowed = allowedNumbers(facts, newsAboutCoin, news);
   const sources = [...newsAboutCoin, ...otherNews, ...news].map((x) => (typeof x === 'string' ? x : x.title || ''));

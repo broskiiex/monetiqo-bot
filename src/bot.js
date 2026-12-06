@@ -1,7 +1,7 @@
 // Один запуск бота: обработать кнопки, команды, комментарии и реакции, проверить молнии,
 // сделать пост по расписанию (свободные слоты заполняет «мозг»).
 import {
-  dueSlot, kyivNow, isQuiet, MAX_SLOT_ATTEMPTS, DRAFT_TTL_HOURS, ALERT_CHECK_EVERY_MIN, ALERTS_PER_DAY, MOVES_PER_DAY, ALERT_COIN_COOLDOWN_H, ATH_PER_DAY,
+  dueSlot, kyivNow, isQuiet, MAX_SLOT_ATTEMPTS, DRAFT_TTL_HOURS, ALERT_CHECK_EVERY_MIN, ALERTS_PER_DAY, MOVES_PER_DAY, MOVE_GAP_H, ALERT_COIN_COOLDOWN_H, AUTO_DELAY_MIN, ATH_PER_DAY,
   KEY_COINS, RUBRIC_NAMES, TEXT_SHARE,
 } from './config.js';
 import { detectAlert, detectAth, detectMarketMove } from './facts.js';
@@ -15,7 +15,7 @@ import { pruneState } from './state.js';
 import { applyReactionCount, applyPollUpdate, weightsBy } from './stats.js';
 import { makePlan, chosen, nextOption } from './brain.js';
 import { handleGroupMessage, handleDm } from './community.js';
-import { sendPreview, publish, doneKeyboard, quotesOf } from './drafts.js';
+import { sendPreview, publish, doneKeyboard, quotesOf, keyboardOf } from './drafts.js';
 import { handleCommand, handleCallback, maybeMorning, maybeWeekly, autoList, handleDraftReply } from './owner.js';
 
 export { draftKeyboard } from './drafts.js';
@@ -98,6 +98,14 @@ function makeData(ctx) {
       }),
     );
   return data;
+}
+
+// Последние посты канала по времени
+export function recentPosts(state, n = 5) {
+  return Object.values(state.posts || {})
+    .filter((p) => p.at)
+    .sort((a, b) => String(a.at).localeCompare(String(b.at)))
+    .slice(-n);
 }
 
 export const brand = (cfg) => ({ title: cfg.channelTitle, handle: cfg.channelHandle });
@@ -197,6 +205,7 @@ export async function produce(ctx, job) {
           exempt: built.exempt || [],
           rnd: ctx.random,
           learnedHooks: weightsBy(state, 'hookType', now),
+          recentHooks: recentPosts(state, 5).map((p) => p.title).filter(Boolean),
         });
       } catch (e) {
         const fb = fallbackText(rubric, built.facts);
@@ -229,6 +238,10 @@ export async function produce(ctx, job) {
       const head = draft.poll ? draft.poll.question : draft.hooks[0];
       await tg.sendText(cfg.ownerId, `${rubric === 'alert' ? '⚡' : '📢'} Опубликовал «${escapeHtml(name)}»: ${escapeHtml(head)}`, { disable_notification: true });
     } else {
+      // Черновик по расписанию выйдет сам через AUTO_DELAY_MIN минут, если владелец не вмешается.
+      // Что попросил сам владелец (/post), сам и публикует.
+      const delay = state.settings.delay ?? 0;
+      if (delay > 0 && job.source !== 'manual') draft.autoAt = new Date(now.getTime() + delay * 60e3).toISOString();
       await sendPreview(ctx, draft, png);
       state.drafts[draft.id] = draft;
     }
@@ -322,7 +335,8 @@ async function maybeAlerts(ctx) {
   state.lastAlertCheck = ctx.now.toISOString();
   const markets = await ctx.data.markets();
   // Сначала биткоин и эфир: их большое движение — главная новость, у неё свой лимит
-  if ((state.counters[counterKey(ctx, 'move')] || 0) < MOVES_PER_DAY) {
+  const lastMoveAt = Math.max(0, ...Object.values(state.moves || {}).map((m) => Date.parse(m.at) || 0));
+  if ((state.counters[counterKey(ctx, 'move')] || 0) < MOVES_PER_DAY && ctx.now.getTime() - lastMoveAt > MOVE_GAP_H * 3600e3) {
     const move = detectMarketMove(markets, state.moves || {}, ctx.now);
     if (move) return produce(ctx, { rubric: 'alert', source: 'alert', coin: move.coin, move });
   }
@@ -335,6 +349,30 @@ async function maybeAlerts(ctx) {
     if (coin) return produce(ctx, { rubric: 'ath', source: 'ath', coin });
   }
   return false;
+}
+
+// Черновики, время которых пришло, выходят сами — по одному за запуск и не впритык к другому посту
+async function publishDue(ctx) {
+  const { state, now, tg, cfg } = ctx;
+  const due = Object.values(state.drafts)
+    .filter((d) => d.status === 'pending' && d.autoAt && Date.parse(d.autoAt) <= now.getTime())
+    .sort((a, b) => a.autoAt.localeCompare(b.autoAt));
+  for (const d of due) {
+    // проспали больше трёх часов (сбой запусков) — такой черновик уже не свежий, решит владелец
+    if (now.getTime() - Date.parse(d.autoAt) > 3 * 3600e3) {
+      delete d.autoAt;
+      await tg.editMarkup(cfg.ownerId, d.ownerMessageId, keyboardOf(d)).catch(() => null);
+    }
+  }
+  const next = due.find((d) => d.autoAt);
+  if (!next) return false;
+  const last = recentPosts(state, 1)[0];
+  if (last && now.getTime() - Date.parse(last.at) < 15 * 60e3) return false;
+  await publish(ctx, next);
+  next.status = 'published';
+  await tg.editMarkup(cfg.ownerId, next.ownerMessageId, doneKeyboard('✅ Вышел сам')).catch(() => null);
+  ctx.log(`Черновик ${next.id} «${next.rubric}» вышел сам`);
+  return true;
 }
 
 function expireDrafts(ctx) {
@@ -373,6 +411,7 @@ export async function run(deps) {
       if (job) await produce(ctx, job);
     }
   }
+  if (!state.settings.paused) await publishDue(ctx).catch((e) => ctx.log(`Автопубликация: ${e.message}`));
   expireDrafts(ctx);
   pruneState(state, ctx.now);
   return state;
