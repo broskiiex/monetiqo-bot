@@ -20,7 +20,8 @@
   "2026-12-04:flex2": 1,
   "2026-12-04:number:redo": 1,
   "2026-12-05:alert:alert": 1,
-  "2026-12-05:heatmap:redo": 1
+  "2026-12-05:heatmap:redo": 1,
+  "2026-12-06:alert:alert": 1
  },
  "drafts": {
   "3": {
@@ -1211,7 +1212,7 @@
   "2026-12-05:alert": 4,
   "2026-12-05:move": 4
  },
- "lastAlertCheck": "2026-12-06T11:01:32.433Z",
+ "lastAlertCheck": "2026-12-06T11:16:36.680Z",
  "lastPlanDate": "2026-12-06",
  "newsUsed": [
   {
@@ -1258,11 +1259,11 @@
   }
  ],
  "lastEndings": [
-  "vote",
   "plain",
   "punch",
   "vote",
-  "share"
+  "share",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -1274,7 +1275,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 31,
+ "nextId": 32,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -1972,6 +1973,12 @@
    "at": "2026-12-05T19:04:35.584Z",
    "rubric": "heatmap",
    "source": "redo",
+   "msg": "fetch failed"
+  },
+  {
+   "at": "2026-12-06T11:16:36.680Z",
+   "rubric": "alert",
+   "source": "alert",
    "msg": "fetch failed"
   }
  ]
