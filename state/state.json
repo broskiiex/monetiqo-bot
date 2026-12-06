@@ -1,5 +1,5 @@
 {
- "offset": 542303729,
+ "offset": 542303730,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done",
@@ -1050,7 +1050,7 @@
    },
    "replyTo": 11,
    "title": "Продолжение: 14,1% за сутки потерял биткоин",
-   "status": "pending",
+   "status": "published",
    "createdAt": "2026-12-06T08:31:27.165Z",
    "hooks": [
     "1,8 миллиарда долларов ушло из биржевых фондов",
@@ -1496,6 +1496,76 @@
     ]
    },
    "gist": "Эфир просел на 15,5% за сутки и сейчас торгуется около 1 312 $. В моменте цена опускалась до 1 281 $, хотя еще днем ранее монета держалась на отметке 1 581 $. За последние четыре часа падение составило 5,6%, но за последний час прибавилось 0,9%. Вниз потянуло почти весь рынок: из двадцатки крупнейших активов просели 17 монет. Эфир еще держится крепче некотор"
+  },
+  "17": {
+   "rubric": "sequel",
+   "kind": "text",
+   "title": "1,8 миллиарда долларов ушло из биржевых фондов",
+   "hookType": "number",
+   "ending": "punch",
+   "at": "2026-12-06T08:48:38.758Z",
+   "hour": 10,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 43914,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+liquidations+quant-network+zcash",
+    "tokens": [
+     "bitcoin",
+     "crashes",
+     "below",
+     "erasing",
+     "post",
+     "gains",
+     "standard",
+     "chartered",
+     "slashes",
+     "targets",
+     "crash",
+     "drop",
+     "deepens",
+     "outflows",
+     "margin",
+     "calls",
+     "spark",
+     "fresh",
+     "fears",
+     "spot",
+     "etfs",
+     "shed",
+     "billion",
+     "week",
+     "slides",
+     "liquidations",
+     "compound",
+     "quantum",
+     "trims",
+     "losses",
+     "trade",
+     "lower",
+     "computing",
+     "selloff",
+     "technical",
+     "analysis",
+     "vest",
+     "strategy",
+     "floor15",
+     "october",
+     "amex",
+     "bfoc"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "quant-network",
+     "liquidations",
+     "zcash"
+    ]
+   },
+   "gist": "Та просадка до 43 303 долларов оказалась только началом движения вниз. На этот раз импульс падению добавили американские спотовые биржевые фонды, из которых за неделю инвесторы забрали 1,8 миллиарда долларов. На фоне распродаж Standard Chartered уже срезал свои ценовые ориентиры по первой криптовалюте."
   }
  },
  "polls": {
