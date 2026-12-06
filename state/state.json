@@ -693,7 +693,7 @@
    "memory": null,
    "replyTo": null,
    "title": "Опрос: где будет биткоин",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-05T09:03:15.410Z",
    "poll": {
     "question": "Где будет биткоин в воскресенье, 13 декабря? Сейчас 45 117 $",
