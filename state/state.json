@@ -19,7 +19,8 @@
   "2026-12-06:heatmap": "done",
   "2026-12-07:market": "done",
   "2026-12-07:news": "done",
-  "2026-12-07:flex1": "done"
+  "2026-12-07:flex1": "done",
+  "2026-12-07:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -2503,6 +2504,126 @@
     "fixed": []
    },
    "ownerMessageId": 76
+  },
+  "50": {
+   "id": "50",
+   "rubric": "news",
+   "kind": "post",
+   "job": {
+    "rubric": "news"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 46663
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin",
+    "tokens": [
+     "bitcoin",
+     "worst",
+     "loss",
+     "record",
+     "signals",
+     "next",
+     "move",
+     "nearly",
+     "three",
+     "year",
+     "rebounds",
+     "things",
+     "know",
+     "week",
+     "cycle",
+     "looks",
+     "intact"
+    ],
+    "entities": [
+     "bitcoin"
+    ]
+   },
+   "sources": [
+    {
+     "name": "MarketWatch",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQ1IwZHUxT3NVaUxxeFJkT2ZHbkdEeXF3cV8yNWY0ck5WQkJONmYwRGU4TVJhc3dGaThPbXVkNGxJckhnTWpSTk1jenNCZm5fTUcxVDEyVmxZZEhsWm1ySFUxVjRGMjBuWlhZOVdCekNwUkZkUkRMTFN3MFBKVEhTYkVNNXd5WV9BdFpBLWdtT1VGVXVqTEZzYUthdUJLVFhOb3V3TzAxbjR4dV9rUnlvRFRuSTBzcmhZOG9RNg?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/btc-price-rebounds-low-three-things-know-bitcoin-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "CryptoRank",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWnhsdnlwU1RVMkVyaEUwWTBXQm4xTEdEWVc2NjdLQjctdHJtd2RhMDRYYzZvMGdpdmRwVWRybzlJMVlGeXZkOEE0UHpjc3Z2LXc5dFdwRDZscFdYdmhmLUYyZ05rbE91SXBWWk9wY3BKMjg0RDdQR3VpS3BpM3RPN21MTXliU0FYUjh0QlNMVFE?oc=5",
+     "tier": 3
+    }
+   ],
+   "newsAt": 1796646180000,
+   "pct": [
+    [
+     10,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     2110,
+     [
+      "7д"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move",
+   "status": "pending",
+   "createdAt": "2026-12-07T13:32:39.948Z",
+   "quotes": [
+    {
+     "symbol": "BTC",
+     "priceText": "46 663 $",
+     "changeText": "+0,1%",
+     "up": true
+    }
+   ],
+   "hooks": [
+    "Биткоин восстановился на фоне спада индексов",
+    "Биткоин поднялся до 46 663 $ за сутки",
+    "Cointelegraph и MarketWatch сообщили о восстановлении биткоина"
+   ],
+   "hookTypes": [
+    "context",
+    "fact",
+    "who"
+   ],
+   "hookIdx": 0,
+   "body": "Биткоин восстановился после падения, сообщают MarketWatch, Cointelegraph и CryptoRank. Цена монеты составила 46 663 доллара, увеличившись на 0,1% за 24 часа и снизившись на 21,1% за 7 дней.\n\nЕсли тема интересна, поставьте 🔥 — разберём подробнее связь биткоина с фондовым индексом.",
+   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— 1,8 млрд долларов вывели из биткоин-ETF за неделю\n— Защиту биткоина от квантовых атак представили разработчики\n— Инвесторы выкупают биткоин после падения\n— 2,5% за 4 часа: эфир вырос до 1 506 долларов\n— -1,9% за 4 часа: эфир опустился до 1 460 долларов\nНи один заголовок не начинай с цифры.\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"дата\": \"7 декабря\",\n  \"кто сообщил\": \"MarketWatch, Cointelegraph, CryptoRank\",\n  \"сколько изданий написали об этом\": \"4\",\n  \"монета в новости\": \"Биткоин (BTC)\",\n  \"цена сейчас\": \"46 663 $\",\n  \"за 24 часа\": \"+0,1%\",\n  \"за 7 дней\": \"−21,1%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move (MarketWatch, профильное издание)\n- Bitcoin Hit a Nearly Three-Year Low: What’s Next? (CryptoRank, пересказ)\n- BTC price rebounds 19% from $40.8K low: Three things to know in Bitcoin this week (Cointelegraph, профильное издание) — Bitcoin recovered toward $50,000 after Sunday’s weekly close as the debate around crypto quantum attack resistance continued.\n- Bitcoin’s 4-Year Cycle Looks Intact: How Low Could BTC Go Next? (BeInCrypto, пересказ)",
+   "allowed": [
+    7,
+    4,
+    46663,
+    0.1,
+    21.1,
+    500,
+    19,
+    40.8,
+    50,
+    4
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [
+     "BTC: изменение за сутки 0.1%, а по графику 3.8% — данные не сходятся"
+    ],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAANOaxa1sT_SAAH7l5jq2EC_1pVrIXTEAAJ3I2sbX-q4SDHKoPvJQJxzAQADAgADdwADPQQ",
+   "ownerMessageId": 78
   }
  },
  "queue": [],
@@ -2520,7 +2641,8 @@
    "zcash": "2026-12-05T16:01:30.917Z"
   },
   "photos": [
-   "b32352a2-9300-4e37-a135-5708d09cbc0b"
+   "b32352a2-9300-4e37-a135-5708d09cbc0b",
+   "0442af5a-5447-4097-8115-7388ea867e52"
   ],
   "asset": [
    {
@@ -2628,14 +2750,27 @@
     "fomc"
    ],
    "at": "2026-12-07T08:31:30.782Z"
+  },
+  {
+   "key": "bitcoin",
+   "tokens": [
+    "bitcoin",
+    "worst",
+    "loss",
+    "record",
+    "signals",
+    "next",
+    "move"
+   ],
+   "at": "2026-12-07T13:32:39.948Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "share",
   "plain",
-  "vote"
+  "vote",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -2647,7 +2782,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 50,
+ "nextId": 51,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -3592,6 +3727,11 @@
    "rubric": "alert",
    "at": "2026-12-07T13:21:00.642Z",
    "title": "Молния: Эфир (ETH) −1,9% за 4 часа"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-07T13:32:39.948Z",
+   "title": "What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move"
   }
  ],
  "plan": {
@@ -3818,7 +3958,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 1,
+  "news": 0,
   "heatmap": 0,
   "board": 1,
   "alert": 0
