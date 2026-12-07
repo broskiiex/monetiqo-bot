@@ -28,7 +28,8 @@
   "2026-12-05:alert:alert": 1,
   "2026-12-05:heatmap:redo": 1,
   "2026-12-06:alert:alert": 1,
-  "2026-12-06:asset:manual": 1
+  "2026-12-06:asset:manual": 1,
+  "2026-12-07:news2": 1
  },
  "drafts": {
   "3": {
@@ -2557,19 +2558,6 @@
  "lastPlanDate": "2026-12-07",
  "newsUsed": [
   {
-   "key": "bitcoin+blackrock+coinbase+etf+flare-networks+hack+quant-network+strategy",
-   "tokens": [
-    "cloudflare",
-    "speeds",
-    "quantum",
-    "deadline",
-    "saylor",
-    "bitcoin",
-    "upgrade"
-   ],
-   "at": "2026-12-05T13:31:10.351Z"
-  },
-  {
    "key": "bitcoin+etf+liquidations+quant-network+zcash",
    "tokens": [
     "bitcoin",
@@ -2643,11 +2631,11 @@
   }
  ],
  "lastEndings": [
-  "punch",
   "plain",
   "punch",
   "share",
-  "plain"
+  "plain",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -2659,7 +2647,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 49,
+ "nextId": 50,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -3805,6 +3793,12 @@
    "rubric": "asset",
    "source": "manual",
    "msg": "текст не прошёл проверку: запрещённый оборот: слово-пустышка («буквально», «по сути», «является»…)"
+  },
+  {
+   "at": "2026-12-07T13:31:28.166Z",
+   "rubric": "news",
+   "source": "schedule",
+   "msg": "fetch failed"
   }
  ],
  "reportIdeas": [
@@ -3824,7 +3818,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 1,
   "alert": 0
