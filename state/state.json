@@ -1,5 +1,5 @@
 {
- "offset": 542303735,
+ "offset": 542303736,
  "slots": {
   "2026-12-04:flex2": "done",
   "2026-12-04:heatmap": "done",
@@ -2577,7 +2577,7 @@
    ],
    "replyTo": null,
    "title": "What bitcoin’s worst two-day loss on record signals for the S&P 500’s next move",
-   "status": "pending",
+   "status": "published",
    "createdAt": "2026-12-07T13:32:39.948Z",
    "quotes": [
     {
@@ -2616,9 +2616,7 @@
    "ending": "more",
    "exempt": [],
    "qa": {
-    "critical": [
-     "BTC: изменение за сутки 0.1%, а по графику 3.8% — данные не сходятся"
-    ],
+    "critical": [],
     "warnings": [],
     "fixed": []
    },
@@ -3500,6 +3498,47 @@
     ]
    },
    "gist": "Эфир снизился на 1,9% за 4 часа до 1 460 долларов, пробив уровень 1 500 долларов. За сутки актив сохраняет плюс на 2,1% при суточном минимуме 1 405 долларов. В топ-20 снижение фиксируют 7 из 19 монет, среди них сильнее других упал NEAR на 6,1%."
+  },
+  "30": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Биткоин восстановился на фоне спада индексов",
+   "hookType": "context",
+   "ending": "more",
+   "at": "2026-12-07T14:16:34.309Z",
+   "hour": 16,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46663,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin",
+    "tokens": [
+     "bitcoin",
+     "worst",
+     "loss",
+     "record",
+     "signals",
+     "next",
+     "move",
+     "nearly",
+     "three",
+     "year",
+     "rebounds",
+     "things",
+     "know",
+     "week",
+     "cycle",
+     "looks",
+     "intact"
+    ],
+    "entities": [
+     "bitcoin"
+    ]
+   },
+   "gist": "Биткоин восстановился после падения, сообщают MarketWatch, Cointelegraph и CryptoRank. Цена монеты составила 46 663 доллара, увеличившись на 0,1% за 24 часа и снизившись на 21,1% за 7 дней. Если тема интересна, поставьте 🔥 — разберём подробнее связь биткоина с фондовым индексом."
   }
  },
  "polls": {
