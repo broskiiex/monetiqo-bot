@@ -35,7 +35,8 @@
   "2026-12-05:heatmap:redo": 1,
   "2026-12-06:alert:alert": 1,
   "2026-12-06:asset:manual": 1,
-  "2026-12-07:news2": 1
+  "2026-12-07:news2": 1,
+  "2026-12-08:news2": 1
  },
  "drafts": {
   "3": {
@@ -3720,7 +3721,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 56,
+ "nextId": 57,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5055,6 +5056,12 @@
    "rubric": "news",
    "source": "schedule",
    "msg": "fetch failed"
+  },
+  {
+   "at": "2026-12-08T13:31:31.070Z",
+   "rubric": "news",
+   "source": "schedule",
+   "msg": "текст не прошёл проверку: текст длиннее 310 символов (371) — сократи; кусок списан из источника («kucoin в рамках 22 го пакета…») — перескажи своими словами"
   }
  ],
  "reportIdeas": [
@@ -5074,7 +5081,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 0
