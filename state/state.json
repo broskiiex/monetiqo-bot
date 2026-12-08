@@ -25,7 +25,8 @@
   "2026-12-07:heatmap": "done",
   "2026-12-08:market": "done",
   "2026-12-08:news": "done",
-  "2026-12-08:flex1": "done"
+  "2026-12-08:flex1": "done",
+  "2026-12-08:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3586,7 +3587,8 @@
   },
   "photos": [
    "b32352a2-9300-4e37-a135-5708d09cbc0b",
-   "0442af5a-5447-4097-8115-7388ea867e52"
+   "0442af5a-5447-4097-8115-7388ea867e52",
+   "d9ca9bc7-9f2b-4524-9d55-e5f09730da1e"
   ],
   "asset": [
    {
@@ -3618,19 +3620,6 @@
  "lastAlertCheck": "2026-12-08T13:21:07.604Z",
  "lastPlanDate": "2026-12-08",
  "newsUsed": [
-  {
-   "key": "bitcoin+just+quant-network",
-   "tokens": [
-    "bitcoin",
-    "attempts",
-    "recovery",
-    "toward",
-    "quantum",
-    "scare",
-    "selloff"
-   ],
-   "at": "2026-12-06T13:31:31.533Z"
-  },
   {
    "key": "bitcoin+etf+ethereum+trump",
    "tokens": [
@@ -3702,14 +3691,28 @@
     "hike"
    ],
    "at": "2026-12-08T08:31:13.336Z"
+  },
+  {
+   "key": "kucoin-shares+regulation",
+   "tokens": [
+    "policy",
+    "makers",
+    "propose",
+    "exchange",
+    "kucoin",
+    "latest",
+    "russia",
+    "sanctions"
+   ],
+   "at": "2026-12-08T13:34:49.185Z"
   }
  ],
  "lastEndings": [
-  "share",
   "plain",
   "punch",
   "plain",
-  "share"
+  "share",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -3721,7 +3724,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 57,
+ "nextId": 58,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -4601,6 +4604,56 @@
     ]
    },
    "gist": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год."
+  },
+  "34": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "−23,8% за 7 дней: ограничения ЕС против биржи KuCoin",
+   "hookType": "number",
+   "ending": "vote",
+   "at": "2026-12-08T13:34:49.185Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "kucoin-shares",
+   "coinSymbol": "KCS",
+   "price": 4.62,
+   "memory": {
+    "kind": "news",
+    "key": "kucoin-shares+regulation",
+    "tokens": [
+     "policy",
+     "makers",
+     "propose",
+     "exchange",
+     "kucoin",
+     "latest",
+     "russia",
+     "sanctions",
+     "eyes",
+     "package",
+     "document",
+     "shows",
+     "weighs",
+     "transaction",
+     "proposes",
+     "report",
+     "еврокомиссия",
+     "предложила",
+     "ввести",
+     "санкции",
+     "против",
+     "криптобиржи",
+     "хочет",
+     "запретить",
+     "работу"
+    ],
+    "entities": [
+     "kucoin-shares",
+     "regulation"
+    ]
+   },
+   "gist": "Еврокомиссия предложила запретить транзакции с KuCoin в новом пакете санкций, сообщает Reuters. Биржа торгуется по 4,62 доллара, потеряв 2,0% за 24 часа. 👍 — жду продолжения снижения 👎 — жду восстановления"
   }
  },
  "polls": {
@@ -4858,6 +4911,11 @@
    "rubric": "plain",
    "at": "2026-12-08T11:01:46.097Z",
    "title": "Почему одна и та же монета на разных биржах стоит по-разному"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-08T13:34:49.185Z",
+   "title": "EU policy makers propose ban on crypto exchange KuCoin in latest Russia sanctions"
   }
  ],
  "plan": {
@@ -5081,7 +5139,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 0,
   "alert": 0
