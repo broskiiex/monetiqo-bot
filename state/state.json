@@ -29,7 +29,8 @@
   "2026-12-08:news2": "done",
   "2026-12-08:flex2": "done",
   "2026-12-08:heatmap": "done",
-  "2026-12-09:market": "done"
+  "2026-12-09:market": "done",
+  "2026-12-09:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -43,117 +44,6 @@
   "2026-12-08:news2": 1
  },
  "drafts": {
-  "16": {
-   "id": "16",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "11"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 44935
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+etf+liquidations+quant-network+record+sec+trump",
-    "tokens": [
-     "bitcoin",
-     "биткоин",
-     "опускался",
-     "ниже",
-     "ликвидации",
-     "крипторынке",
-     "достигли",
-     "млрд",
-     "trump",
-     "media",
-     "transfers",
-     "cover",
-     "margin",
-     "call",
-     "backed",
-     "loan",
-     "report",
-     "anchorage",
-     "never",
-     "custodied",
-     "contradicting",
-     "filings",
-     "sinks",
-     "liquidations",
-     "shake",
-     "markets",
-     "reportedly",
-     "pays",
-     "million",
-     "drop",
-     "forces",
-     "send",
-     "blockchain",
-     "reuters"
-    ],
-    "entities": [
-     "bitcoin",
-     "liquidations",
-     "trump",
-     "sec",
-     "quant-network",
-     "etf",
-     "record"
-    ]
-   },
-   "replyTo": 11,
-   "title": "Продолжение: 14,1% за сутки потерял биткоин",
-   "status": "expired",
-   "createdAt": "2026-12-05T08:31:11.663Z",
-   "hooks": [
-    "3,93 млрд долларов смыло с рынка после утреннего падения",
-    "Утренний пролив биткоина оказался только разминкой",
-    "Кто следил за утренним падением биткоина"
-   ],
-   "hookTypes": [
-    "number",
-    "zinger",
-    "identity"
-   ],
-   "hookIdx": 0,
-   "body": "Утренним падением до 43 303 $ дело не закончилось. Биткоин пошёл ещё ниже и в моменте касался отметки 41 800 $, после чего вернулся в район 44 880 $. Суточный объём ликвидаций — то есть принудительно закрытых биржей позиций трейдеров — вырос до 3,93 млрд долларов.\n\nВнезапная распродажа ударила не только по розничным игрокам. Издание Cointelegraph пишет, что компания Trump Media была вынуждена срочно закрывать маржин-колл по своему крупному кредиту под залог биткоина. Кредитор потребовал докинуть обеспечение, когда залоговые активы резко обесценились.\n\nКапитал любого масштаба горит при проливах абсолютно одинаково.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nДлина body: 2–4 абзаца, не больше 700 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра первым словом: самая сильная цифра из ДАННЫХ в начале строки.\n2) Дерзкое утверждение, которое хочется проверить. Без лжи.\n3) Обращение к своим: «Если держишь эфир…», «Кто зашёл в крипту в этом году…».\n\nКонцовка: Закончи сильной последней фразой — точным наблюдением или ироничной ремаркой. Без вопроса, без призыва, без морали.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"5 декабря в 07:56\",\n    \"заголовок\": \"14,1% за сутки потерял биткоин\",\n    \"что мы тогда писали\": \"Биткоин за сутки спикировал с 51 990 $ до 43 303 $, потеряв 14,1%. Вместе с дедом полетел почти весь топ-20: упали 17 из 19 монет. Альтам досталось еще больнее. XMR потерял 20,3%, DOGE просел на 16,4%, BCH упал на 15,5%. Обычный день в крипте.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Биткоин опускался ниже $42 000, ликвидации на крипторынке достигли $3,93 млрд (ForkLog) — Цена биткоина в ходе распродажи 5 декабря упала примерно до $41 800, но затем восстановилась. На момент написания первая криптовалюта торгуется в районе $44 880. За последние 24 часа объем ликвидаций на крипторынке достиг $3,93 млрд. Резкое снижение усилило давление на трейдеров,\n- Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report (Cointelegraph) — The company borrowed $450 million through two loans to help retire its outstanding convertible notes, before the financing faced a reported margin call days later.\n- Anchorage Says It Never Custodied Trump Media Bitcoin, Contradicting SEC Filings (bloomingbit)\n- Bitcoin Price Sinks to $41,666 as $3.62B in Liquidations Shake Markets (Bitcoin News)\n- Trump Media Reportedly Pays $25 Million to Cover Bitcoin Loan Margin Call (Bitcoin Magazine)",
-   "allowed": [
-    5,
-    7,
-    56,
-    14.1,
-    51990,
-    43303,
-    14.1,
-    20,
-    17,
-    19,
-    20.3,
-    16.4,
-    15.5,
-    42000,
-    3930000000,
-    5,
-    41800,
-    44880,
-    24,
-    3930000000,
-    25,
-    450,
-    41.666,
-    3.62,
-    25
-   ],
-   "mode": "strict",
-   "ending": "punch",
-   "exempt": [],
-   "ownerMessageId": 43
-  },
   "18": {
    "id": "18",
    "rubric": "poll",
@@ -3796,6 +3686,161 @@
     "fixed": []
    },
    "ownerMessageId": 91
+  },
+  "61": {
+   "id": "61",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "33"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 48034
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+bittorrent+blackrock+coinbase+etf+fed+quant-network+sec+strategy+trump",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "forecast",
+     "consolidates",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-etfs-632-million-inflow-six-week-selling?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/newsletters/the-daily/2026-12-09-anthropic-claude-cryptography-bitcoin-developers-outline-post-quantum-plan-more-crypto-news-451620",
+     "tier": 2
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQMEdIbG52MFNSeVJPVmFWc2FyemFTcjl4NUlsUkxnTDRDeFNPMDNGQTBUS0lDTVNzd3lZZlpVLWhQYmNVejlVVHlVSjRQOWNsMWFuRnhpNXNTZmlEbWRLcnpnZkF4bkRKYTFFandhcXV5M3dUMG9BMXRwX1E4TTBkckJvdWxSSHY2UFFMcElVQ2RqU3NXYWhQRFZzdHBnYWpRRjFjcG1HZHY3OFl4YjdlcmhuRF9JbEtKeXpoVUpB?oc=5",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1796804568000,
+   "pct": [],
+   "replyTo": 33,
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет",
+   "status": "pending",
+   "createdAt": "2026-12-09T08:31:15.128Z",
+   "hooks": [
+    "632M $ за два дня: спотовые биткоин-ETF возобновили приток",
+    "Приток в ETF на 632M $ сменил шестинедельный отток в 7.8B $",
+    "Спотовые биткоин-ETF привлекли 632M $ перед заседанием ФРС"
+   ],
+   "hookTypes": [
+    "number",
+    "context",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $.\n\nКак сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставке.\n\nОсновной объем средств привлек фонд Fidelity — примерно 639M $.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин поднялся на 3,1% за сутки\n— -0,5% за сутки: биткоин удерживает 47 536 долларов\n— Фондовые рынки распродают активы, но биткоин растет\n— −23,8% за 7 дней: ограничения ЕС против биржи KuCoin\n— Биткоин застыл у 47 542 $ после падения на 20,9% за неделю\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"8 декабря в 10:41\",\n    \"заголовок\": \"Фондовые рынки распродают активы, но биткоин растет\",\n    \"что мы тогда писали\": \"Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin Price Forecast: BTC consolidates as ETF inflows return ahead of FOMC decision (www.tmgm.com, пересказ)\n- Bitcoin ETFs draw $632M after six weeks of $7.8B in outflows (Cointelegraph, профильное издание) — US spot Bitcoin ETFs returned to inflows for two consecutive days, with Fidelity attracting roughly $639 million as Bitcoin recovered from a weekend low.\n- Bitcoin Holds Below $50,000 Ahead of Fed Decision (marketscreener.com, пересказ)\n- Bitcoin Price Holds $47K as Trump Aide Emails Fed Before Rate Hike (Bitcoin News, пересказ)\n- Bitcoin recovers to nearly $47,500 as ETF inflows rise ahead of Fed decision (PrimeXBT, пересказ)",
+   "allowed": [
+    8,
+    10,
+    41,
+    2027,
+    632,
+    7.8,
+    639,
+    50,
+    47,
+    47.5
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 92
   }
  },
  "queue": [],
@@ -3904,14 +3949,28 @@
     "sanctions"
    ],
    "at": "2026-12-08T13:34:49.185Z"
+  },
+  {
+   "key": "bitcoin+bittorrent+blackrock+coinbase+etf+fed+quant-network+sec+strategy+trump",
+   "tokens": [
+    "bitcoin",
+    "forecast",
+    "consolidates",
+    "inflows",
+    "return",
+    "ahead",
+    "fomc",
+    "decision"
+   ],
+   "at": "2026-12-09T08:31:15.128Z"
   }
  ],
  "lastEndings": [
-  "share",
   "vote",
   "plain",
   "punch",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3923,7 +3982,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 61,
+ "nextId": 62,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -4802,7 +4861,9 @@
      "telegram"
     ]
    },
-   "gist": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год."
+   "gist": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-09T08:31:15.128Z"
   },
   "34": {
    "rubric": "news",
@@ -5142,6 +5203,11 @@
    "rubric": "market",
    "at": "2026-12-09T06:01:34.169Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-09T08:31:15.128Z",
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет"
   }
  ],
  "plan": {
