@@ -45,34 +45,6 @@
   "2026-12-08:news2": 1
  },
  "drafts": {
-  "19": {
-   "id": "19",
-   "rubric": "quiz",
-   "kind": "quiz",
-   "job": {
-    "rubric": "quiz"
-   },
-   "track": null,
-   "memory": null,
-   "replyTo": null,
-   "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?",
-   "status": "expired",
-   "createdAt": "2026-12-05T11:01:38.360Z",
-   "poll": {
-    "kind": "dominance",
-    "question": "Какая доля всего крипторынка сейчас приходится на один биткоин?",
-    "options": [
-     "Около 70%",
-     "Около 30%",
-     "Около 40%",
-     "Около 55%"
-    ],
-    "correct": 3,
-    "explanation": "Сейчас 53,8%. Остальное делят эфир, стейблкоины и тысячи альткоинов."
-   },
-   "pollMeta": null,
-   "ownerMessageId": 48
-  },
   "24": {
    "id": "24",
    "rubric": "ifbought",
@@ -3908,7 +3880,7 @@
   "2026-12-06:alert": 1,
   "2026-12-07:move": 2
  },
- "lastAlertCheck": "2026-12-09T10:50:57.115Z",
+ "lastAlertCheck": "2026-12-09T11:05:14.534Z",
  "lastPlanDate": "2026-12-09",
  "newsUsed": [
   {
