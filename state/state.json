@@ -31,7 +31,8 @@
   "2026-12-08:heatmap": "done",
   "2026-12-09:market": "done",
   "2026-12-09:news": "done",
-  "2026-12-09:flex1": "done"
+  "2026-12-09:flex1": "done",
+  "2026-12-09:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3851,7 +3852,8 @@
   "photos": [
    "b32352a2-9300-4e37-a135-5708d09cbc0b",
    "0442af5a-5447-4097-8115-7388ea867e52",
-   "d9ca9bc7-9f2b-4524-9d55-e5f09730da1e"
+   "d9ca9bc7-9f2b-4524-9d55-e5f09730da1e",
+   "59a4592c-6981-4e21-abcb-2c1e9d4ba536"
   ],
   "asset": [
    {
@@ -3940,14 +3942,31 @@
     "decision"
    ],
    "at": "2026-12-09T08:31:15.128Z"
+  },
+  {
+   "key": "bitcoin+blackrock+etf+hack+quant-network+regulation",
+   "tokens": [
+    "google",
+    "researchers",
+    "model",
+    "second",
+    "quantum",
+    "computer",
+    "attack",
+    "bitcoin",
+    "keys",
+    "machines",
+    "exist"
+   ],
+   "at": "2026-12-09T13:31:22.547Z"
   }
  ],
  "lastEndings": [
-  "punch",
   "more",
   "punch",
   "plain",
-  "punch"
+  "punch",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -3959,7 +3978,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 64,
+ "nextId": 65,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5039,6 +5058,70 @@
     ]
    },
    "gist": "Биткоин вырос на 2,2% за последний час и достиг 49 709 $, обновив суточный максимум после минимума 46 282 $. Большинство активов из топ-20 показывают положительную динамику, упали 5 из 19 монет. Сильнее всех за сутки прибавил CC с результатом +6,6%."
+  },
+  "39": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Сравнение квантовой угрозы с падением биткоина на 17,3% за неделю",
+   "hookType": "context",
+   "ending": "more",
+   "at": "2026-12-09T13:31:22.547Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 49712,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+etf+hack+quant-network+regulation",
+    "tokens": [
+     "google",
+     "researchers",
+     "model",
+     "second",
+     "quantum",
+     "computer",
+     "attack",
+     "bitcoin",
+     "keys",
+     "machines",
+     "exist",
+     "institutions",
+     "unlikely",
+     "lead",
+     "related",
+     "freeze",
+     "privacy",
+     "expert",
+     "threat",
+     "reignites",
+     "debate",
+     "freezing",
+     "vulnerable",
+     "anthropic",
+     "запретила",
+     "использовать",
+     "claude",
+     "разработки",
+     "методов",
+     "взлома",
+     "криптографии",
+     "forecast",
+     "computing",
+     "fears",
+     "drag"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "hack",
+     "regulation",
+     "etf",
+     "blackrock"
+    ]
+   },
+   "gist": "По данным CoinDesk, исследователи Google смоделировали 21-секундную атаку квантового компьютера на ключи биткоина, хотя необходимое для этого оборудование пока не существует. Биткоин торгуется на отметке 49 712 $. Если тема интересна, поставьте 🔥 — разберём подробнее технические детали моделирования."
   }
  },
  "polls": {
@@ -5331,6 +5414,11 @@
    "rubric": "alert",
    "at": "2026-12-09T13:06:31.693Z",
    "title": "Молния: Биткоин (BTC) +2,2% за последний час"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-09T13:31:22.547Z",
+   "title": "Google researchers model 21-second quantum-computer attack on Bitcoin keys. But the machines don't exist"
   }
  ],
  "plan": {
@@ -5554,7 +5642,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 1,
   "alert": 1,
