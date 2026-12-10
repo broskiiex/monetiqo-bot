@@ -35,7 +35,8 @@
   "2026-12-09:news2": "done",
   "2026-12-09:flex2": "done",
   "2026-12-09:heatmap": "done",
-  "2026-12-10:market": "done"
+  "2026-12-10:market": "done",
+  "2026-12-10:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -5023,6 +5024,160 @@
     "fixed": []
    },
    "ownerMessageId": 100
+  },
+  "69": {
+   "id": "69",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "33"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 48263
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+etf+ethereum+fed+hack+quant-network+regulation+sec+trump",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "stocks",
+     "fall",
+     "signals"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHhNMHI5ZVBXbGhPN1dISURHNHU5QWIwMFJra1RUeGZaUi04VHFvWlBUdmMxUUJ5RkdaQ2RXY3czcEZHUmh5eUxaSm5NTGpDMU5qZjlKQlJTR0VWZFViWW9QWVRUbFVUSUg5OGdJLWZOSkZoeVFRU0xEbzRnWE5QcDd3aDF3XzFmcG1YMm4zOXJ4cEY1dVd6T0s4NGpxTUpUVHAtSmdzZUxzQ19KSzZaUGhB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "CNBC",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UYUZCUmI2QXJmOS1DZnpyekNSNzA2ZG9penYwZ05nTmtROHJBbmZDcjZ4V0R0X25rdmEyOVZhM1BoblVMT3U4ZDJSQnVsQTNMMEJrVHFsTDYyYUZxeGFIcVBad0hscEHSAWxBVV95cUxQa2YzX2lOODhpMGR1YjhkaThUWkNvMERndkRFZThucEMtSkoyMVVkNHRiVGl4ajZYU3hBMnV1cmxxR0cyZTVhbXVnSl9wN1g2NmhQSWZTcW9RYlJkcnRKNVFYYlh4SXBpUGdZZmU?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "ForkLog",
+     "url": "https://forklog.com/news/frs-povysila-stavku-do-4-4-25-bitkoin-i-ethereum-otstupili-posle-resheniya",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1796888418000,
+   "pct": [],
+   "replyTo": 33,
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет",
+   "status": "pending",
+   "createdAt": "2026-12-10T08:31:16.126Z",
+   "hooks": [
+    "Сигналы ФРС о ставках изменили динамику биткоина",
+    "ФРС остановила рост биткоина сигналами о ставке",
+    "Акции криптокомпаний падают после решений ФРС"
+   ],
+   "hookTypes": [
+    "number",
+    "cause",
+    "who"
+   ],
+   "hookIdx": 0,
+   "body": "Ранее биткоин игнорировал распродажи на фондовом рынке, но ситуация изменилась. По данным Bloomberg, восстановление актива замедлилось после сигналов ФРС о новых повышениях ставки.\n\nЕсли тема интересна, поставьте 🔥 — разберём подробнее реакцию криптоакций на политику регулятора.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Рынок поднял биткоин до 49 709 $ на фоне общего роста токенов\n— Сравнение квантовой угрозы с падением биткоина на 17,3% за неделю\n— События недели перед халвингом биткоина через 490 дней\n— Ожидание решения ФРС подтолкнуло биткоин к росту за сутки\n— Биткоин поднялся на 2,4% за 24 часа\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"8 декабря в 10:41\",\n    \"заголовок\": \"Фондовые рынки распродают активы, но биткоин растет\",\n    \"что мы тогда писали\": \"Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Crypto stocks fall as Fed signals further rate hikes; Bitcoin at $48.5K (BTC-USD:Cryptocurrency) (Seeking Alpha, пересказ)\n- Crypto stocks fall as Fed signals further rate hikes; Bitcoin at $48.5K (TradingView, пересказ)\n- Bitcoin’s rebound to $50,000 falters as Fed signals more hikes (TradingView, пересказ)\n- Bitcoin’s Rebound to $50,000 Falters as Fed Signals More Hikes (Bloomberg.com, первоисточник или информагентство)\n- Bitcoin’s Rebound to $50,000 Falters as Fed Signals More Hikes (Bloomberg.com, первоисточник или информагентство)",
+   "allowed": [
+    8,
+    10,
+    41,
+    2027,
+    48.5,
+    48.5,
+    50,
+    50,
+    50
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 101
   }
  },
  "queue": [],
@@ -5080,22 +5235,6 @@
  "lastPlanDate": "2026-12-10",
  "newsUsed": [
   {
-   "key": "binance+bitcoin+blackrock+coinbase+etf+ethereum+fed+hack+liquidations+quant-network+record+ripple+telegram+trump",
-   "tokens": [
-    "bitcoin",
-    "defies",
-    "wall",
-    "street",
-    "sell",
-    "markets",
-    "brace",
-    "december",
-    "rate",
-    "hike"
-   ],
-   "at": "2026-12-08T08:31:13.336Z"
-  },
-  {
    "key": "kucoin-shares+regulation",
    "tokens": [
     "policy",
@@ -5139,14 +5278,28 @@
     "exist"
    ],
    "at": "2026-12-09T13:31:22.547Z"
+  },
+  {
+   "key": "bitcoin+blackrock+etf+ethereum+fed+hack+quant-network+regulation+sec+trump",
+   "tokens": [
+    "stocks",
+    "fall",
+    "signals",
+    "further",
+    "rate",
+    "hikes",
+    "bitcoin",
+    "cryptocurrency"
+   ],
+   "at": "2026-12-10T08:31:16.126Z"
   }
  ],
  "lastEndings": [
-  "more",
   "share",
   "punch",
   "plain",
-  "vote"
+  "vote",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -5158,7 +5311,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 69,
+ "nextId": 70,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6038,8 +6191,8 @@
     ]
    },
    "gist": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.",
-   "sequels": 1,
-   "lastSequelAt": "2026-12-09T08:31:15.128Z"
+   "sequels": 2,
+   "lastSequelAt": "2026-12-10T08:31:16.126Z"
   },
   "34": {
    "rubric": "news",
@@ -6655,6 +6808,11 @@
    "rubric": "market",
    "at": "2026-12-10T06:01:30.277Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-10T08:31:16.126Z",
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет"
   }
  ],
  "plan": {
