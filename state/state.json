@@ -36,7 +36,8 @@
   "2026-12-09:flex2": "done",
   "2026-12-09:heatmap": "done",
   "2026-12-10:market": "done",
-  "2026-12-10:news": "done"
+  "2026-12-10:news": "done",
+  "2026-12-10:flex1": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4988,6 +4989,37 @@
     "fixed": []
    },
    "ownerMessageId": 101
+  },
+  "72": {
+   "id": "72",
+   "rubric": "quiz",
+   "kind": "quiz",
+   "job": {
+    "rubric": "quiz"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?",
+   "status": "pending",
+   "createdAt": "2026-12-10T11:04:12.059Z",
+   "poll": {
+    "kind": "dominance",
+    "question": "Какая доля всего крипторынка сейчас приходится на один биткоин?",
+    "options": [
+     "Около 55%",
+     "Около 30%",
+     "Около 70%",
+     "Около 40%"
+    ],
+    "correct": 0,
+    "explanation": "Сейчас 55,3%. Остальное делят эфир, стейблкоины и тысячи альткоинов."
+   },
+   "pollMeta": null,
+   "ownerMessageId": 103
   }
  },
  "queue": [],
@@ -5122,7 +5154,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 72,
+ "nextId": 73,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6654,6 +6686,11 @@
    "rubric": "alert",
    "at": "2026-12-10T08:56:36.739Z",
    "title": "Молния: Эфир (ETH) −1,9% за 4 часа"
+  },
+  {
+   "rubric": "quiz",
+   "at": "2026-12-10T11:04:12.059Z",
+   "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?"
   }
  ],
  "plan": {
