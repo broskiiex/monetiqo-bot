@@ -4639,7 +4639,7 @@
  },
  "recentMovers": [],
  "alerts": {
-  "bitcoin": "2026-12-09T13:06:31.693Z",
+  "bitcoin": "2026-12-11T16:01:31.599Z",
   "ethereum": "2026-12-10T08:56:36.739Z",
   "dogecoin": "2026-12-04T23:20:57.528Z",
   "bitcoin-cash": "2026-12-04T23:36:47.406Z",
@@ -4657,9 +4657,10 @@
   "2026-12-06:alert": 1,
   "2026-12-07:move": 2,
   "2026-12-09:move": 2,
-  "2026-12-10:move": 1
+  "2026-12-10:move": 1,
+  "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-11T15:46:32.941Z",
+ "lastAlertCheck": "2026-12-11T16:01:31.599Z",
  "lastPlanDate": "2026-12-11",
  "newsUsed": [
   {
@@ -4724,11 +4725,11 @@
   }
  ],
  "lastEndings": [
-  "punch",
   "more",
   "punch",
   "plain",
-  "more"
+  "more",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4740,7 +4741,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 80,
+ "nextId": 81,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6035,6 +6036,31 @@
     ]
    },
    "gist": "По данным The Block, Ledger признала уязвимость старых версий приложения и призвала пользователей Taproot перевести средства. Биткоин снизился на 3,1% за 24 часа до 46 722 $. Если тема интересна, поставьте 🔥 — разберём детальнее уязвимость адресов Taproot."
+  },
+  "46": {
+   "rubric": "alert",
+   "kind": "post",
+   "title": "+2,1% за последний час: курс биткоина вырос до 46 703 $",
+   "hookType": "number",
+   "ending": "vote",
+   "at": "2026-12-11T16:01:31.599Z",
+   "hour": 18,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46703,
+   "memory": {
+    "kind": "coin",
+    "key": "bitcoin",
+    "tokens": [
+     "bitcoin"
+    ],
+    "entities": [
+     "bitcoin"
+    ]
+   },
+   "gist": "Курс биткоина составляет 46 703 $, показав +2,1% за последний час при суточном диапазоне 46 267–47 867 $. За 24 часа монета теряет 1,1%, а 14 из 19 активов топ-20 упали. 📐 По графику: RSI(14) на дневном равен 30, что указывает на перепроданность. Если уровень 45 000 $ удержится, возможен отскок к 56 591–61 304 $; пробой ведет к 41 334 $. 👍 — жду отскока вв"
   }
  },
  "polls": {
@@ -6406,6 +6432,11 @@
    "rubric": "news",
    "at": "2026-12-11T13:31:18.525Z",
    "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today"
+  },
+  {
+   "rubric": "alert",
+   "at": "2026-12-11T16:01:31.599Z",
+   "title": "Молния: Биткоин (BTC) +2,1% за последний час"
   }
  ],
  "plan": {
@@ -6567,9 +6598,9 @@
  "moves": {
   "bitcoin": {
    "id": "bitcoin",
-   "at": "2026-12-09T13:06:31.693Z",
-   "price": 49709,
-   "change": 2.1536
+   "at": "2026-12-11T16:01:31.599Z",
+   "price": 46703,
+   "change": 2.1104
   },
   "ethereum": {
    "id": "ethereum",
@@ -6642,10 +6673,10 @@
   "news": 1,
   "heatmap": 0,
   "board": 1,
-  "alert": 1,
+  "alert": 2,
   "ta": 0,
   "number": 0
  },
  "lastOnchainAt": "2026-12-06T18:46:01.973Z",
- "lastTaAt": "2026-12-11T06:01:28.441Z"
+ "lastTaAt": "2026-12-11T16:01:31.599Z"
 }
