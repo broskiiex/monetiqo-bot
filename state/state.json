@@ -2848,7 +2848,7 @@
    ],
    "replyTo": null,
    "title": "Молния: Эфир (ETH) +1,8% за 4 часа",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-09T19:06:53.955Z",
    "cardSpec": {
     "type": "alert",
