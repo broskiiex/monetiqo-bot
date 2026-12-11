@@ -41,7 +41,8 @@
   "2026-12-10:news2": "done",
   "2026-12-10:flex2": "done",
   "2026-12-10:heatmap": "done",
-  "2026-12-11:market": "done"
+  "2026-12-11:market": "done",
+  "2026-12-11:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -56,159 +57,6 @@
   "2026-12-10:flex1": 1
  },
  "drafts": {
-  "45": {
-   "id": "45",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "15"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 48278
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+coinbase+etf+fed+quant-network+strategy+tron+trump",
-    "tokens": [
-     "cloudflare",
-     "speeds",
-     "quantum",
-     "deadline",
-     "saylor",
-     "bitcoin",
-     "upgrade",
-     "threat",
-     "expose",
-     "hidden",
-     "weakness",
-     "blackrock",
-     "billion",
-     "etfs",
-     "lose",
-     "rebound",
-     "lasts",
-     "outlook",
-     "outflows",
-     "yields",
-     "support",
-     "purpose",
-     "currency",
-     "hedged",
-     "units",
-     "btcc",
-     "seasonal",
-     "returns",
-     "chart",
-     "wipe",
-     "gains",
-     "since",
-     "launch",
-     "rebounds",
-     "fears",
-     "ease",
-     "ahead",
-     "fomc",
-     "forecast",
-     "security",
-     "risks",
-     "threaten",
-     "recovery",
-     "rallies",
-     "companies",
-     "seek",
-     "encryption",
-     "developers",
-     "target",
-     "january",
-     "2027",
-     "safe",
-     "signature",
-     "proposals",
-     "central",
-     "bank",
-     "week",
-     "hike",
-     "looms",
-     "sinks"
-    ],
-    "entities": [
-     "bitcoin",
-     "quant-network",
-     "flare-networks",
-     "strategy",
-     "etf",
-     "blackrock",
-     "hack",
-     "coinbase",
-     "fed",
-     "tron",
-     "trump"
-    ]
-   },
-   "sources": [
-    {
-     "name": "WSJ",
-     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUDc5S085WEx3ZkpGMDFuT2plLWNMZDFsVFVFb29GLThOdVdBc3RxQmYzQlhTUzNfa3RBdWl3SVo5THMyaXdTWVpCQmxSSnYySVlPOTJocU1JaVo1NmYwU0tfb1Vwc2xxRUhuS0JaUndNbU5MUW1TRk43NFgwZXdhVHNwbHhlTVVxX2EwckZ4YkR5bUV4dzhWSzM1WkFwWVdka0hoWXRTX3dyMkpJ?oc=5",
-     "tier": 1
-    },
-    {
-     "name": "Bloomberg.com",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOR0lBTjc4MWpWa2hsUy1yMkFubHNadWxmNDZfLVc1aTNscEtMeng3ZEcwYUdTNGVNRDhSaE96aTJJckk2dFhDQnlUb0RsMk0zeVl0WTZIUVRBTkQxMHdMOG9ZYzUtazlHazlEcG80eDZVenJkTk5mOXVsaFBaaFJBaF9SNFBLbXVRa1JhVkZ3Z2RmZ2F6VDk3cWhNTXF3cXlfTnNOckhONHA1dW1RTzdzYmNxUQ?oc=5",
-     "tier": 1
-    },
-    {
-     "name": "CNBC",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0wYjZ1d1FtZzg4UGtMb1VUT2dNVERQM0QyeE1JMUlFdW5CY3VBZjBONkg0LVpudHNXN21zTDlROTJmZ0h0TmF2akhBVXp2MHdEY0ZCanY3RzBSN1plUXJxbkFGRXFQcGoyUzFvRHFDX21RVFIwTkHSAXtBVV95cUxPSVhyeFNKZUZ5a19Fbm90RWFkTS1CT04zcDBvTjh5YzZYZmdNNF81MHRnLWlic1M5NHpHVDdyV2JGRHJWSC1BOVFVYlpPQ1FuN0thaXVmSUhnX2ZvQkp2bGhfUDZ4MWtVOFZhbXJjXzRXeGpFLVhIdlQ3OWs?oc=5",
-     "tier": 1
-    }
-   ],
-   "newsAt": 1796631025000,
-   "pct": [
-    [
-     1990,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 15,
-   "title": "Продолжение: 19,9% смыло за сутки на фоне оттоков из фондов",
-   "status": "expired",
-   "createdAt": "2026-12-07T08:31:30.782Z",
-   "hooks": [
-    "Ослабление страхов перед квантовыми угрозами вернуло рост биткоину",
-    "На фоне оттоков из фондов биткоин перешел к восстановлению"
-   ],
-   "hookTypes": [
-    "cause",
-    "context"
-   ],
-   "hookIdx": 0,
-   "body": "После сообщений об оттоке капитала ситуация изменилась. По данным FXStreet, биткоин начал восстанавливаться на фоне ослабления страхов перед квантовыми угрозами в преддверии заседания Федеральной резервной системы США.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— 99,6% биткоинов можно защитить от квантовых компьютеров за 64 дня\n— 10,8% выжал эфир за 24 часа\n— 1,8 млрд долларов вывели из биткоин-ETF за неделю\n— Защиту биткоина от квантовых атак представили разработчики\n— Инвесторы выкупают биткоин после падения\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"5 декабря в 15:31\",\n    \"заголовок\": \"19,9% смыло за сутки на фоне оттоков из фондов\",\n    \"что мы тогда писали\": \"Фонды на биткоин потеряли 1,8 миллиарда долларов за сутки, а отскок у гиганта BlackRock не продержался дольше одного дня, пишет Crypto News. На фоне такого бегства крупного капитала в медиа снова всплыли старые страхи: CryptoSlate уже рассуждает об уязвимости ETF на 38 миллиардов долларов перед квантовыми компьютерами, пока Cloudflare сдвигает сроки по защит\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin rebounds as quantum fears ease ahead of FOMC (FXStreet, пересказ)\n- Bitcoin price forecast: AI security risks, ETF outflows and Fed threaten recovery (www.equiti.com, пересказ)\n- Bitcoin Rallies as AI Companies Seek to Ease Encryption Fears (WSJ, первоисточник или информагентство)\n- Bitcoin developers target January 2027 for quantum-safe signature proposals (Crypto News, пересказ)\n- Central Bank Week – Fed Hike Looms as Bitcoin Sinks Below US$50K (FXEmpire, пересказ)",
-   "allowed": [
-    5,
-    15,
-    31,
-    19.9,
-    1.8,
-    38,
-    2027,
-    50
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 74
-  },
   "47": {
    "id": "47",
    "rubric": "idea",
@@ -4689,6 +4537,159 @@
     "fixed": []
    },
    "ownerMessageId": 109
+  },
+  "77": {
+   "id": "77",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "33"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 46554
+   },
+   "memory": {
+    "kind": "news",
+    "key": "binance+bitcoin+blackrock+coinbase+etf+ethereum+fed+hack+just+quant-network+record+regulation+ripple+solana+strategy+trump",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "below",
+     "sends",
+     "risk"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "WSJ",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNTlVVTRNTE5hMVlROW50RDBpU0FPaS01SHVGREdFalF3U21vLXZ6US1pMFpQQ3hTYktudjFHVEdQNEx3ZTFFY1pxZkhKeDdxWlBVbjBUdWJWdjRLUGlORUQxMmxKMFlMTHJ2dXVUYnlWMkRmU0gzUlJIXzN3UjlhdnhDTnF4MjBTV2djRW9COUloRHJuZWw3d0RXQ0VjcF8tSmJlbVhTdWhrTDd3a09XMFF3?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHhNMHI5ZVBXbGhPN1dISURHNHU5QWIwMFJra1RUeGZaUi04VHFvWlBUdmMxUUJ5RkdaQ2RXY3czcEZHUmh5eUxaSm5NTGpDMU5qZjlKQlJTR0VWZFViWW9QWVRUbFVUSUg5OGdJLWZOSkZoeVFRU0xEbzRnWE5QcDd3aDF3XzFmcG1YMm4zOXJ4cEY1dVd6T0s4NGpxTUpUVHAtSmdzZUxzQ19KSzZaUGhB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "CNBC",
+     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQeGRtSUJ2YW0xZEpGZVV2aGxlUl9Vb040S2dKNHhVbjZGWTRZeDFUbmNiQjg1djl5UzhEdERNZHA5RjF3d2UtOW1FaGZ5RDcyRk5kVjdreDhzYS1mUC1UVjBMdi1peTkyR0N4MGNlYjNOa2xNRThma2QyZDljSndPUtIBhgFBVV95cUxNeEE4VkVsVnlrVUc1cXJOdVhDdWk4SDFiSXJ4b0kwTTBsMlh5X0s2Mzg1S2tlNmtWY2Y5N3c2NlZwOVBvN1QxT1c0Z0V2cmpRa3c0MDF1SXdJRWdhMkpLa2VlYm9MZkdSZldLSTczcUlYOFh5eUtuLVg5WU5MNGlCOGxRTERJdw?oc=5",
+     "tier": 1
+    }
+   ],
+   "newsAt": 1796976960000,
+   "pct": [],
+   "replyTo": 33,
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет",
+   "status": "pending",
+   "createdAt": "2026-12-11T08:31:31.028Z",
+   "hooks": [
+    "2027 год: трейдеры следили за прогнозами ФРС перед сдвигом рынка",
+    "ФРС изменила тренд и вызвала спад рисковых активов вслед за рынком",
+    "Биткоин утратил импульс после решения ФРС по процентной ставке"
+   ],
+   "hookTypes": [
+    "number",
+    "who",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "Ранее биткоин удерживал позиции во время распродаж на Уолл-стрит, но динамика рынка изменилась. По информации WSJ, решение ФРС по ставке спровоцировало снижение рисковых активов.\n\nПо данным FXStreet, инфляция укрепила курс регулятора на ужесточение политики.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— События недели перед халвингом биткоина через 490 дней\n— Ожидание решения ФРС подтолкнуло биткоин к росту за сутки\n— Биткоин поднялся на 2,4% за 24 часа\n— Падение токенов топ-20 опустило эфир ниже 1500 $\n— Биткоин снизился на 2,6% за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"8 декабря в 10:41\",\n    \"заголовок\": \"Фондовые рынки распродают активы, но биткоин растет\",\n    \"что мы тогда писали\": \"Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin Below $47,000 as Fed Rate Hike Sends Risk Assets Tumbling (WSJ, первоисточник или информагентство)\n- Bitcoin Below $47,000 as Fed Rate Hike Sends Risk Assets Tumbling (WSJ, первоисточник или информагентство)\n- Bitcoin Slides to $46,400 as Trump Blames Fed Rate Hike for Market Selloff (PrimeXBT, пересказ)\n- Bitcoin Slides to $46,400 as Trump Blames Fed Rate Hike for Market Selloff (PrimeXBT, пересказ)\n- Bitcoin loses momentum as inflation reinforces Fed tightening (FXStreet, пересказ)",
+   "allowed": [
+    8,
+    10,
+    41,
+    2027,
+    47,
+    47,
+    46.4,
+    46.4
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 112
   }
  },
  "queue": [],
@@ -4745,23 +4746,9 @@
   "2026-12-09:move": 2,
   "2026-12-10:move": 1
  },
- "lastAlertCheck": "2026-12-11T08:16:34.678Z",
+ "lastAlertCheck": "2026-12-11T08:31:31.028Z",
  "lastPlanDate": "2026-12-11",
  "newsUsed": [
-  {
-   "key": "bitcoin+bittorrent+blackrock+coinbase+etf+fed+quant-network+sec+strategy+trump",
-   "tokens": [
-    "bitcoin",
-    "forecast",
-    "consolidates",
-    "inflows",
-    "return",
-    "ahead",
-    "fomc",
-    "decision"
-   ],
-   "at": "2026-12-09T08:31:15.128Z"
-  },
   {
    "key": "bitcoin+blackrock+etf+hack+quant-network+regulation",
    "tokens": [
@@ -4805,14 +4792,28 @@
     "биткоин"
    ],
    "at": "2026-12-10T13:31:23.783Z"
+  },
+  {
+   "key": "binance+bitcoin+blackrock+coinbase+etf+ethereum+fed+hack+just+quant-network+record+regulation+ripple+solana+strategy+trump",
+   "tokens": [
+    "bitcoin",
+    "below",
+    "rate",
+    "hike",
+    "sends",
+    "risk",
+    "assets",
+    "tumbling"
+   ],
+   "at": "2026-12-11T08:31:31.028Z"
   }
  ],
  "lastEndings": [
-  "punch",
   "plain",
   "vote",
   "punch",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -4824,7 +4825,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 77,
+ "nextId": 78,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5704,8 +5705,8 @@
     ]
    },
    "gist": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит. Как сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.",
-   "sequels": 2,
-   "lastSequelAt": "2026-12-10T08:31:16.126Z"
+   "sequels": 3,
+   "lastSequelAt": "2026-12-11T08:31:31.028Z"
   },
   "34": {
    "rubric": "news",
@@ -6423,6 +6424,11 @@
    "rubric": "market",
    "at": "2026-12-11T06:01:28.441Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-11T08:31:31.028Z",
+   "title": "Продолжение: Фондовые рынки распродают активы, но биткоин растет"
   }
  ],
  "plan": {
