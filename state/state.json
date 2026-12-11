@@ -43,7 +43,8 @@
   "2026-12-10:heatmap": "done",
   "2026-12-11:market": "done",
   "2026-12-11:news": "done",
-  "2026-12-11:flex1": "done"
+  "2026-12-11:flex1": "done",
+  "2026-12-11:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4776,7 +4777,7 @@
   "2026-12-09:move": 2,
   "2026-12-10:move": 1
  },
- "lastAlertCheck": "2026-12-11T13:16:46.202Z",
+ "lastAlertCheck": "2026-12-11T13:31:18.525Z",
  "lastPlanDate": "2026-12-11",
  "newsUsed": [
   {
@@ -4836,14 +4837,33 @@
     "tumbling"
    ],
    "at": "2026-12-11T08:31:31.028Z"
+  },
+  {
+   "key": "bitcoin+hack+monero",
+   "tokens": [
+    "ledger",
+    "confirms",
+    "flaw",
+    "older",
+    "bitcoin",
+    "versions",
+    "urges",
+    "affected",
+    "taproot",
+    "users",
+    "move",
+    "funds",
+    "today"
+   ],
+   "at": "2026-12-11T13:31:18.525Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "punch",
   "more",
   "punch",
-  "plain"
+  "plain",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4855,7 +4875,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 79,
+ "nextId": 80,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6099,6 +6119,57 @@
     ]
    },
    "gist": "Специалисты исследовательского подразделения Google сообщили о возможности взлома защиты Биткоина за 21 секунду, передают Incrypted и Bits.media. Курс биткоина зафиксирован на отметке 48 484 $ на фоне снижения на 2,6% за 24 часа."
+  },
+  "45": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Уязвимость в приложении Ledger вынуждает переводить биткоины",
+   "hookType": "cause",
+   "ending": "more",
+   "at": "2026-12-11T13:31:18.525Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46722,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+hack+monero",
+    "tokens": [
+     "ledger",
+     "confirms",
+     "flaw",
+     "older",
+     "bitcoin",
+     "versions",
+     "urges",
+     "affected",
+     "taproot",
+     "users",
+     "move",
+     "funds",
+     "today",
+     "patched",
+     "november",
+     "хакеры",
+     "взломали",
+     "nestle",
+     "потребовали",
+     "биткоине",
+     "monero",
+     "warned",
+     "wallets",
+     "reports",
+     "stolen"
+    ],
+    "entities": [
+     "bitcoin",
+     "hack",
+     "monero"
+    ]
+   },
+   "gist": "По данным The Block, Ledger признала уязвимость старых версий приложения и призвала пользователей Taproot перевести средства. Биткоин снизился на 3,1% за 24 часа до 46 722 $. Если тема интересна, поставьте 🔥 — разберём детальнее уязвимость адресов Taproot."
   }
  },
  "polls": {
@@ -6465,6 +6536,11 @@
    "rubric": "result",
    "at": "2026-12-11T11:01:32.534Z",
    "title": "Итоги прогноза по биткоину"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-11T13:31:18.525Z",
+   "title": "Ledger confirms flaw in older Bitcoin app versions, urges affected Taproot users to move funds today"
   }
  ],
  "plan": {
@@ -6698,7 +6774,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 1,
   "alert": 1,
