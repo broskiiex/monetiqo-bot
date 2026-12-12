@@ -47,7 +47,8 @@
   "2026-12-11:news2": "done",
   "2026-12-11:flex2": "done",
   "2026-12-11:heatmap": "done",
-  "2026-12-12:market": "done"
+  "2026-12-12:market": "done",
+  "2026-12-12:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -62,163 +63,6 @@
   "2026-12-10:flex1": 1
  },
  "drafts": {
-  "54": {
-   "id": "54",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "15"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 47441
-   },
-   "memory": {
-    "kind": "news",
-    "key": "binance+bitcoin+blackrock+coinbase+etf+ethereum+fed+hack+liquidations+quant-network+record+ripple+telegram+trump",
-    "tokens": [
-     "cloudflare",
-     "speeds",
-     "quantum",
-     "deadline",
-     "saylor",
-     "bitcoin",
-     "upgrade",
-     "threat",
-     "expose",
-     "hidden",
-     "weakness",
-     "blackrock",
-     "billion",
-     "etfs",
-     "lose",
-     "rebound",
-     "lasts",
-     "outlook",
-     "outflows",
-     "yields",
-     "support",
-     "purpose",
-     "currency",
-     "hedged",
-     "units",
-     "btcc",
-     "seasonal",
-     "returns",
-     "chart",
-     "wipe",
-     "gains",
-     "since",
-     "launch",
-     "defies",
-     "wall",
-     "street",
-     "sell",
-     "markets",
-     "brace",
-     "december",
-     "rate",
-     "hike",
-     "trump",
-     "calls",
-     "traders",
-     "remain",
-     "edge",
-     "rout",
-     "stalls",
-     "encryption",
-     "upgrades",
-     "focus",
-     "priced",
-     "projections",
-     "2027",
-     "real",
-     "test"
-    ],
-    "entities": [
-     "bitcoin",
-     "quant-network",
-     "flare-networks",
-     "strategy",
-     "etf",
-     "blackrock",
-     "hack",
-     "coinbase",
-     "fed",
-     "trump",
-     "binance",
-     "record",
-     "ripple",
-     "ethereum",
-     "liquidations",
-     "telegram"
-    ]
-   },
-   "sources": [
-    {
-     "name": "Bloomberg.com",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNbkJBaHJoZzlaTW5aSFRTMkpQaThNTDFSWEstMl9yYlQ5SUpkRktxSldmRnBwYlczUVVRU1pmdnFFc05SVGdPc3k0dDlHb29YakxJaWxxbnYtNF9LcWVFaHpvSmR2SnU4S0RCeG9TdlNvcmxfX0R0c3A4Vkc0Q25KRjNnd3lLZWwzNFFhOFFyUENseDdJSU1UUlc2UQ?oc=5",
-     "tier": 1
-    },
-    {
-     "name": "WSJ",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUHRrLXR5M1pYVG1FNkFKZ3VZMmFzU2tzLUV5cjI1UkhQREd4Sldfd0VTbDhFTnFWTFdhenBIQ255YlNPQWd3c1RNaFExV1JHRHpEUVVjTTJhRWVYWUFzOUVaVm5vbkJwVzItVDJ6R2xpMmV4WnpiWDlZaU5HV2RvZWZrdXZBalJEZ3Zqa19rQ19XQTNDMkVXZnBreGpyMDhRaVE?oc=5",
-     "tier": 1
-    },
-    {
-     "name": "CoinDesk",
-     "url": "https://www.coindesk.com/markets/2026/12/08/fed-s-december-rate-hike-is-priced-in-projections-for-2027-are-the-real-test",
-     "tier": 2
-    }
-   ],
-   "newsAt": 1796718120000,
-   "pct": [
-    [
-     1990,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 15,
-   "title": "Продолжение: 19,9% смыло за сутки на фоне оттоков из фондов",
-   "status": "published",
-   "createdAt": "2026-12-08T08:31:13.336Z",
-   "hooks": [
-    "Фондовые рынки распродают активы, но биткоин растет",
-    "Оттоки из фондов сменились подготовкой к заседанию ФРС",
-    "Биткоин удерживает позиции на фоне ожиданий ставки ФРС"
-   ],
-   "hookTypes": [
-    "who",
-    "cause",
-    "fact"
-   ],
-   "hookIdx": 0,
-   "body": "Бегство капитала из фондов сменилось новым этапом. По данным Investing.com, биткоин держится на прежних уровнях, несмотря на распродажи на Уолл-стрит.\n\nКак сообщает CoinDesk, участники рынка заложили декабрьское повышение ставки ФРС. Трейдеры следят за прогнозами на 2027 год.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— 2,5% за 4 часа: эфир вырос до 1 506 долларов\n— -1,9% за 4 часа: эфир опустился до 1 460 долларов\n— Биткоин восстановился на фоне спада индексов\n— Биткоин поднялся на 3,1% за сутки\n— -0,5% за сутки: биткоин удерживает 47 536 долларов\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"5 декабря в 15:31\",\n    \"заголовок\": \"19,9% смыло за сутки на фоне оттоков из фондов\",\n    \"что мы тогда писали\": \"Фонды на биткоин потеряли 1,8 миллиарда долларов за сутки, а отскок у гиганта BlackRock не продержался дольше одного дня, пишет Crypto News. На фоне такого бегства крупного капитала в медиа снова всплыли старые страхи: CryptoSlate уже рассуждает об уязвимости ETF на 38 миллиардов долларов перед квантовыми компьютерами, пока Cloudflare сдвигает сроки по защит\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin Defies Wall Street Sell-Off as Markets Brace for December Fed Rate Hike (CryptoPotato, пересказ)\n- Bitcoin: Trump Calls for a Rate Cut as Traders Bet on a Hike (Cointribune, пересказ)\n- Bitcoin Traders Remain on Edge After Rout (Bloomberg.com, первоисточник или информагентство)\n- Bitcoin rebound stalls at $47k with encryption upgrades, Fed in focus (Investing.com, пересказ)\n- Fed's December rate hike is priced in. Projections for 2027 are the real test (CoinDesk, профильное издание) — With a December rate increase fully priced into futures markets, digital-asset desks and Wall Street are turning their focus to Chair Kevin Warsh’s press conference and the Summary of Economic Projections for signals on how far monetary tightening will go.",
-   "allowed": [
-    5,
-    15,
-    31,
-    19.9,
-    1.8,
-    38,
-    47,
-    2027
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 84
-  },
   "55": {
    "id": "55",
    "rubric": "plain",
@@ -4576,6 +4420,161 @@
     "fixed": []
    },
    "ownerMessageId": 119
+  },
+  "84": {
+   "id": "84",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "36"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 47504
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+ethereum+ripple+sec",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "forecast",
+     "consolidates",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNYXBrMWJMNkdoOWttUU1YWGZERlR4eUVvbTVHTDlmV0RPQ2s0RE9DZWM5WVJXNmNpV0ZGUGxuN2NzT0NQNlF6VG1TNmZNWkQ5N3BEbWZIR0daSEhwWUphU2lCRjF0UzhqWXd4Vkp4TkRXX28xcE1ncUYzWEIzMXlwN3k1U3laXzVr?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/news/markets/2026-12-11-goldman-sachs-drops-plans-bitcoin-premium-income-etf-after-neos-acquisition-454762",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/goldman-sachs-withdraws-bitcoin-income-etf-after-acquisitions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1797063983000,
+   "pct": [],
+   "replyTo": 36,
+   "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток",
+   "status": "pending",
+   "createdAt": "2026-12-12T08:31:20.250Z",
+   "hooks": [
+    "632M $ притока в ETF сменились отказом Goldman Sachs от фонда",
+    "Goldman Sachs отменил запуск собственного биткоин-ETF",
+    "Отказ Goldman Sachs от биткоин-ETF изменил институциональный фон"
+   ],
+   "hookTypes": [
+    "number",
+    "fact",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "Ситуация вокруг институциональных фондов изменилась: после недавнего притока 632M $ за два дня банк Goldman Sachs полностью отказался от запуска собственного биткоин-ETF до его официального старта, сообщает CoinDesk.\n\nЕсли тема интересна, поставьте 🔥 — разберём подробнее причины решения банка.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Падение токенов топ-20 опустило эфир ниже 1500 $\n— Биткоин снизился на 2,6% за сутки\n— Уязвимость в приложении Ledger вынуждает переводить биткоины\n— +2,1% за последний час: курс биткоина вырос до 46 703 $\n— Крипторынок потерял 1,6% капитализации вопреки росту биткоина\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"9 декабря в 10:33\",\n    \"заголовок\": \"632M $ за два дня: спотовые биткоин-ETF возобновили приток\",\n    \"что мы тогда писали\": \"После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Scaramucci Says Bitcoin and Ethereum Could Beat Traditional Finance on Security - Apple (NASDAQ:AAPL) (Benzinga, пересказ)\n- Can You Lose Money in a 3x Bitcoin or Ethereum ETF Even if Crypto Recovers? (24/7 Wall St., пересказ)\n- Goldman Sachs scraps its Bitcoin ETF before launch | CoinDesk Videos (CoinDesk, профильное издание)\n- Simplify Exchange Traded Funds Simplify US Equity PLUS Bitcoin Strategy ETF (SPBC) ETF Price and Holdings (Business Insider, пересказ)\n- Goldman Sachs scraps its Bitcoin ETF before launch (Yahoo Finance, пересказ)",
+   "allowed": [
+    9,
+    10,
+    33,
+    632,
+    632,
+    7.8,
+    47.5,
+    3,
+    24,
+    7
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 120
   }
  },
  "queue": [],
@@ -4633,23 +4632,9 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-12T08:16:35.678Z",
+ "lastAlertCheck": "2026-12-12T08:31:20.250Z",
  "lastPlanDate": "2026-12-12",
  "newsUsed": [
-  {
-   "key": "bitcoin+blackrock+etf+ethereum+fed+hack+quant-network+regulation+sec+trump",
-   "tokens": [
-    "stocks",
-    "fall",
-    "signals",
-    "further",
-    "rate",
-    "hikes",
-    "bitcoin",
-    "cryptocurrency"
-   ],
-   "at": "2026-12-10T08:31:16.126Z"
-  },
   {
    "key": "bitcoin+flare-networks+hack",
    "tokens": [
@@ -4695,14 +4680,30 @@
     "today"
    ],
    "at": "2026-12-11T13:31:18.525Z"
+  },
+  {
+   "key": "bitcoin+etf+ethereum+ripple+sec",
+   "tokens": [
+    "scaramucci",
+    "bitcoin",
+    "ethereum",
+    "beat",
+    "traditional",
+    "finance",
+    "security",
+    "apple",
+    "nasdaq",
+    "aapl"
+   ],
+   "at": "2026-12-12T08:31:20.250Z"
   }
  ],
  "lastEndings": [
-  "more",
   "vote",
   "plain",
   "punch",
-  "vote"
+  "vote",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4714,7 +4715,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 84,
+ "nextId": 85,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5756,7 +5757,9 @@
      "telegram"
     ]
    },
-   "gist": "После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк"
+   "gist": "После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-12T08:31:20.250Z"
   },
   "37": {
    "rubric": "plain",
@@ -6437,6 +6440,11 @@
    "rubric": "market",
    "at": "2026-12-12T06:01:21.407Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-12T08:31:20.250Z",
+   "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток"
   }
  ],
  "plan": {
