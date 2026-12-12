@@ -48,7 +48,8 @@
   "2026-12-11:flex2": "done",
   "2026-12-11:heatmap": "done",
   "2026-12-12:market": "done",
-  "2026-12-12:news": "done"
+  "2026-12-12:news": "done",
+  "2026-12-12:poll": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4575,6 +4576,47 @@
     "fixed": []
    },
    "ownerMessageId": 120
+  },
+  "85": {
+   "id": "85",
+   "rubric": "poll",
+   "kind": "poll",
+   "job": {
+    "rubric": "poll"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Опрос: где будет биткоин",
+   "status": "pending",
+   "createdAt": "2026-12-12T09:01:23.918Z",
+   "poll": {
+    "question": "Где будет биткоин в воскресенье, 20 декабря? Сейчас 47 538 $",
+    "options": [
+     "Ниже 45 000 $",
+     "От 45 000 до 50 000 $",
+     "Выше 50 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ]
+   },
+   "pollMeta": {
+    "kind": "predict",
+    "question": "Где будет биткоин в воскресенье, 20 декабря? Сейчас 47 538 $",
+    "options": [
+     "Ниже 45 000 $",
+     "От 45 000 до 50 000 $",
+     "Выше 50 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ],
+    "lo": 45000,
+    "hi": 50000,
+    "price": 47538,
+    "resolveDate": "2026-12-20"
+   },
+   "ownerMessageId": 121
   }
  },
  "queue": [],
@@ -4632,7 +4674,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-12T08:46:43.290Z",
+ "lastAlertCheck": "2026-12-12T09:01:23.918Z",
  "lastPlanDate": "2026-12-12",
  "newsUsed": [
   {
@@ -4715,7 +4757,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 85,
+ "nextId": 86,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6445,6 +6487,11 @@
    "rubric": "sequel",
    "at": "2026-12-12T08:31:20.250Z",
    "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток"
+  },
+  {
+   "rubric": "poll",
+   "at": "2026-12-12T09:01:23.918Z",
+   "title": "Опрос: где будет биткоин"
   }
  ],
  "plan": {
