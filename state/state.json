@@ -50,7 +50,8 @@
   "2026-12-12:market": "done",
   "2026-12-12:news": "done",
   "2026-12-12:poll": "done",
-  "2026-12-12:flex1": "done"
+  "2026-12-12:flex1": "done",
+  "2026-12-12:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4644,7 +4645,8 @@
    "0442af5a-5447-4097-8115-7388ea867e52",
    "d9ca9bc7-9f2b-4524-9d55-e5f09730da1e",
    "59a4592c-6981-4e21-abcb-2c1e9d4ba536",
-   "6c11b66a-8bd7-47d2-8bf8-bd67bb5af75e"
+   "6c11b66a-8bd7-47d2-8bf8-bd67bb5af75e",
+   "f096166b-6fb1-45ec-a387-676015b599c0"
   ],
   "asset": [
    {
@@ -4676,7 +4678,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-12T13:16:36.443Z",
+ "lastAlertCheck": "2026-12-12T13:31:14.656Z",
  "lastPlanDate": "2026-12-12",
  "newsUsed": [
   {
@@ -4740,14 +4742,28 @@
     "aapl"
    ],
    "at": "2026-12-12T08:31:20.250Z"
+  },
+  {
+   "key": "bitcoin+strategy",
+   "tokens": [
+    "bitcoin",
+    "drop",
+    "bull",
+    "case",
+    "changed",
+    "strategy",
+    "stock",
+    "mstr"
+   ],
+   "at": "2026-12-12T13:31:14.656Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "vote",
   "more",
-  "share"
+  "share",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4759,7 +4775,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 87,
+ "nextId": 88,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6117,6 +6133,42 @@
    "reactions": 0,
    "votes": 0,
    "gist": "На адрес поступают неизвестные токены, после чего отправитель заявляет об ошибке и просит вернуть перевод через сторонний сайт. Маркер обмана в том, что контракт фейковых монет требует одобрить доступ ко всем активам кошелька при любой транзакции. Взаимодействовать с ними нельзя. Сохраните этот материал и перешлите новичкам в криптовалюте."
+  },
+  "50": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "+2,3% за 24 часа: курс биткоина достиг 47 847 $",
+   "hookType": "number",
+   "ending": "vote",
+   "at": "2026-12-12T13:31:14.656Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 47847,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+strategy",
+    "tokens": [
+     "bitcoin",
+     "drop",
+     "bull",
+     "case",
+     "changed",
+     "strategy",
+     "stock",
+     "mstr",
+     "scaramucci",
+     "range",
+     "report"
+    ],
+    "entities": [
+     "bitcoin",
+     "strategy"
+    ]
+   },
+   "gist": "Издание Cointelegraph сообщило о рисках снижения курса биткоина на фоне обсуждения обновлений сети. Несмотря на эти оценки, за 24 часа актив вырос на 2,3% и торгуется по 47 847 $. 👍 — жду продолжения роста, 👎 — жду коррекции."
   }
  },
  "polls": {
@@ -6539,6 +6591,11 @@
    "rubric": "scam",
    "at": "2026-12-12T11:01:30.437Z",
    "title": "Незнакомец «ошибся» и перевёл тебе крипту, а теперь просит вернуть"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-12T13:31:14.656Z",
+   "title": "Bitcoin Drop Has The Bull Case Changed For Strategy Stock (MSTR)?"
   }
  ],
  "plan": {
@@ -6762,7 +6819,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 0,
   "alert": 2,
