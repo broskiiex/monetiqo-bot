@@ -2994,7 +2994,7 @@
    ],
    "replyTo": null,
    "title": "Рынок за ночь",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-11T06:01:28.441Z",
    "cardSpec": {
     "type": "board",
