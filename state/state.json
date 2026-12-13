@@ -2553,7 +2553,7 @@
    "pct": [],
    "replyTo": 36,
    "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-12T08:31:20.250Z",
    "hooks": [
     "632M $ притока в ETF сменились отказом Goldman Sachs от фонда",
@@ -4067,7 +4067,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-13T20:16:30.453Z",
+ "lastAlertCheck": "2026-12-13T20:32:03.160Z",
  "lastPlanDate": "2026-12-13",
  "newsUsed": [
   {
