@@ -4637,7 +4637,7 @@
   "2026-12-11:move": 1
  },
  "lastAlertCheck": "2026-12-13T05:31:21.736Z",
- "lastPlanDate": "2026-12-12",
+ "lastPlanDate": "2026-12-13",
  "newsUsed": [
   {
    "key": "binance+bitcoin+blackrock+coinbase+etf+ethereum+fed+hack+just+quant-network+record+regulation+ripple+solana+strategy+trump",
@@ -6582,20 +6582,19 @@
   }
  ],
  "plan": {
-  "date": "2026-12-12",
-  "at": "2026-12-12T05:40:57.904Z",
+  "date": "2026-12-13",
+  "at": "2026-12-13T05:41:01.835Z",
   "by": "editor",
   "slots": {
    "flex1": {
     "options": [
      {
-      "rubric": "scam",
-      "title": "Как разводят: Незнакомец «ошибся» и перевёл тебе крипту, а теперь просит вернуть",
-      "why": "в новостях взлом — самое время напомнить, как уводят деньги",
-      "score": 1.62,
+      "rubric": "quiz",
+      "title": "Викторина «Проверь себя»",
+      "why": "выходные — люди охотно играют",
+      "score": 1.125,
       "job": {
-       "rubric": "scam",
-       "topicIdx": 3
+       "rubric": "quiz"
       },
       "must": false
      },
@@ -6611,43 +6610,21 @@
      },
      {
       "rubric": "plain",
-      "title": "Простыми словами: Почему цена биткоина одна на весь мир",
+      "title": "Простыми словами: Как Telegram связан с криптой",
       "why": "вечная тема, которую новички стесняются спросить",
       "score": 0.637,
       "job": {
        "rubric": "plain",
-       "topicIdx": 34
+       "topicIdx": 24
       },
       "must": false
      }
     ],
-    "idx": 0,
-    "why": "На фоне уязвимостей Ledger важно освежить базу безопасности и разобрать частый развод"
+    "idx": 2,
+    "why": "В воскресенье днем отлично зайдет базовая тема простым языком без нагрузки"
    },
    "flex2": {
     "options": [
-     {
-      "rubric": "sequel",
-      "title": "Продолжение: Сравнение квантовой угрозы с падением биткоина на 17,3% за неделю",
-      "why": "по истории, о которой мы писали раньше, появились новости (16 источн.)",
-      "score": 2.08,
-      "job": {
-       "rubric": "sequel",
-       "postMid": "39"
-      },
-      "must": false
-     },
-     {
-      "rubric": "followup",
-      "title": "Что было дальше: Сравнение квантовой угрозы с падением биткоина на 17,3% за неделю",
-      "why": "BTC −4,4% с момента поста",
-      "score": 2.042,
-      "job": {
-       "rubric": "followup",
-       "postMid": 39
-      },
-      "must": false
-     },
      {
       "rubric": "asset",
       "title": "Обзор актива: Эфир",
@@ -6656,6 +6633,17 @@
       "job": {
        "rubric": "asset",
        "coinId": "ethereum"
+      },
+      "must": false
+     },
+     {
+      "rubric": "sequel",
+      "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток",
+      "why": "по истории, о которой мы писали раньше, появились новости (21 источн.)",
+      "score": 1.632,
+      "job": {
+       "rubric": "sequel",
+       "postMid": "36"
       },
       "must": false
      },
@@ -6670,32 +6658,43 @@
       "must": false
      },
      {
-      "rubric": "ifbought",
-      "title": "Если бы купил Hyperliquid год назад",
-      "why": "Hyperliquid (HYPE) за год +102,5%",
-      "score": 1.248,
+      "rubric": "chart",
+      "title": "Биткоин по графику: уровни и сценарии",
+      "why": "биткоин +1,9% за сутки — всем интересно, где дно и куда дальше",
+      "score": 1.089,
       "job": {
-       "rubric": "ifbought",
-       "coinId": "hyperliquid"
+       "rubric": "chart",
+       "coinId": "bitcoin"
       },
       "must": false
      },
      {
-      "rubric": "why",
-      "title": "Почему Toncoin вырос",
-      "why": "Toncoin (GRAM) +3,1% за сутки",
-      "score": 0.835,
+      "rubric": "number",
+      "title": "Цифра дня: −61,6% биткоин ниже своего рекорда",
+      "why": "одна цифра, которая цепляет и легко пересылается",
+      "score": 1.062,
       "job": {
-       "rubric": "why"
+       "rubric": "number",
+       "numberKey": "athgap"
+      },
+      "must": false
+     },
+     {
+      "rubric": "trending",
+      "title": "Что сейчас ищут на CoinGecko",
+      "why": "на что смотрит толпа",
+      "score": 0.69,
+      "job": {
+       "rubric": "trending"
       },
       "must": false
      }
     ],
     "idx": 4,
-    "why": "В выходной отлично зайдет легкий формат ретроспективы с ракетой HYPE на +102% за год"
+    "why": "Индекс страха на 7, а BTC на -61% от ATH — мощная цифра для обсуждения на дне"
    }
   },
-  "messageId": 118
+  "messageId": 126
  },
  "questions": [],
  "ideas": [
@@ -6716,7 +6715,8 @@
   "2026-12-09": 4,
   "2026-12-10": 4,
   "2026-12-11": 4,
-  "2026-12-12": 4
+  "2026-12-12": 4,
+  "2026-12-13": 4
  },
  "replies": {
   "2026-12-04:dm:544850097": 2,
