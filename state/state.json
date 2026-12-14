@@ -63,7 +63,8 @@
   "2026-12-13:heatmap": "done",
   "2026-12-14:market": "done",
   "2026-12-14:news": "done",
-  "2026-12-14:flex1": "done"
+  "2026-12-14:flex1": "done",
+  "2026-12-14:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3975,7 +3976,8 @@
    "59a4592c-6981-4e21-abcb-2c1e9d4ba536",
    "6c11b66a-8bd7-47d2-8bf8-bd67bb5af75e",
    "f096166b-6fb1-45ec-a387-676015b599c0",
-   "e8623290-559a-4e91-b019-8e92e246438e"
+   "e8623290-559a-4e91-b019-8e92e246438e",
+   "fa916333-f4a4-49c5-9369-1256ebbe9fd9"
   ],
   "asset": [
    {
@@ -4007,7 +4009,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-14T13:16:35.289Z",
+ "lastAlertCheck": "2026-12-14T13:31:11.939Z",
  "lastPlanDate": "2026-12-14",
  "newsUsed": [
   {
@@ -4063,14 +4065,27 @@
     "threat"
    ],
    "at": "2026-12-14T08:31:13.672Z"
+  },
+  {
+   "key": "binance+bitcoin+hack",
+   "tokens": [
+    "binance",
+    "hack",
+    "employee",
+    "exposes",
+    "lies",
+    "security",
+    "failures"
+   ],
+   "at": "2026-12-14T13:31:11.939Z"
   }
  ],
  "lastEndings": [
-  "more",
   "vote",
   "plain",
   "more",
-  "plain"
+  "plain",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4082,7 +4097,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 100,
+ "nextId": 101,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5668,6 +5683,47 @@
    "reactions": 0,
    "votes": 0,
    "gist": "Капитализация рынка за 24 часа упала на 5,3% до 1,73 трлн $, а курс биткоина снизился на 2,1% до 47 429 $. Индекс страха на уровне 6 из 100 указывает на крайний пессимизм инвесторов. 🎯 Уровни дня: поддержка 45 000 $, сопротивление 50 000 $ Поставьте 🔥 — разберем уровни подробнее."
+  },
+  "58": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Биткоин снизился до 46 877 $ за сутки на фоне заявлений разработчика",
+   "hookType": "fact",
+   "ending": "vote",
+   "at": "2026-12-14T13:31:11.939Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46877,
+   "memory": {
+    "kind": "news",
+    "key": "binance+bitcoin+hack",
+    "tokens": [
+     "binance",
+     "hack",
+     "employee",
+     "exposes",
+     "lies",
+     "security",
+     "failures",
+     "криптограф",
+     "ждет",
+     "взлома",
+     "приватных",
+     "ключей",
+     "биткоина",
+     "наступающем",
+     "2027"
+    ],
+    "entities": [
+     "bitcoin",
+     "hack",
+     "binance"
+    ]
+   },
+   "gist": "Взлом приватных ключей биткоина может стать реальностью в 2027 году без квантового компьютера, сообщил разработчик Тим Раффинг, по данным Bits.media и CCN.com. Биткоин снизился на 1,8% за сутки. 👍 — жду новых данных о безопасности, 👎 — считаю прогнозы преждевременными"
   }
  },
  "polls": {
@@ -6155,6 +6211,11 @@
    "rubric": "quiz",
    "at": "2026-12-14T11:01:36.425Z",
    "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-14T13:31:11.939Z",
+   "title": "Binance’s 7,000 BTC Hack: Ex-Employee Exposes Lies and Security Failures"
   }
  ],
  "plan": {
@@ -6386,7 +6447,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 0,
   "alert": 2,
