@@ -62,7 +62,8 @@
   "2026-12-13:flex2": "done",
   "2026-12-13:heatmap": "done",
   "2026-12-14:market": "done",
-  "2026-12-14:news": "done"
+  "2026-12-14:news": "done",
+  "2026-12-14:flex1": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3943,6 +3944,37 @@
     "fixed": []
    },
    "ownerMessageId": 137
+  },
+  "99": {
+   "id": "99",
+   "rubric": "quiz",
+   "kind": "quiz",
+   "job": {
+    "rubric": "quiz"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
+   "status": "pending",
+   "createdAt": "2026-12-14T11:01:36.425Z",
+   "poll": {
+    "kind": "leader",
+    "question": "Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
+    "options": [
+     "Litecoin (LTC)",
+     "Figure Heloc (FIGR_HELOC)",
+     "Chainlink (LINK)",
+     "TRON (TRX)"
+    ],
+    "correct": 0,
+    "explanation": "Litecoin (LTC) +11,3% за 7 дней. Биткоин за то же время −2,6%."
+   },
+   "pollMeta": null,
+   "ownerMessageId": 138
   }
  },
  "queue": [],
@@ -4006,7 +4038,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-14T10:46:30.403Z",
+ "lastAlertCheck": "2026-12-14T11:01:36.425Z",
  "lastPlanDate": "2026-12-14",
  "newsUsed": [
   {
@@ -4081,7 +4113,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 99,
+ "nextId": 100,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6149,6 +6181,11 @@
    "rubric": "sequel",
    "at": "2026-12-14T08:31:13.672Z",
    "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток"
+  },
+  {
+   "rubric": "quiz",
+   "at": "2026-12-14T11:01:36.425Z",
+   "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?"
   }
  ],
  "plan": {
