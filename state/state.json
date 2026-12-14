@@ -61,7 +61,8 @@
   "2026-12-13:news2": "done",
   "2026-12-13:flex2": "done",
   "2026-12-13:heatmap": "done",
-  "2026-12-14:market": "done"
+  "2026-12-14:market": "done",
+  "2026-12-14:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3942,6 +3943,160 @@
     "fixed": []
    },
    "ownerMessageId": 136
+  },
+  "98": {
+   "id": "98",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "36"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 47114
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+quant-network+strategy+tron",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "forecast",
+     "consolidates",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/bitcoin-holders-moved-30b-out-of-quantum-vulnerable-addresses-in-a-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/news/business/2026-12-13-saylor-hints-at-another-bitcoin-buy-as-strategys-strc-buybacks-top-2-billion-this-quarter-455068",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1797233520000,
+   "pct": [],
+   "replyTo": 36,
+   "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток",
+   "status": "pending",
+   "createdAt": "2026-12-14T08:31:13.672Z",
+   "hooks": [
+    "30B $ перевели с уязвимых биткоин-адресов из-за квантовой угрозы",
+    "Биткоин столкнулся с рисками безопасности после притоков в ETF",
+    "Угроза квантовых компьютеров заставила перевести 30B $ в биткоинах"
+   ],
+   "hookTypes": [
+    "number",
+    "context",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "После возобновления притоков в биткоин фокус сместился на квантовые риски. По данным Chainalysis, инвесторы перевели 30B $ с уязвимых адресов.\n\nКак сообщает CoinDesk, глава BitGo Майк Белш предупредил, что инициатива защиты SHRINCS может только снизить безопасность кошельков.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $\n— Биткоин прибавил 9,7% за неделю и опередил эфир\n— +0,4% за 24 часа: курс эфира удерживается на отметке 1 474 $\n— Telegram интегрировал блокчейн TON для расчетов внутри мессенджера\n— −5,3% за 24 часа: рынок криптовалют сократился до 1,73 трлн $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"9 декабря в 10:33\",\n    \"заголовок\": \"632M $ за два дня: спотовые биткоин-ETF возобновили приток\",\n    \"что мы тогда писали\": \"После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- VanEck CEO Got His $60K Bitcoin Call Wrong But Says Michael Saylor, Coinbase And BlackRock Could Save BTC From Quantum Threat (Yahoo Finance, пересказ)\n- Bitcoin Set to Become AI’s Money? Cathie Wood Calls the Crypto ‘Ahead of Curve’ in a Nod to Coinbase CEO’ (Benzinga, пересказ)\n- Chainalysis: $30B in Bitcoin Fled Quantum-Exposed Addresses (Bitbo, пересказ)\n- Bitcoin's 'SHRINCS' quantum plan could actually shrink wallet security, one crypto CEO warns (CoinDesk, профильное издание) — BitGo CEO Mike Belshe warns that SHRINCS, a leading post-quantum proposal, could weaken Bitcoin by making wallet security depend on flawlessly tracking every one-time key.\n- Bitcoin could 'shoot itself in the foot' over SHRINCS, Belshe Warns (CoinDesk, профильное издание)",
+   "allowed": [
+    9,
+    10,
+    33,
+    632,
+    632,
+    7.8,
+    47.5,
+    60,
+    30
+   ],
+   "mode": "strict",
+   "ending": "plain",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 137
   }
  },
  "queue": [],
@@ -4005,7 +4160,7 @@
   "2026-12-10:move": 1,
   "2026-12-11:move": 1
  },
- "lastAlertCheck": "2026-12-14T08:16:39.729Z",
+ "lastAlertCheck": "2026-12-14T08:31:13.672Z",
  "lastPlanDate": "2026-12-14",
  "newsUsed": [
   {
@@ -4060,14 +4215,31 @@
     "years"
    ],
    "at": "2026-12-13T13:31:13.232Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+quant-network+strategy+tron",
+   "tokens": [
+    "vaneck",
+    "bitcoin",
+    "call",
+    "wrong",
+    "michael",
+    "saylor",
+    "coinbase",
+    "blackrock",
+    "save",
+    "quantum",
+    "threat"
+   ],
+   "at": "2026-12-14T08:31:13.672Z"
   }
  ],
  "lastEndings": [
-  "share",
   "more",
   "vote",
   "plain",
-  "more"
+  "more",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -4079,7 +4251,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 98,
+ "nextId": 99,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5122,8 +5294,8 @@
     ]
    },
    "gist": "После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк",
-   "sequels": 2,
-   "lastSequelAt": "2026-12-13T08:31:16.701Z"
+   "sequels": 3,
+   "lastSequelAt": "2026-12-14T08:31:13.672Z"
   },
   "37": {
    "rubric": "plain",
@@ -6142,6 +6314,11 @@
    "rubric": "market",
    "at": "2026-12-14T06:01:25.442Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-14T08:31:13.672Z",
+   "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток"
   }
  ],
  "plan": {
