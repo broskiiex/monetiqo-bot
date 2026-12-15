@@ -69,7 +69,8 @@
   "2026-12-14:heatmap": "done",
   "2026-12-15:market": "done",
   "2026-12-15:news": "done",
-  "2026-12-15:flex1": "done"
+  "2026-12-15:flex1": "done",
+  "2026-12-15:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4237,6 +4238,138 @@
     "fixed": []
    },
    "ownerMessageId": 148
+  },
+  "109": {
+   "id": "109",
+   "rubric": "news",
+   "kind": "post",
+   "job": {
+    "rubric": "news"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 45787
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+fed+hack+tron",
+    "tokens": [
+     "bitcoin",
+     "through",
+     "hikes",
+     "reaction",
+     "trend",
+     "bitstamp",
+     "btcusd",
+     "asitprints",
+     "contrarian",
+     "case",
+     "investing",
+     "regardless",
+     "further",
+     "rate",
+     "sinks",
+     "below",
+     "fears",
+     "security",
+     "worries",
+     "hike",
+     "history",
+     "look",
+     "beyond",
+     "dips",
+     "strong",
+     "dollar",
+     "central",
+     "bank",
+     "week",
+     "weigh"
+    ],
+    "entities": [
+     "bitcoin",
+     "fed",
+     "tron",
+     "hack"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Decrypt",
+     "url": "https://decrypt.co/385126/bitcoin-dips-to-44k-as-strong-dollar-and-central-bank-week-weigh-on-crypto",
+     "tier": 2
+    },
+    {
+     "name": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbzQ1a1VPZ09WQ0szamE5SG5rc0JzLURPeU5LajE1bHVLY3dHWXJ0RTZWbGFucTB2ZjdHSG5IbmprQjA1NjhTZC1VZi1Pcms3TFNKTnprN045Z0xVTGdVOEtKTHpLMEs4VjdmTFJpeFBSQUpoQmI2ME9RX0szc2djUWlUVU02bmVpMmVHeWdtR3JPbnhNTS1IZ2Z3S25VSi1YWnJvWTRyR2tNODBpNUJUcU5n?oc=5",
+     "tier": 3
+    },
+    {
+     "name": "Nasdaq",
+     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNY1I1YktlOXN0bnRJU0VuWkpJUm5tRzBpenJ0c2FJVnpDU2ctc2xWaEpwQm9CWnU5aHJnTXd5VmE4YVZFdGlXSFFCUS1GNzNQWUFKeEsxMDZkdXpXeUJiNjFIam96SEtPX3R1ejVmMlhKbHE2R25sdnhKWkh6TE9xVTZ1Vmxjd21WMVZGUndWR3hZdFRQVWljV3RSQzdZdWZO?oc=5",
+     "tier": 3
+    }
+   ],
+   "newsAt": 1797340142000,
+   "pct": [
+    [
+     230,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     420,
+     [
+      "7д"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "Bitcoin through two Fed hikes: the first reaction vs the trend for BITSTAMP:BTCUSD by AsItPrints",
+   "status": "pending",
+   "createdAt": "2026-12-15T13:31:11.668Z",
+   "quotes": [
+    {
+     "symbol": "BTC",
+     "priceText": "45 787 $",
+     "changeText": "−2,3%",
+     "up": false
+    }
+   ],
+   "hooks": [
+    "Nasdaq и TradingView оценили влияние ставок ФРС на биткоин",
+    "Биткоин опустился до 45 787 $ за сутки при падении на 4,2% за неделю",
+    "Опасения решений ФРС по ставке снизили биткоин до 45 787 $"
+   ],
+   "hookTypes": [
+    "who",
+    "context",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "По данным Nasdaq и TradingView, долгосрочный тренд биткоина часто не совпадает с первой реакцией рынка на изменение ставки ФРС США. Аналитики рекомендуют оценивать исторический контекст, а не только текущие решения регулятора.\n\nЦена биткоина составляет 45 787 $. За 24 часа актив подешевел на 2,3%, а за 7 дней снижение составило 4,2% на фоне опасений инвесторов.\n\n👍 — жду продолжения падения\n👎 — жду смены тренда",
+   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −5,3% за 24 часа: рынок криптовалют сократился до 1,73 трлн $\n— Биткоин снизился до 46 877 $ за сутки на фоне заявлений разработчика\n— 1,8% за сутки: технический разбор биткоина на графике\n— −2,4% за последний час: биткоин опустился до 45 173 $\n— Биткоин опустился до 44 338 $ за сутки\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n2) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Закончи голосованием реакциями по теме поста: два спокойных варианта с разными эмодзи — про ожидание, не про действия «покупаю/продаю». Например «👍 — жду продолжения снижения, 👎 — жду восстановления». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"дата\": \"15 декабря\",\n  \"кто сообщил\": \"Decrypt, TradingView, Nasdaq\",\n  \"сколько изданий написали об этом\": \"8\",\n  \"монета в новости\": \"Биткоин (BTC)\",\n  \"цена сейчас\": \"45 787 $\",\n  \"за 24 часа\": \"−2,3%\",\n  \"за 7 дней\": \"−4,2%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin through two Fed hikes: the first reaction vs the trend for BITSTAMP:BTCUSD by AsItPrints (TradingView, пересказ)\n- The Contrarian Case for Investing in Bitcoin, Regardless of Further Fed Rate Hikes (Nasdaq, пересказ)\n- Bitcoin sinks below $45,000 as Fed rate fears add to security worries (Quartz, пересказ)\n- Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. (Yahoo Finance, пересказ)\n- Buy Bitcoin After a Fed Rate Hike? History Says Look Beyond the Fed. (Nasdaq, пересказ)",
+   "allowed": [
+    15,
+    8,
+    45787,
+    2.3,
+    4.2,
+    45
+   ],
+   "mode": "strict",
+   "ending": "vote",
+   "exempt": [],
+   "qa": {
+    "critical": [
+     "2,3% указано за неделю, а в данных это изменение за сутки"
+    ],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAOVayFBUNq_6KBx0wUG3y_zwQY784AAArwpaxuVtghJQ741vYFk0QoBAAMCAAN3AAM9BA",
+   "ownerMessageId": 149
   }
  },
  "queue": [],
@@ -4270,7 +4403,8 @@
    "6c11b66a-8bd7-47d2-8bf8-bd67bb5af75e",
    "f096166b-6fb1-45ec-a387-676015b599c0",
    "e8623290-559a-4e91-b019-8e92e246438e",
-   "fa916333-f4a4-49c5-9369-1256ebbe9fd9"
+   "fa916333-f4a4-49c5-9369-1256ebbe9fd9",
+   "9d7e6ad1-f22e-4187-8e59-6d10e9b823f2"
   ],
   "asset": [
    {
@@ -4358,14 +4492,28 @@
     "holdings"
    ],
    "at": "2026-12-15T08:31:15.668Z"
+  },
+  {
+   "key": "bitcoin+fed+hack+tron",
+   "tokens": [
+    "bitcoin",
+    "through",
+    "hikes",
+    "reaction",
+    "trend",
+    "bitstamp",
+    "btcusd",
+    "asitprints"
+   ],
+   "at": "2026-12-15T13:31:11.668Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "more",
   "vote",
   "punch",
-  "plain"
+  "plain",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4377,7 +4525,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 109,
+ "nextId": 110,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6582,6 +6730,11 @@
    "rubric": "scam",
    "at": "2026-12-15T11:01:29.983Z",
    "title": "Фейковая поддержка биржи пишет первой в Telegram"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-15T13:31:11.668Z",
+   "title": "Bitcoin through two Fed hikes: the first reaction vs the trend for BITSTAMP:BTCUSD by AsItPrints"
   }
  ],
  "plan": {
@@ -6809,7 +6962,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 0,
   "alert": 1,
