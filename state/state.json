@@ -67,7 +67,8 @@
   "2026-12-14:news2": "done",
   "2026-12-14:flex2": "done",
   "2026-12-14:heatmap": "done",
-  "2026-12-15:market": "done"
+  "2026-12-15:market": "done",
+  "2026-12-15:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4257,6 +4258,166 @@
    },
    "photoFileId": "AgACAgIAAxkDAAORayDjounb67Lm7FrdfWibKh3j0IAAAukoaxuVtgABSVBuWefd4dt-AQADAgADdwADPQQ",
    "ownerMessageId": 145
+  },
+  "107": {
+   "id": "107",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "53"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 43905
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+strategy",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "forecast",
+     "consolidates",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Incrypted",
+     "url": "https://incrypted.com/48-000-yak-zona-nakopychennya-chy-shlyakh-do-40-000-wintermute-nazvaly-klyuchovi-stsenariyi-dlya-bytkoyna/",
+     "tier": 2
+    },
+    {
+     "name": "Decrypt",
+     "url": "https://decrypt.co/385049/strategy-buys-23-8m-in-bitcoin-adds-another-500-btc-to-holdings",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/strategy-500-bitcoin-buy-buyback-program-5-billion?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1797315421000,
+   "pct": [],
+   "replyTo": 53,
+   "title": "Продолжение: Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $",
+   "status": "pending",
+   "createdAt": "2026-12-15T08:31:15.668Z",
+   "hooks": [
+    "Возобновление притоков в ETF подтолкнуло котировки биткоина",
+    "Приток в ETF на 571,3M $ компенсировал прошлый отток",
+    "Биткоин-ETF получили 571,3M $ за неделю после длительного оттока"
+   ],
+   "hookTypes": [
+    "cause",
+    "context",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "Ситуация с выводом средств из спотовых биткоин-ETF изменилась. По данным Bitcoin News, фонды зафиксировали приток капитала на сумму 571M $ после периода оттока, составлявшего 7,8B $.\n\nПо сообщению TradingNEWS, за прошедшую неделю чистый приток средств в биткоин-ETF достиг 571,3M $.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −5,3% за 24 часа: рынок криптовалют сократился до 1,73 трлн $\n— Биткоин снизился до 46 877 $ за сутки на фоне заявлений разработчика\n— 1,8% за сутки: технический разбор биткоина на графике\n— −2,4% за последний час: биткоин опустился до 45 173 $\n— Биткоин опустился до 44 338 $ за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n2) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"13 декабря в 12:20\",\n    \"заголовок\": \"Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $\",\n    \"что мы тогда писали\": \"Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $. Как сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- T-Rex 2X Inverse Bitcoin Daily Target ETF (BTCZ) ETF Price and Holdings (Business Insider, пересказ)\n- Cryptocurrency ETFs Decline as Bitcoin Falls Below $46,000 This Morning, Nearly Halving in Value Year-to-Date (富途牛牛, пересказ)\n- Bitcoin Shorts Look Crowded as Bearish ETF Jumps 7.56%, Strategist Says (Bitcoin News, пересказ)\n- IBIT ETF Price Forecast — IBIT ($26.53) $28.85 Upside Target on $571.3M Weekly Bitcoin ETF Inflows (TradingNEWS, пересказ)\n- $571 Million Flows Into Bitcoin ETFs After $7.8 Billion Exodus (Bitcoin News, пересказ)",
+   "allowed": [
+    13,
+    12,
+    20,
+    197,
+    632,
+    197,
+    2,
+    2,
+    46,
+    7.56,
+    26.53,
+    28.85,
+    571.3,
+    571,
+    7.8
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 147
   }
  },
  "queue": [],
@@ -4377,14 +4538,26 @@
     "failures"
    ],
    "at": "2026-12-14T13:31:11.939Z"
+  },
+  {
+   "key": "bitcoin+etf+strategy",
+   "tokens": [
+    "inverse",
+    "bitcoin",
+    "daily",
+    "target",
+    "btcz",
+    "holdings"
+   ],
+   "at": "2026-12-15T08:31:15.668Z"
   }
  ],
  "lastEndings": [
-  "more",
   "punch",
   "plain",
   "more",
-  "vote"
+  "vote",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -4396,7 +4569,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 107,
+ "nextId": 108,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5916,7 +6089,9 @@
      "telegram"
     ]
    },
-   "gist": "Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $. Как сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $."
+   "gist": "Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $. Как сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-15T08:31:15.668Z"
   },
   "54": {
    "rubric": "week",
@@ -6589,6 +6764,11 @@
    "rubric": "alert",
    "at": "2026-12-15T06:50:58.021Z",
    "title": "Молния: Биткоин (BTC) −8,0% за сутки"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-15T08:31:15.668Z",
+   "title": "Продолжение: Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $"
   }
  ],
  "plan": {
