@@ -2640,7 +2640,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-14T11:01:36.425Z",
    "poll": {
     "kind": "leader",
