@@ -78,7 +78,8 @@
   "2026-12-06:asset:manual": 1,
   "2026-12-07:news2": 1,
   "2026-12-08:news2": 1,
-  "2026-12-10:flex1": 1
+  "2026-12-10:flex1": 1,
+  "2026-12-15:market": 1
  },
  "drafts": {
   "76": {
@@ -4069,7 +4070,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 104,
+ "nextId": 105,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6446,6 +6447,12 @@
    "rubric": "scam",
    "source": "schedule",
    "msg": "текст не прошёл проверку: текст длиннее 440 символов (462) — сократи"
+  },
+  {
+   "at": "2026-12-15T06:01:27.069Z",
+   "rubric": "market",
+   "source": "schedule",
+   "msg": "текст не прошёл проверку: текст длиннее 440 символов (506) — сократи"
   }
  ],
  "reportIdeas": [
@@ -6463,7 +6470,7 @@
   "onchain": 1,
   "news": 0,
   "heatmap": 0,
-  "board": 0,
+  "board": 1,
   "alert": 0,
   "ta": 0,
   "number": 1,
