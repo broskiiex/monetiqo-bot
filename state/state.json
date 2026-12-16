@@ -73,7 +73,8 @@
   "2026-12-15:news2": "done",
   "2026-12-15:flex2": "done",
   "2026-12-15:heatmap": "done",
-  "2026-12-16:market": "done"
+  "2026-12-16:market": "done",
+  "2026-12-16:news": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4152,6 +4153,161 @@
    },
    "photoFileId": "AgACAgIAAxkDAAObayIplWguvotX6hmlD08Bol3YfHYAAtUgaxvejhBJpVXph60Q9eUBAAMCAAN3AAM9BA",
    "ownerMessageId": 155
+  },
+  "114": {
+   "id": "114",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "53"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 44488
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+fed+hack+strategy+tron",
+    "tokens": [
+     "cloudflare",
+     "speeds",
+     "quantum",
+     "deadline",
+     "saylor",
+     "bitcoin",
+     "upgrade",
+     "threat",
+     "expose",
+     "hidden",
+     "weakness",
+     "blackrock",
+     "billion",
+     "etfs",
+     "lose",
+     "rebound",
+     "lasts",
+     "outlook",
+     "outflows",
+     "yields",
+     "support",
+     "purpose",
+     "currency",
+     "hedged",
+     "units",
+     "btcc",
+     "seasonal",
+     "returns",
+     "chart",
+     "wipe",
+     "gains",
+     "since",
+     "launch",
+     "defies",
+     "wall",
+     "street",
+     "sell",
+     "markets",
+     "brace",
+     "december",
+     "rate",
+     "hike",
+     "trump",
+     "calls",
+     "traders",
+     "remain",
+     "edge",
+     "rout",
+     "stalls",
+     "encryption",
+     "upgrades",
+     "focus",
+     "priced",
+     "projections",
+     "2027",
+     "real",
+     "test",
+     "forecast",
+     "consolidates",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "flare-networks",
+     "strategy",
+     "etf",
+     "blackrock",
+     "hack",
+     "coinbase",
+     "fed",
+     "trump",
+     "binance",
+     "record",
+     "ripple",
+     "ethereum",
+     "liquidations",
+     "telegram"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Proactive financial news",
+     "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxPQ0hpcVJDN1AxWFJwaThWdG40Si1hVFNCd05TMGtYUkU5aHZkMHZRR2pjNHRObjZhU05PX25Ua3lBTGhLRTNlckZGcjVsbS1EUUV3b0JwVndJeTk3dko4eFc2TUpHaUdwWVNudjR3YnYySGFHakNwWXRYZ3NMeEh2Ni1pSVdGQU16d01iTzdDQkU3NHc2aG96MzFkWDgzbm15TEhHQk0tenlKMktRRlBGVThySkdYREhiX0phby00RUVUVEZVQTZVMHZoYlF2MmtlcGc1b3FYMnFTMXFpbVBzWjJaVVpGYTZweUNLZHdGaGlaTmR1eXJ5cDBDb3BsU2gzYnc?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/us-producer-prices-fall-inflation-pressures-persist-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/15/live-news-bitcoin-slides-below-usd45-000-as-dollar-eyes-eighth-weekly-gain",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1797405081000,
+   "pct": [],
+   "replyTo": 53,
+   "title": "Продолжение: Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $",
+   "status": "pending",
+   "createdAt": "2026-12-16T08:31:14.818Z",
+   "hooks": [
+    "197M $ оттока: давление на рынок биткоина усилилось",
+    "Отток из биткоин-ETF совпал с давлением политики ФРС",
+    "Вывод 197M $ из ETF сопровождается рисками от Glassnode"
+   ],
+   "hookTypes": [
+    "number",
+    "fact",
+    "context"
+   ],
+   "hookIdx": 0,
+   "body": "Ситуация с оттоком 197M $ из биткоин-ETF получила развитие. По данным marketscreener.com и Yahoo Finance, курс биткоина остаётся под давлением жесткой политики ФРС.\n\nАналитики Glassnode, как сообщает издание Bitbo, отмечают риск обновления минимумов из-за роста курса доллара.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин снизился до 46 877 $ за сутки на фоне заявлений разработчика\n— 1,8% за сутки: технический разбор биткоина на графике\n— −2,4% за последний час: биткоин опустился до 45 173 $\n— Биткоин опустился до 44 338 $ за сутки\n— +0,3% за 4 часа: биткоин вернулся к 45 121 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"13 декабря в 12:20\",\n    \"заголовок\": \"Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $\",\n    \"что мы тогда писали\": \"Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $. Как сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin Below $45,000 as Fed Policy Leaves Sentiment Subdued (marketscreener.com, пересказ)\n- Glassnode: Bitcoin Risks New Low as Fed Hikes and Dollar Climbs (Bitbo, пересказ)\n- Glassnode: Bitcoin Risks New Low as Fed Hikes and Dollar Climbs (Bitbo, пересказ)\n- Bitcoin pinned below $45k amid little relief from rate hike jitters (Yahoo Finance, пересказ)\n- Bitcoin pinned below $45k amid little relief from rate hike jitters (Yahoo Finance, пересказ)",
+   "allowed": [
+    13,
+    12,
+    20,
+    197,
+    632,
+    197,
+    2,
+    45,
+    45,
+    45
+   ],
+   "mode": "strict",
+   "ending": "plain",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 156
   }
  },
  "queue": [],
@@ -4224,23 +4380,6 @@
  "lastPlanDate": "2026-12-16",
  "newsUsed": [
   {
-   "key": "bitcoin+blackrock+coinbase+quant-network+strategy+tron",
-   "tokens": [
-    "vaneck",
-    "bitcoin",
-    "call",
-    "wrong",
-    "michael",
-    "saylor",
-    "coinbase",
-    "blackrock",
-    "save",
-    "quantum",
-    "threat"
-   ],
-   "at": "2026-12-14T08:31:13.672Z"
-  },
-  {
    "key": "binance+bitcoin+hack",
    "tokens": [
     "binance",
@@ -4278,14 +4417,26 @@
     "asitprints"
    ],
    "at": "2026-12-15T13:31:11.668Z"
+  },
+  {
+   "key": "bitcoin+etf+fed+hack+strategy+tron",
+   "tokens": [
+    "bitcoin",
+    "below",
+    "policy",
+    "leaves",
+    "sentiment",
+    "subdued"
+   ],
+   "at": "2026-12-16T08:31:14.818Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "punch",
   "plain",
   "punch",
-  "vote"
+  "vote",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -4297,7 +4448,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 114,
+ "nextId": 115,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5818,8 +5969,8 @@
     ]
    },
    "gist": "Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $. Как сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $.",
-   "sequels": 1,
-   "lastSequelAt": "2026-12-15T08:31:15.668Z"
+   "sequels": 2,
+   "lastSequelAt": "2026-12-16T08:31:14.818Z"
   },
   "54": {
    "rubric": "week",
@@ -6552,6 +6703,11 @@
    "rubric": "market",
    "at": "2026-12-16T06:01:25.127Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-16T08:31:14.818Z",
+   "title": "Продолжение: Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $"
   }
  ],
  "plan": {
