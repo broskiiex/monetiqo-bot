@@ -2466,7 +2466,7 @@
    ],
    "replyTo": null,
    "title": "Итоги дня",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-14T19:01:34.618Z",
    "quotes": null,
    "hooks": [
