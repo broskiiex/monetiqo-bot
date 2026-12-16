@@ -75,7 +75,8 @@
   "2026-12-15:heatmap": "done",
   "2026-12-16:market": "done",
   "2026-12-16:news": "done",
-  "2026-12-16:flex1": "done"
+  "2026-12-16:flex1": "done",
+  "2026-12-16:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4187,19 +4188,6 @@
  "lastPlanDate": "2026-12-16",
  "newsUsed": [
   {
-   "key": "binance+bitcoin+hack",
-   "tokens": [
-    "binance",
-    "hack",
-    "employee",
-    "exposes",
-    "lies",
-    "security",
-    "failures"
-   ],
-   "at": "2026-12-14T13:31:11.939Z"
-  },
-  {
    "key": "bitcoin+etf+strategy",
    "tokens": [
     "inverse",
@@ -4236,14 +4224,27 @@
     "subdued"
    ],
    "at": "2026-12-16T08:31:14.818Z"
+  },
+  {
+   "key": "bitcoin+etf+fed+regulation+sec+tron",
+   "tokens": [
+    "nasdaq",
+    "secures",
+    "approval",
+    "list",
+    "graniteshares",
+    "ether",
+    "etfs"
+   ],
+   "at": "2026-12-16T13:31:27.239Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "vote",
   "plain",
-  "punch"
+  "punch",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4255,7 +4256,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 117,
+ "nextId": 118,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5983,6 +5984,65 @@
     ]
    },
    "gist": "Биткоин снизился на 2,5% за 4 часа до 43 672 $, пробив уровень 45 000 $. Вслед за ним упали 11 из 19 монет из первой двадцатки. 📐 По графику: RSI(14) на дневном равен 27, что указывает на перепроданность. Если поддержка 43 042 $ удержится, возможен отскок, а при ее пробое цена может опуститься до 40 000 $. Лидером падения среди альткоинов за сутки стал BTW "
+  },
+  "64": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Оттоки из спотовых биржевых фондов давят на биткоин",
+   "hookType": "cause",
+   "ending": "vote",
+   "at": "2026-12-16T13:31:27.239Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 43881,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+fed+regulation+sec+tron",
+    "tokens": [
+     "nasdaq",
+     "secures",
+     "approval",
+     "list",
+     "graniteshares",
+     "ether",
+     "etfs",
+     "bitcoin",
+     "lose",
+     "782m",
+     "days",
+     "slips",
+     "below",
+     "issues",
+     "landmark",
+     "action",
+     "letter",
+     "wisdomtree",
+     "tokenized",
+     "shares",
+     "continues",
+     "fluctuate",
+     "outflows",
+     "macro",
+     "pressure",
+     "four",
+     "sessions",
+     "erased",
+     "809m",
+     "inflows"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "sec",
+     "fed",
+     "tron",
+     "regulation"
+    ]
+   },
+   "gist": "По данным Bitcoin News, оттоки средств из биткоин фондов составили 782 миллиона долларов за четыре дня, на фоне чего актив снизился на 4,0% за сутки. 👍 — жду продолжения оттоков, 👎 — жду возврата притока средств"
   }
  },
  "polls": {
@@ -6550,6 +6610,11 @@
    "rubric": "vote",
    "at": "2026-12-16T11:01:25.745Z",
    "title": "Опрос: о чём написать"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-16T13:31:27.239Z",
+   "title": "Nasdaq Secures SEC Approval to List 3x GraniteShares BTC and Ether ETFs"
   }
  ],
  "plan": {
@@ -6775,7 +6840,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 1,
   "alert": 1,
