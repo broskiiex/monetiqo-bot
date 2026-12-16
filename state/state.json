@@ -91,202 +91,10 @@
   "2026-12-08:news2": 1,
   "2026-12-10:flex1": 1,
   "2026-12-15:market": 1,
-  "2026-12-15:flex2": 1
+  "2026-12-15:flex2": 1,
+  "2026-12-16:heatmap": 1
  },
  "drafts": {
-  "89": {
-   "id": "89",
-   "rubric": "heatmap",
-   "kind": "post",
-   "job": {
-    "rubric": "heatmap"
-   },
-   "track": null,
-   "memory": null,
-   "sources": null,
-   "newsAt": null,
-   "pct": [
-    [
-     190,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     730,
-     [
-      "?"
-     ]
-    ],
-    [
-     260,
-     [
-      "?"
-     ]
-    ],
-    [
-     900,
-     [
-      "?"
-     ]
-    ],
-    [
-     700,
-     [
-      "?"
-     ]
-    ],
-    [
-     620,
-     [
-      "?"
-     ]
-    ],
-    [
-     990,
-     [
-      "?"
-     ]
-    ],
-    [
-     650,
-     [
-      "?"
-     ]
-    ],
-    [
-     580,
-     [
-      "?"
-     ]
-    ],
-    [
-     60,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     220,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     210,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     90,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     290,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     330,
-     [
-      "?"
-     ]
-    ],
-    [
-     3050,
-     [
-      "?"
-     ]
-    ],
-    [
-     80,
-     [
-      "?"
-     ]
-    ],
-    [
-     130,
-     [
-      "?"
-     ]
-    ]
-   ],
-   "replyTo": null,
-   "title": "Итоги дня",
-   "status": "published",
-   "createdAt": "2026-12-12T19:01:23.652Z",
-   "quotes": null,
-   "hooks": [
-    "Биткоин обогнал NEAR Protocol по динамике за последние сутки",
-    "The Block сообщил о взломе протокола Hylo в сети Solana",
-    "Токен Bitway вырос на 7,3% за 24 часа"
-   ],
-   "hookTypes": [
-    "context",
-    "who",
-    "fact"
-   ],
-   "hookIdx": 0,
-   "body": "Биткоин вырос на 1,9% за 24 часа, а 20 из 30 монет закрыли день в плюсе. Лидером тридцатки стал Bitway (+7,3%), аутсайдером — NEAR Protocol (−2,6%). В топ-100 сильнее всех поднялся PEARL (+9,0%), а STABLE потерял 9,9%.\n\nМемкоины преимущественно снижались: PEPE потерял 2,2% за сутки, PENGU просел на 2,9%. Токен OUSG достиг рекорда 117,59 $.\n\nИздание The Block сообщило о взломе протокола Hylo в сети Solana.",
-   "original": "Рубрика «Итоги дня» — вечерний пост к картинке с тепловой картой топ-30 монет (зелёные выросли, красные упали). Это единственный пост за день про альткоины и мемы, поэтому главное здесь — они. Одной фразой — каким был день (биткоин коротко). Дальше: кто из альтов выстрелил и кто провалился, что с мемкоинами, у кого рекорд, что ищут на CoinGecko — только из ДАННЫХ, коротко, с цифрами, без перечисления всего подряд: выбери самое интересное. В конце одной-двумя фразами — главная новость дня из НОВОСТЕЙ, если она есть. Без списков со значками — короткие абзацы.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Крипторынок потерял 1,6% капитализации вопреки росту биткоина\n— Где будет биткоин в воскресенье, 20 декабря? Сейчас 47 538 $\n— Фиктивный перевод токенов используется для опустошения кошельков\n— +2,3% за 24 часа: курс биткоина достиг 47 847 $\n— +110,3% за год: 100 $ в Hyperliquid превратились в 210,29 $\nНи один заголовок не начинай с цифры.\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"дата\": \"12 декабря\",\n  \"монет из топ-30, которые выросли за сутки\": \"20 из 30\",\n  \"монет из топ-30, которые упали за сутки\": \"10 из 30\",\n  \"биткоин за 24 часа\": \"+1,9%\",\n  \"лучшая из топ-30\": \"Bitway (BTW) +7,3%\",\n  \"худшая из топ-30\": \"NEAR Protocol (NEAR) −2,6%\",\n  \"альты дня (топ-100 без главных монет): сильнее всех выросли\": \"PEARL +9,0%, BTW +7,3%, LIT +7,0%, PI +6,2%\",\n  \"альты дня: сильнее всех упали\": \"STABLE −9,9%, KCS −6,5%, STRK −6,2%, PIEVERSE −5,8%\",\n  \"мемкоины за сутки\": \"DOGE +0,6%, SHIB −0,6%, PEPE −2,2%, TRUMP −2,1%, SPX −0,9%, PENGU −2,9%\",\n  \"новый рекорд цены за сутки\": \"Ondo Short-Term U.S. Government Bond Fund (OUSG) 117,59 $, OnRe Tokenized Reinsurance (ONYC) 1,17 $\",\n  \"что больше всего ищут на CoinGecko\": \"PENGU −3,3%, PONS +30,5%, HYPE +0,8%, SOL +1,3%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses (The Block, профильное издание) — Bitcoin and Hyperliquid funds were the only two of 15 categories to post weekly inflows, and U.S. spot crypto ETFs took in about $493.3 million combined.\n- Goldman Drops Bitcoin Income ETF Filing (Briefs Finance, пересказ)\n- Bitcoin miner claims $1.1 million after apparent Taproot transfer formatting error (PrimeXBT, пересказ)\n- A bitcoin miner scoops up $1.1 million in misplaced BTC after apparent transfer error (CoinDesk, профильное издание) — Galaxy Digital's Alex Thorn highlighted the event, which occurred amid growing concerns over cryptographic security threats.\n- ‘gg no re’: Hacker nets $5.2 million from Solana protocol Hylo in 12 seconds (The Block, профильное издание) — About 40 minutes after the attack began, the attacker's wallet posted an onchain message bragging about the exploit: \"gg no re see you on x.com.\"",
-   "allowed": [
-    12,
-    20,
-    30,
-    10,
-    30,
-    1.9,
-    7.3,
-    2.6,
-    9,
-    7.3,
-    7,
-    6.2,
-    9.9,
-    6.5,
-    6.2,
-    5.8,
-    0.6,
-    0.6,
-    2.2,
-    2.1,
-    0.9,
-    2.9,
-    117.59,
-    1.17,
-    3.3,
-    30.5,
-    0.8,
-    1.3,
-    571,
-    15,
-    493.3,
-    1.1,
-    1.1,
-    5.2,
-    12,
-    40
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "priceCheck": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 47662
-   },
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "photoFileId": "AgACAgIAAxkDAAN9ax2aZxGqFRgRD7_cRsuRep7n1UQAAmghaxsYSPBIBOwzQZSkHV8BAAMCAAN3AAM9BA",
-   "ownerMessageId": 125
-  },
   "90": {
    "id": "90",
    "rubric": "market",
@@ -4331,7 +4139,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 119,
+ "nextId": 120,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6906,6 +6714,12 @@
    "rubric": "sequel",
    "source": "schedule",
    "msg": "продолжение истории сегодня уже было"
+  },
+  {
+   "at": "2026-12-16T19:01:31.321Z",
+   "rubric": "heatmap",
+   "source": "schedule",
+   "msg": "текст не прошёл проверку: текст длиннее 440 символов (533) — сократи; 4,3% повторяется в нескольких абзацах — назови один раз"
   }
  ],
  "reportIdeas": [
@@ -6922,7 +6736,7 @@
   "asset": 1,
   "onchain": 0,
   "news": 0,
-  "heatmap": 1,
+  "heatmap": 0,
   "board": 1,
   "alert": 1,
   "ta": 0,
