@@ -2765,7 +2765,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Опрос: о чём написать",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-16T11:01:25.745Z",
    "poll": {
     "question": "О чём сделать разбор на этой неделе? Победитель выйдет в ближайшие дни",
