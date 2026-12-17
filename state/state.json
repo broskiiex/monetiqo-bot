@@ -94,165 +94,10 @@
   "2026-12-10:flex1": 1,
   "2026-12-15:market": 1,
   "2026-12-15:flex2": 1,
-  "2026-12-16:heatmap": 1
+  "2026-12-16:heatmap": 1,
+  "2026-12-17:news": 1
  },
  "drafts": {
-  "91": {
-   "id": "91",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "36"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 48407
-   },
-   "memory": {
-    "kind": "news",
-    "key": "aster-2+bitcoin+etf+fed+quant-network+ripple",
-    "tokens": [
-     "cloudflare",
-     "speeds",
-     "quantum",
-     "deadline",
-     "saylor",
-     "bitcoin",
-     "upgrade",
-     "threat",
-     "expose",
-     "hidden",
-     "weakness",
-     "blackrock",
-     "billion",
-     "etfs",
-     "lose",
-     "rebound",
-     "lasts",
-     "outlook",
-     "outflows",
-     "yields",
-     "support",
-     "purpose",
-     "currency",
-     "hedged",
-     "units",
-     "btcc",
-     "seasonal",
-     "returns",
-     "chart",
-     "wipe",
-     "gains",
-     "since",
-     "launch",
-     "defies",
-     "wall",
-     "street",
-     "sell",
-     "markets",
-     "brace",
-     "december",
-     "rate",
-     "hike",
-     "trump",
-     "calls",
-     "traders",
-     "remain",
-     "edge",
-     "rout",
-     "stalls",
-     "encryption",
-     "upgrades",
-     "focus",
-     "priced",
-     "projections",
-     "2027",
-     "real",
-     "test",
-     "forecast",
-     "consolidates",
-     "inflows"
-    ],
-    "entities": [
-     "bitcoin",
-     "quant-network",
-     "flare-networks",
-     "strategy",
-     "etf",
-     "blackrock",
-     "hack",
-     "coinbase",
-     "fed",
-     "trump",
-     "binance",
-     "record",
-     "ripple",
-     "ethereum",
-     "liquidations",
-     "telegram"
-    ]
-   },
-   "sources": [
-    {
-     "name": "Startup Fortune",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQeWZqazhDR1IxdXBlQVoxWUE4TThDM2hvWG55WWxaek5JcWNycGQ2OUxuSk5fZ3hxSkZESWFUN2NpSVZncURkTVlRdUxseUstTGRVVjJEc3E0czF5ck81UjkzdUdXb1loN0ZELTJVeW8xQjBvVXkzTm5vbXVSbklQUFFVYmxWVkZEOHBnSnN1dWc?oc=5",
-     "tier": 2
-    },
-    {
-     "name": "The Block",
-     "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
-     "tier": 2
-    },
-    {
-     "name": "CoinDesk",
-     "url": "https://www.coindesk.com/markets/2026/12/12/bitcoin-rebounds-toward-usd48-000-as-it-closes-in-on-snapping-nine-week-slide",
-     "tier": 2
-    }
-   ],
-   "newsAt": 1797149220000,
-   "pct": [],
-   "replyTo": 36,
-   "title": "Продолжение: 632M $ за два дня: спотовые биткоин-ETF возобновили приток",
-   "status": "published",
-   "createdAt": "2026-12-13T08:31:16.701Z",
-   "hooks": [
-    "Биткоин-ETF потеряли 197M $ после недавнего притока в 632M $",
-    "Инвесторы вывели 197M $ из спотовых биткоин-ETF",
-    "Продажи крупных держателей на 2B $ совпали с оттоком из ETF"
-   ],
-   "hookTypes": [
-    "context",
-    "who",
-    "cause"
-   ],
-   "hookIdx": 0,
-   "body": "Двухдневный приток капитала в спотовые биткоин-ETF сменился новым выводом средств. По информации издания Startup Fortune, фонды зафиксировали чистый отток на сумму 197M $.\n\nКак сообщает издание Crypto News, движение средств происходит на фоне продаж крупных держателей на общую сумму 2B $.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Где будет биткоин в воскресенье, 20 декабря? Сейчас 47 538 $\n— Фиктивный перевод токенов используется для опустошения кошельков\n— +2,3% за 24 часа: курс биткоина достиг 47 847 $\n— +110,3% за год: 100 $ в Hyperliquid превратились в 210,29 $\n— Биткоин обогнал NEAR Protocol по динамике за последние сутки\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"9 декабря в 10:33\",\n    \"заголовок\": \"632M $ за два дня: спотовые биткоин-ETF возобновили приток\",\n    \"что мы тогда писали\": \"После периода раскорреляции с фондовым рынком спотовые биткоин-ETF возобновили приток капитала. По данным Cointelegraph, за два дня фонды получили 632M $ после шести недель оттока на сумму 7.8B $. Как сообщает PrimeXBT, курс биткоина восстановился почти до 47,500 $ перед заседанием ФРС. Рынок возвращается к покупкам на фоне ожидания решения по ключевой ставк\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs lose $197 million as the price sits under $50,000 (Startup Fortune, профильное издание)\n- Why is Bitcoin price up today as ETF inflows return despite $2 billion in whale selling? (Crypto News, пересказ)\n- After Six Weeks of Outflows, Bitcoin ETFs Make Their Return to Green (Cointribune, пересказ)\n- After Six Weeks of Outflows, Bitcoin ETFs Make Their Return to Green (Cointribune, пересказ)\n- Bitcoin Selling Pressure Eases? Short Term Holder Inflows Drop 77% (TradingView, пересказ)",
-   "allowed": [
-    9,
-    10,
-    33,
-    632,
-    632,
-    7.8,
-    47.5,
-    197,
-    50,
-    2,
-    77
-   ],
-   "mode": "strict",
-   "ending": "punch",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 128
-  },
   "92": {
    "id": "92",
    "rubric": "week",
@@ -4021,18 +3866,6 @@
  "lastPlanDate": "2026-12-17",
  "newsUsed": [
   {
-   "key": "bitcoin+etf+strategy",
-   "tokens": [
-    "inverse",
-    "bitcoin",
-    "daily",
-    "target",
-    "btcz",
-    "holdings"
-   ],
-   "at": "2026-12-15T08:31:15.668Z"
-  },
-  {
    "key": "bitcoin+fed+hack+tron",
    "tokens": [
     "bitcoin",
@@ -4089,7 +3922,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 123,
+ "nextId": 124,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6699,6 +6532,12 @@
    "rubric": "heatmap",
    "source": "schedule",
    "msg": "текст не прошёл проверку: текст длиннее 440 символов (533) — сократи; 4,3% повторяется в нескольких абзацах — назови один раз"
+  },
+  {
+   "at": "2026-12-17T08:31:32.654Z",
+   "rubric": "sequel",
+   "source": "schedule",
+   "msg": "текст не прошёл проверку: текст длиннее 440 символов (483) — сократи; число «45 000 $» не из ДАННЫХ — убери его или возьми цифру ровно из ДАННЫХ; число «40 000 $» не из ДАННЫХ — убери его или возьми цифру ровно из ДАННЫХ"
   }
  ],
  "reportIdeas": [
