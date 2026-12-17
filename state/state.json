@@ -81,7 +81,8 @@
   "2026-12-16:heatmap": "done",
   "2026-12-17:market": "done",
   "2026-12-17:news": "done",
-  "2026-12-17:flex1": "done"
+  "2026-12-17:flex1": "done",
+  "2026-12-17:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -3909,7 +3910,8 @@
    "f096166b-6fb1-45ec-a387-676015b599c0",
    "e8623290-559a-4e91-b019-8e92e246438e",
    "fa916333-f4a4-49c5-9369-1256ebbe9fd9",
-   "9d7e6ad1-f22e-4187-8e59-6d10e9b823f2"
+   "9d7e6ad1-f22e-4187-8e59-6d10e9b823f2",
+   "d0e2994b-27bc-4fef-ad3e-b1862bf1ee41"
   ],
   "asset": [
    {
@@ -3948,20 +3950,6 @@
  "lastPlanDate": "2026-12-17",
  "newsUsed": [
   {
-   "key": "bitcoin+fed+hack+tron",
-   "tokens": [
-    "bitcoin",
-    "through",
-    "hikes",
-    "reaction",
-    "trend",
-    "bitstamp",
-    "btcusd",
-    "asitprints"
-   ],
-   "at": "2026-12-15T13:31:11.668Z"
-  },
-  {
    "key": "bitcoin+etf+fed+hack+strategy+tron",
    "tokens": [
     "bitcoin",
@@ -3994,14 +3982,28 @@
     "holdings"
    ],
    "at": "2026-12-17T08:35:26.353Z"
+  },
+  {
+   "key": "bitcoin+coinbase+etf",
+   "tokens": [
+    "млрд",
+    "оттока",
+    "биткоин",
+    "обвал",
+    "2026",
+    "главные",
+    "выводы",
+    "bloomberg"
+   ],
+   "at": "2026-12-17T13:31:24.040Z"
   }
  ],
  "lastEndings": [
-  "more",
   "vote",
   "plain",
   "punch",
-  "share"
+  "share",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4013,7 +4015,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 126,
+ "nextId": 127,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -5838,6 +5840,49 @@
    "reactions": 0,
    "votes": 0,
    "gist": "Майнеры предоставляют мощности компьютеров для обработки переводов и защиты сети. Их работу можно сравнить с бухгалтерами, которые записывают операции в единый журнал и проверяют их подлинность. За создание каждого нового блока транзакций система автоматически выплачивает майнерам вознаграждение в криптовалюте и комиссию от пользователей. Сохраните этот пост"
+  },
+  "67": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Оттоки из биткоин-ETF составили семь миллиардов долларов",
+   "hookType": "cause",
+   "ending": "more",
+   "at": "2026-12-17T13:31:24.040Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 45553,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+coinbase+etf",
+    "tokens": [
+     "млрд",
+     "оттока",
+     "биткоин",
+     "обвал",
+     "2026",
+     "главные",
+     "выводы",
+     "bloomberg",
+     "coinbase",
+     "puts",
+     "gold",
+     "bitcoin",
+     "exposure",
+     "base",
+     "tied",
+     "ishares",
+     "etfs"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "coinbase"
+    ]
+   },
+   "gist": "Американские спотовые биржевые фонды на биткоин зафиксировали чистый отток капитала более чем на семь миллиардов долларов, по данным Incrypted и unchainedcrypto.com. Монета торгуется по 45 553 доллара, прибавив 3,9% за сутки. Если тема интересна, поставьте 🔥 — разберём детали оттока капитала из фондов."
   }
  },
  "polls": {
@@ -6440,6 +6485,11 @@
    "rubric": "plain",
    "at": "2026-12-17T11:01:30.920Z",
    "title": "Кто такие майнеры и за что им платят"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-17T13:31:24.040Z",
+   "title": "Более $7 млрд оттока из биткоин-ETF и обвал на 50% в 2026 году: главные выводы Bloomberg"
   }
  ],
  "plan": {
@@ -6666,7 +6716,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 2,
