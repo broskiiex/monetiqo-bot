@@ -87,7 +87,8 @@
   "2026-12-17:heatmap": "done",
   "2026-12-18:market": "done",
   "2026-12-18:news": "done",
-  "2026-12-18:flex1": "done"
+  "2026-12-18:flex1": "done",
+  "2026-12-18:news2": "done"
  },
  "attempts": {
   "2026-12-04:alert:alert": 1,
@@ -4264,7 +4265,8 @@
    "e8623290-559a-4e91-b019-8e92e246438e",
    "fa916333-f4a4-49c5-9369-1256ebbe9fd9",
    "9d7e6ad1-f22e-4187-8e59-6d10e9b823f2",
-   "d0e2994b-27bc-4fef-ad3e-b1862bf1ee41"
+   "d0e2994b-27bc-4fef-ad3e-b1862bf1ee41",
+   "afc2293d-6b01-470f-ae1d-1a00eb6c2a9a"
   ],
   "asset": [
    {
@@ -4357,14 +4359,29 @@
     "jpmorgan"
    ],
    "at": "2026-12-18T08:31:18.462Z"
+  },
+  {
+   "key": "hack",
+   "tokens": [
+    "north",
+    "korean",
+    "hackers",
+    "posed",
+    "firm",
+    "cita",
+    "target",
+    "devops",
+    "staff"
+   ],
+   "at": "2026-12-18T13:31:23.273Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "plain",
   "vote",
   "more",
-  "punch"
+  "punch",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -4376,7 +4393,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 134,
+ "nextId": 135,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6397,6 +6414,44 @@
    "reactions": 0,
    "votes": 0,
    "pollId": "5272024441184851573"
+  },
+  "73": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Хакеры из КНДР использовали фейковую компанию для кражи криптовалюты",
+   "hookType": "context",
+   "ending": "plain",
+   "at": "2026-12-18T13:31:23.273Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "memory": {
+    "kind": "news",
+    "key": "hack",
+    "tokens": [
+     "north",
+     "korean",
+     "hackers",
+     "posed",
+     "firm",
+     "cita",
+     "target",
+     "devops",
+     "staff",
+     "used",
+     "fake",
+     "steal",
+     "record",
+     "haul",
+     "ipos",
+     "asia",
+     "express"
+    ],
+    "entities": [
+     "hack"
+    ]
+   },
+   "gist": "ФБР сообщило об использовании группировкой TraderTraitor поддельных вакансий несуществующей компании для внедрения вредоносного ПО, передают Decrypt, Cointelegraph и UPI. Об этом написали три профильных издания."
   }
  },
  "polls": {
@@ -7039,6 +7094,11 @@
    "rubric": "quiz",
    "at": "2026-12-18T11:01:33.795Z",
    "title": "Викторина: Какая доля всех биткоинов, которые вообще будут существовать, уже добыта?"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-18T13:31:23.273Z",
+   "title": "North Korean Hackers Posed as Crypto Firm 'CITA Lab' to Target DevOps Staff: FBI"
   }
  ],
  "plan": {
@@ -7277,7 +7337,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 0,
   "board": 1,
   "alert": 1,
