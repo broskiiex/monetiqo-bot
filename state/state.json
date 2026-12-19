@@ -4122,15 +4122,6 @@
  "lastPlanDate": "2026-12-19",
  "newsUsed": [
   {
-   "key": "bitcoin+etf+fed+ripple",
-   "tokens": [
-    "bitcoin",
-    "bitx",
-    "holdings"
-   ],
-   "at": "2026-12-17T08:35:26.353Z"
-  },
-  {
    "key": "bitcoin+coinbase+etf",
    "tokens": [
     "млрд",
