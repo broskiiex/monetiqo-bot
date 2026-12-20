@@ -92,7 +92,8 @@
   "2026-12-20:market": "done",
   "2026-12-20:news": "done",
   "2026-12-20:week": "done",
-  "2026-12-20:flex1": "done"
+  "2026-12-20:flex1": "done",
+  "2026-12-20:news2": "done"
  },
  "attempts": {
   "2026-12-06:alert:alert": 1,
@@ -4104,7 +4105,8 @@
    "9d7e6ad1-f22e-4187-8e59-6d10e9b823f2",
    "d0e2994b-27bc-4fef-ad3e-b1862bf1ee41",
    "afc2293d-6b01-470f-ae1d-1a00eb6c2a9a",
-   "bad94a4c-f1af-48b5-b846-5a178fca808a"
+   "bad94a4c-f1af-48b5-b846-5a178fca808a",
+   "42323e69-4690-4f25-9110-72e3fb826c6e"
   ],
   "asset": [
    {
@@ -4141,7 +4143,7 @@
   "2026-12-18:move": 2,
   "2026-12-19:move": 2
  },
- "lastAlertCheck": "2026-12-20T13:16:40.344Z",
+ "lastAlertCheck": "2026-12-20T13:31:17.263Z",
  "lastPlanDate": "2026-12-20",
  "newsUsed": [
   {
@@ -4197,14 +4199,30 @@
     "prediction"
    ],
    "at": "2026-12-20T08:31:19.809Z"
+  },
+  {
+   "key": "bitcoin+blackrock+etf+ethereum+fed+ripple",
+   "tokens": [
+    "facts",
+    "bitcoin",
+    "etfs",
+    "drew",
+    "weekly",
+    "outflows",
+    "902m",
+    "morgan",
+    "stanley",
+    "added"
+   ],
+   "at": "2026-12-20T13:31:17.263Z"
   }
  ],
  "lastEndings": [
-  "more",
   "vote",
   "plain",
   "punch",
-  "plain"
+  "plain",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4216,7 +4234,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 152,
+ "nextId": 153,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6362,6 +6380,74 @@
     ]
    },
    "gist": "По данным CoinDesk, Tether готова задействовать отдельный портфель на 20 миллиардов долларов для защиты USDT после критики экспертов. Новость пока сообщает только CoinDesk. Биткоин торгуется по 47 264 доллара и прибавил 7,6% за 24 часа. 👍 — жду укрепления, 👎 — жду рисков"
+  },
+  "77": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Оттоки из ETF давят на биткоин",
+   "hookType": "cause",
+   "ending": "more",
+   "at": "2026-12-20T13:31:17.263Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 47201,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+etf+ethereum+fed+ripple",
+    "tokens": [
+     "facts",
+     "bitcoin",
+     "etfs",
+     "drew",
+     "weekly",
+     "outflows",
+     "902m",
+     "morgan",
+     "stanley",
+     "added",
+     "ends",
+     "week",
+     "meet",
+     "313m",
+     "short",
+     "squeeze",
+     "blackrock",
+     "million",
+     "other",
+     "биткоин",
+     "потеряли",
+     "тогда",
+     "фонды",
+     "ethereum",
+     "вернулись",
+     "притоку",
+     "капитала",
+     "grayscale",
+     "trust",
+     "gbtc",
+     "options",
+     "chain",
+     "yahoo",
+     "finance",
+     "executive",
+     "predicted",
+     "early",
+     "2027",
+     "saying"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "blackrock",
+     "ethereum",
+     "ripple",
+     "fed"
+    ]
+   },
+   "gist": "Американские фонды на базе биткоина зафиксировали крупный недельный отток, причем основные потери пришлись на фонд от BlackRock, по данным издания Incrypted. Биткоин снизился на 0,1% за сутки. Если тема интересна, поставьте 🔥 — разберём подробнее структуру движения капитала."
   }
  },
  "polls": {
@@ -7099,6 +7185,11 @@
    "rubric": "scam",
    "at": "2026-12-20T11:01:29.976Z",
    "title": "Обещают вернуть украденную крипту за предоплату"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-20T13:31:17.263Z",
+   "title": "Key facts: Bitcoin ETFs drew $12.6M; weekly outflows hit $902M; Morgan Stanley added 57 BTC"
   }
  ],
  "plan": {
@@ -7349,7 +7440,7 @@
  "layouts": {
   "asset": 0,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 0,
   "board": 1,
   "alert": 2,
