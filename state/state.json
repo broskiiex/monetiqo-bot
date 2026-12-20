@@ -2850,7 +2850,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Опрос: где будет биткоин",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-19T09:01:42.026Z",
    "poll": {
     "question": "Где будет биткоин в воскресенье, 27 декабря? Сейчас 47 001 $",
