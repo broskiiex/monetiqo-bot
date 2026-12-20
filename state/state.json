@@ -2773,7 +2773,7 @@
    ],
    "replyTo": null,
    "title": "Рынок за ночь",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-19T06:01:30.669Z",
    "quotes": [
     {
@@ -4130,7 +4130,7 @@
   "2026-12-19:move": 2,
   "2026-12-20:move": 1
  },
- "lastAlertCheck": "2026-12-20T17:46:44.838Z",
+ "lastAlertCheck": "2026-12-20T18:01:41.670Z",
  "lastPlanDate": "2026-12-20",
  "newsUsed": [
   {
