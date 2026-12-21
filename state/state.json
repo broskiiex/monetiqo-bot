@@ -2620,7 +2620,7 @@
    "pct": [],
    "replyTo": null,
    "title": "Обещают вернуть украденную крипту за предоплату",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-20T11:01:29.976Z",
    "cardSpec": {
     "type": "text",
@@ -3763,7 +3763,7 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-21T22:46:47.319Z",
+ "lastAlertCheck": "2026-12-21T23:01:38.676Z",
  "lastPlanDate": "2026-12-21",
  "newsUsed": [
   {
