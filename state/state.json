@@ -91,7 +91,8 @@
   "2026-12-20:heatmap": "done",
   "2026-12-21:market": "done",
   "2026-12-21:news": "done",
-  "2026-12-21:flex1": "done"
+  "2026-12-21:flex1": "done",
+  "2026-12-21:news2": "done"
  },
  "attempts": {
   "2026-12-07:news2": 1,
@@ -4118,25 +4119,9 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 1
  },
- "lastAlertCheck": "2026-12-21T13:16:40.284Z",
+ "lastAlertCheck": "2026-12-21T13:31:26.331Z",
  "lastPlanDate": "2026-12-21",
  "newsUsed": [
-  {
-   "key": "bitcoin+tether",
-   "tokens": [
-    "tether",
-    "money",
-    "behind",
-    "usdt",
-    "risky",
-    "bitcoin",
-    "gold",
-    "bets",
-    "revive",
-    "scrutiny"
-   ],
-   "at": "2026-12-19T13:31:15.905Z"
-  },
   {
    "key": "bitcoin+blackrock+dogecoin+etf+ethereum+hyperliquid+ripple+solana",
    "tokens": [
@@ -4176,14 +4161,32 @@
     "streak"
    ],
    "at": "2026-12-21T08:31:25.053Z"
+  },
+  {
+   "key": "bitcoin+hack+quant-network+strategy",
+   "tokens": [
+    "saylor",
+    "cracking",
+    "bitcoin",
+    "keys",
+    "takes",
+    "quadrillion",
+    "years",
+    "opposes",
+    "mandatory",
+    "post",
+    "quantum",
+    "upgrades"
+   ],
+   "at": "2026-12-21T13:31:26.331Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "more",
   "plain",
   "vote",
-  "punch"
+  "punch",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -4195,7 +4198,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 160,
+ "nextId": 161,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6558,6 +6561,65 @@
     ]
    },
    "gist": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности."
+  },
+  "81": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Сэйлор оценил время взлома ключей биткоина в 4 квадриллиона лет",
+   "hookType": "context",
+   "ending": "plain",
+   "at": "2026-12-21T13:31:26.331Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 44972,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+hack+quant-network+strategy",
+    "tokens": [
+     "saylor",
+     "cracking",
+     "bitcoin",
+     "keys",
+     "takes",
+     "quadrillion",
+     "years",
+     "opposes",
+     "mandatory",
+     "post",
+     "quantum",
+     "upgrades",
+     "adam",
+     "back",
+     "expects",
+     "satoshi",
+     "move",
+     "debates",
+     "майкл",
+     "сэйлор",
+     "биткоин",
+     "защищен",
+     "квантовых",
+     "атак",
+     "coldcard",
+     "theft",
+     "stolen",
+     "remains",
+     "untouched",
+     "five",
+     "months",
+     "later"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "strategy",
+     "hack"
+    ]
+   },
+   "gist": "Председатель совета директоров Strategy Майкл Сэйлор заявил, что для подбора ключей биткоина потребуется 4 квадриллиона лет, о чем сообщило издание The Block. По данным Incrypted, Сэйлор выступил против принудительного перехода на постквантовую криптографию и считает возможным постепенное внедрение обновлений без принудительного перемещения монет. Биткоин сн"
   }
  },
  "polls": {
@@ -7335,6 +7397,11 @@
    "rubric": "plain",
    "at": "2026-12-21T11:01:32.635Z",
    "title": "Почему биткоин нельзя просто напечатать, как обычные деньги"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-21T13:31:26.331Z",
+   "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades"
   }
  ],
  "plan": {
@@ -7579,7 +7646,7 @@
  "layouts": {
   "asset": 0,
   "onchain": 0,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 1,
