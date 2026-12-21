@@ -2563,7 +2563,7 @@
    ],
    "replyTo": null,
    "title": "Неделя в цифрах",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-20T10:01:31.589Z",
    "quotes": null,
    "hooks": [
@@ -3763,7 +3763,7 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-21T21:46:51.131Z",
+ "lastAlertCheck": "2026-12-21T22:01:51.581Z",
  "lastPlanDate": "2026-12-21",
  "newsUsed": [
   {
