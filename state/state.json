@@ -4102,7 +4102,7 @@
  },
  "recentMovers": [],
  "alerts": {
-  "bitcoin": "2026-12-20T15:01:31.834Z",
+  "bitcoin": "2026-12-21T14:46:43.990Z",
   "ethereum": "2026-12-21T09:01:43.690Z"
  },
  "ath": {},
@@ -4117,9 +4117,9 @@
   "2026-12-18:move": 2,
   "2026-12-19:move": 2,
   "2026-12-20:move": 1,
-  "2026-12-21:move": 1
+  "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-21T14:31:27.951Z",
+ "lastAlertCheck": "2026-12-21T14:46:43.990Z",
  "lastPlanDate": "2026-12-21",
  "newsUsed": [
   {
@@ -4182,11 +4182,11 @@
   }
  ],
  "lastEndings": [
-  "more",
   "plain",
   "vote",
   "punch",
-  "plain"
+  "plain",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -4198,7 +4198,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 161,
+ "nextId": 162,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6620,6 +6620,31 @@
     ]
    },
    "gist": "Председатель совета директоров Strategy Майкл Сэйлор заявил, что для подбора ключей биткоина потребуется 4 квадриллиона лет, о чем сообщило издание The Block. По данным Incrypted, Сэйлор выступил против принудительного перехода на постквантовую криптографию и считает возможным постепенное внедрение обновлений без принудительного перемещения монет. Биткоин сн"
+  },
+  "82": {
+   "rubric": "alert",
+   "kind": "post",
+   "title": "−1,4% за 4 часа: биткоин пробил 45 000 $",
+   "hookType": "number",
+   "ending": "punch",
+   "at": "2026-12-21T14:46:43.990Z",
+   "hour": 16,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 44690,
+   "memory": {
+    "kind": "coin",
+    "key": "bitcoin",
+    "tokens": [
+     "bitcoin"
+    ],
+    "entities": [
+     "bitcoin"
+    ]
+   },
+   "gist": "Биткоин снизился на 1,4% за 4 часа и пробил круглый уровень 45 000 $. Монета достигла суточного минимума в 44 690 $ при максимуме 47 075 $. За 24 часа упали 16 из 19 монет из топ-20. Сильнее всех в топ-20 за сутки потерял BCH, снизившись на 6,6%."
   }
  },
  "polls": {
@@ -7402,6 +7427,11 @@
    "rubric": "news",
    "at": "2026-12-21T13:31:26.331Z",
    "title": "Saylor says cracking Bitcoin keys takes 4 quadrillion years, opposes mandatory post-quantum upgrades"
+  },
+  {
+   "rubric": "alert",
+   "at": "2026-12-21T14:46:43.990Z",
+   "title": "Молния: Биткоин (BTC) −1,4% за 4 часа"
   }
  ],
  "plan": {
@@ -7538,9 +7568,9 @@
  "moves": {
   "bitcoin": {
    "id": "bitcoin",
-   "at": "2026-12-20T15:01:31.834Z",
-   "price": 46145,
-   "change": -2.0422
+   "at": "2026-12-21T14:46:43.990Z",
+   "price": 44690,
+   "change": -1.354450461284895
   },
   "ethereum": {
    "id": "ethereum",
@@ -7649,7 +7679,7 @@
   "news": 1,
   "heatmap": 1,
   "board": 0,
-  "alert": 1,
+  "alert": 2,
   "ta": 1,
   "number": 1,
   "ifbought": 1,
