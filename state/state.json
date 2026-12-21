@@ -92,7 +92,8 @@
   "2026-12-21:market": "done",
   "2026-12-21:news": "done",
   "2026-12-21:flex1": "done",
-  "2026-12-21:news2": "done"
+  "2026-12-21:news2": "done",
+  "2026-12-21:flex2": "done"
  },
  "attempts": {
   "2026-12-07:news2": 1,
@@ -106,119 +107,6 @@
   "2026-12-19:news": 1
  },
  "drafts": {
-  "128": {
-   "id": "128",
-   "rubric": "why",
-   "kind": "post",
-   "job": {
-    "rubric": "why"
-   },
-   "track": {
-    "coinId": "ethereum",
-    "symbol": "ETH",
-    "price": 1465.18
-   },
-   "memory": {
-    "kind": "coin",
-    "key": "ethereum",
-    "tokens": [
-     "почему",
-     "эфир",
-     "вырос"
-    ],
-    "entities": [
-     "ethereum"
-    ]
-   },
-   "sources": [
-    {
-     "name": "MarketWatch",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQURsTFZCeUw3SXB1OTRkU0hpTWV1SnZSQ3pZekktTElwSkRtOEVHazQ4OFI3dVdnSE5fMjVRYkc4Z3dBbWNyMjhEZ2g3U0xWWkhxNktOU3VadlBUb0NuZGF3U0hLR092VjV1eW5pdmV5SllKbENncFdTRktCeU82RWJXTmd1d294ZmtFMlVvQUxiQ0gzR3BQNkxQNVo2MGcyaWRlVlZIeXRzMmhIMTIxU0RCN3c3cDNqYzdj?oc=5",
-     "tier": 2
-    },
-    {
-     "name": "The Block",
-     "url": "https://www.theblock.co/news/ecosystems/2026-12-17-ethereum-foundation-researchers-found-a-much-more-devastating-attack-on-elliptic-curve-cryptography-justin-drake-says-455926",
-     "tier": 2
-    },
-    {
-     "name": "Fortune",
-     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE01cExUaHB6eGpsdjJMcDRwaldYM1pTNV8yWXBHaTNvMEdkVUp0WnhiOEo2Y0x5LVAwV21BbElJaUU2VFlzdW1JWGlOZm4telEyWXhraUdZeDdiZVNFS0MweXJrZ3pudF9o?oc=5",
-     "tier": 2
-    }
-   ],
-   "newsAt": null,
-   "pct": [
-    [
-     1160,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     0,
-     [
-      "7д"
-     ]
-    ],
-    [
-     620,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": null,
-   "title": "Почему Эфир вырос",
-   "status": "expired",
-   "createdAt": "2026-12-17T16:01:31.529Z",
-   "quotes": [
-    {
-     "symbol": "ETH",
-     "priceText": "1 465 $",
-     "changeText": "+11,6% за сутки",
-     "up": true
-    }
-   ],
-   "hooks": [
-    "+11,6% за сутки: эфир опередил рыночные монеты",
-    "Эфир поднялся до 1 465 $ за сутки",
-    "Эфир вырос на 11,6% за сутки быстрее биткоина"
-   ],
-   "hookTypes": [
-    "number",
-    "fact",
-    "context"
-   ],
-   "hookIdx": 0,
-   "body": "Эфир — блокчейн-платформа для децентрализованных приложений и второй по капитализации актив. За 24 часа монета подорожала на 11,6% до 1 465 $, по данным MarketWatch. За 7 дней динамика составляет 0,0%.\n\nЯвной фундаментальной причины для роста нет. Подобные движения возникают из-за переноса ликвидности и закрытия коротких позиций. Биткоин за 24 часа прибавил 6,2%.\n\n👍 — жду роста, 👎 — жду коррекции",
-   "original": "Рубрика «Почему это случилось». Монета из ДАННЫХ двинулась сильнее остальных крупных монет за сутки. Одной фразой — что это за проект. Причину бери ТОЛЬКО из блока НОВОСТИ ПРО МОНЕТУ. Если его нет или причина там не видна — честно скажи, что явного повода не видно, и объясни, почему такие рывки вообще бывают, без выдумок.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −2,5% за 4 часа: биткоин достиг суточного минимума 43 672 $\n— Оттоки из спотовых биржевых фондов давят на биткоин\n— Биткоин подорожал к недельному максимуму\n— Майнеры обеспечивают работу сети биткоина за вознаграждение\n— Оттоки из биткоин-ETF составили семь миллиардов долларов\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Закончи голосованием реакциями по теме поста: два спокойных варианта с разными эмодзи — про ожидание, не про действия «покупаю/продаю». Например «👍 — жду продолжения снижения, 👎 — жду восстановления». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"монета\": \"Эфир (ETH)\",\n  \"место по капитализации\": \"№2\",\n  \"цена сейчас\": \"1 465 $\",\n  \"за 24 часа\": \"+11,6%\",\n  \"за 7 дней\": \"0,0%\",\n  \"биткоин за 24 часа\": \"+6,2%\"\n}\n\nНОВОСТИ ПРО МОНЕТУ (источник причины, не пересказывай дословно):\n- ETH price range on Dec 17, 2026 at 11am EST Crypto Prediction Market (Robinhood)\n- Ethereum leads way as large cryptocurrencies post increases (MarketWatch)\n- AI-Generated Attack on Bitcoin and Ethereum Cryptography Goes Public but Stays Impractical (The Hacker News)\n- ETH price range on Dec 17, 2026 at 10am EST Crypto Prediction Market (Robinhood)\n- Ethereum Foundation researchers found a ‘much more devastating’ attack on elliptic curve cryptography, Justin Drake says (The Block)\n- Current price of Ethereum for December 17, 2026 (Fortune)\n\nДРУГИЕ НОВОСТИ ДНЯ (только для общего контекста):\n- CEO Strategy допустил переход биткоина на постквантовую криптографию в начале 2027 года (Incrypted)\n- US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000 (Bitcoin Magazine)\n- US Jobless Claims Fall to 181,000 as Housing Starts Slide, Bitcoin Tops $46,000 (Bitcoin Magazine)\n- Сенаторы США решили пригласить на слушания председателя совета директоров Nvidia (ForkLog)\n- Crypto thefts double to $10 billion in 2026 after record Binance heist, researchers say (Reuters)\n- Crypto thefts double to $10 billion in 2026 after record Binance heist, researchers say (Reuters)\n- Morning Minute: AI Takes Aim at Bitcoin’s Cryptography (Decrypt)\n- EU adopts new Russia sanctions package targeting athletes and crypto (Reuters)",
-   "allowed": [
-    2,
-    1465,
-    11.6,
-    0,
-    6.2,
-    17,
-    2026,
-    11,
-    17,
-    2026,
-    10,
-    17,
-    2026
-   ],
-   "mode": "strict",
-   "ending": "vote",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "photoFileId": "AgACAgIAAxkDAAOrayQH8coZKPZA871F7kivIBea0z0AAkckaxvXVCBJIsy0IDASS9wBAAMCAAN3AAM9BA",
-   "ownerMessageId": 171
-  },
   "129": {
    "id": "129",
    "rubric": "heatmap",
@@ -3714,6 +3602,80 @@
     "fixed": []
    },
    "ownerMessageId": 208
+  },
+  "162": {
+   "id": "162",
+   "rubric": "followup",
+   "kind": "text",
+   "job": {
+    "rubric": "followup",
+    "postMid": 75
+   },
+   "track": {
+    "coinId": "ethereum",
+    "symbol": "ETH",
+    "price": 1480.69
+   },
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": [
+    [
+     1030,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     600,
+     [
+      "?"
+     ]
+    ],
+    [
+     330,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 75,
+   "title": "Что было дальше: +10,3% за сутки: эфир достиг 1 575 $",
+   "status": "pending",
+   "createdAt": "2026-12-21T16:01:37.362Z",
+   "hooks": [
+    "Эфир опустился до 1 481 $ после роста",
+    "Эфир потерял 6,0% после отметки 1 575 $",
+    "Эфир снизился до 1 481 $ с момента публикации 19 декабря"
+   ],
+   "hookTypes": [
+    "cause",
+    "context",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "После публикации 19 декабря о росте эфира до 1 575 $ цена актива снизилась на 6,0% и достигла 1 481 $.\n\n👍 — жду продолжения снижения, 👎 — жду восстановления.",
+   "original": "Рубрика «Что было дальше». Пост выходит ответом на старый пост канала. В ДАННЫХ — о чём был тот пост и как с тех пор изменилась цена. Коротко: напомни суть одной фразой и покажи, что случилось с ценой. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин снизился до 46 145 $ за час\n— Эфир снизился на 1,7% за час и пробил 1 500 $\n— Биткоин продолжил снижение после фиксации предыдущих минимумов\n— Сэйлор оценил время взлома ключей биткоина в 4 квадриллиона лет\n— −1,4% за 4 часа: биткоин пробил 45 000 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n2) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Закончи голосованием реакциями по теме поста: два спокойных варианта с разными эмодзи — про ожидание, не про действия «покупаю/продаю». Например «👍 — жду продолжения снижения, 👎 — жду восстановления». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"о чём был пост\": \"+10,3% за сутки: эфир достиг 1 575 $\",\n  \"когда вышел\": \"19 декабря в 09:56\",\n  \"монета\": \"Эфир (ETH)\",\n  \"цена в момент поста\": \"1 575 $\",\n  \"цена сейчас\": \"1 481 $\",\n  \"изменение с момента поста\": \"−6,0%\",\n  \"за последние 24 часа\": \"−3,3%\"\n}",
+   "allowed": [
+    10.3,
+    1575,
+    19,
+    9,
+    56,
+    1575,
+    1481,
+    6,
+    3.3
+   ],
+   "mode": "strict",
+   "ending": "vote",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 211
   }
  },
  "queue": [],
@@ -3789,7 +3751,7 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-21T15:46:38.669Z",
+ "lastAlertCheck": "2026-12-21T16:01:37.362Z",
  "lastPlanDate": "2026-12-21",
  "newsUsed": [
   {
@@ -3852,11 +3814,11 @@
   }
  ],
  "lastEndings": [
-  "plain",
   "vote",
   "punch",
   "plain",
-  "punch"
+  "punch",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -3868,7 +3830,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 162,
+ "nextId": 163,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7102,6 +7064,11 @@
    "rubric": "alert",
    "at": "2026-12-21T14:46:43.990Z",
    "title": "Молния: Биткоин (BTC) −1,4% за 4 часа"
+  },
+  {
+   "rubric": "followup",
+   "at": "2026-12-21T16:01:37.362Z",
+   "title": "Что было дальше: +10,3% за сутки: эфир достиг 1 575 $"
   }
  ],
  "plan": {
@@ -7232,7 +7199,9 @@
  "replies": {
   "2026-12-11:dm:544850097": 1
  },
- "followed": {},
+ "followed": {
+  "75": "2026-12-21T16:01:37.362Z"
+ },
  "lastReport": "2026-12-20",
  "calendarWarned": null,
  "moves": {
