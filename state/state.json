@@ -93,7 +93,8 @@
   "2026-12-22:news": "done",
   "2026-12-22:flex1": "done",
   "2026-12-22:news2": "done",
-  "2026-12-22:flex2": "done"
+  "2026-12-22:flex2": "done",
+  "2026-12-22:heatmap": "done"
  },
  "attempts": {
   "2026-12-08:news2": 1,
@@ -3683,6 +3684,203 @@
    },
    "photoFileId": "AgACAgIAAxkDAAPbayqfx6g5ux8sjKOR91LMbshQBp8AAkkkaxvGj1lJ0KztxhENmDkBAAMCAAN3AAM9BA",
    "ownerMessageId": 219
+  },
+  "171": {
+   "id": "171",
+   "rubric": "heatmap",
+   "kind": "post",
+   "job": {
+    "rubric": "heatmap"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": [
+    [
+     100,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     880,
+     [
+      "?"
+     ]
+    ],
+    [
+     640,
+     [
+      "?"
+     ]
+    ],
+    [
+     990,
+     [
+      "?"
+     ]
+    ],
+    [
+     790,
+     [
+      "?"
+     ]
+    ],
+    [
+     270,
+     [
+      "?"
+     ]
+    ],
+    [
+     2910,
+     [
+      "?"
+     ]
+    ],
+    [
+     1060,
+     [
+      "?"
+     ]
+    ],
+    [
+     1050,
+     [
+      "?"
+     ]
+    ],
+    [
+     890,
+     [
+      "?"
+     ]
+    ],
+    [
+     10,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     60,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     80,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     250,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     320,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     310,
+     [
+      "?"
+     ]
+    ],
+    [
+     70,
+     [
+      "?"
+     ]
+    ],
+    [
+     210,
+     [
+      "?"
+     ]
+    ],
+    [
+     40,
+     [
+      "?"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "Итоги дня",
+   "status": "pending",
+   "createdAt": "2026-12-22T19:01:30.387Z",
+   "quotes": null,
+   "hooks": [
+    "Bitmax решила ликвидировать резерв из 551,5 BTC",
+    "Спад полупроводников ограничил подъем биткоина до 1,0%",
+    "Canton опередил топ-30 с ростом на 8,8% за сутки"
+   ],
+   "hookTypes": [
+    "who",
+    "cause",
+    "context"
+   ],
+   "hookIdx": 0,
+   "body": "Биткоин вырос на 1,0% за 24 часа, а в топ-30 прибавили 12 монет. Лидером стал Canton с +8,8% за сутки, Figure Heloc потерял 6,4%. В мемкоинах DOGE вырос на 0,1%, TRUMP просел на 2,5%.\n\nЮжнокорейская Bitmax объявила о продаже всех 551,5 BTC в USDT с убытком 50%, сообщает Cointelegraph.\n\n👍 — жду укрепления альткоинов, 👎 — жду новой волны спада",
+   "original": "Рубрика «Итоги дня» — вечерний пост к картинке с тепловой картой топ-30 монет (зелёные выросли, красные упали). Это единственный пост за день про альткоины и мемы, поэтому главное здесь — они. Одной фразой — каким был день (биткоин коротко). Дальше: кто из альтов выстрелил и кто провалился, что с мемкоинами, у кого рекорд, что ищут на CoinGecko — только из ДАННЫХ, коротко, с цифрами, без перечисления всего подряд: выбери самое интересное. В конце одной-двумя фразами — главная новость дня из НОВОСТЕЙ, если она есть. Без списков со значками — короткие абзацы.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −4,4% за сутки: рынок закрылся снижением большинства альткоинов\n— Оттоки из спотовых фондов вновь ускорили снижение биткоина\n— Запрет ставок на гибель ограничит рынки предсказаний\n— −0,3% за 4 часа: биткоин торгуется по 45 347 $\n— Трейдеры Solana оценивают влияние снижения на 18,0% за 30 дней\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Закончи голосованием реакциями по теме поста: два спокойных варианта с разными эмодзи — про ожидание, не про действия «покупаю/продаю». Например «👍 — жду продолжения снижения, 👎 — жду восстановления». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"дата\": \"22 декабря\",\n  \"монет из топ-30, которые выросли за сутки\": \"12 из 30\",\n  \"монет из топ-30, которые упали за сутки\": \"18 из 30\",\n  \"биткоин за 24 часа\": \"+1,0%\",\n  \"лучшая из топ-30\": \"Canton (CC) +8,8%\",\n  \"худшая из топ-30\": \"Figure Heloc (FIGR_HELOC) −6,4%\",\n  \"альты дня (топ-100 без главных монет): сильнее всех выросли\": \"APEPE +9,9%, CC +8,8%, ALGO +7,9%, OKB +2,7%\",\n  \"альты дня: сильнее всех упали\": \"BTW −29,1%, HASH −10,6%, LIT −10,5%, SKY −8,9%\",\n  \"мемкоины за сутки\": \"DOGE +0,1%, SHIB +0,6%, PEPE +0,8%, TRUMP −2,5%, SPX −3,2%, PENGU −3,2%\",\n  \"новый рекорд цены за сутки\": \"Circle USYC (USYC) 1,15 $, Invesco Short Duration US Government Securities Fund (USTB) 11,32 $, Janus Henderson Anemoy AAA CLO Fund (JAAA) 1,06 $\",\n  \"что больше всего ищут на CoinGecko\": \"ONDO −3,1%, BTC +0,7%, VVV −2,1%, ETH −0,4%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin holds near $45K as chip stocks fall, investors await US inflation data (Cointelegraph, профильное издание) — Bitcoin struggled to regain momentum as semiconductor stocks slid and December ETF outflows neared $2 billion.\n- 'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K (Decrypt, профильное издание) — Futures and options positions sit at record highs in coin terms, while most Bitcoin is now held at a loss, according to the analytics firm.\n- Крупнейший южнокорейский публичный держатель биткоина распродаст активы с убытком 50% (Bits.media, профильное издание) — Компания Bitmax, крупнейший южнокорейский торгуемый на бирже держатель биткоина, объявила о намерении до конца года обменять на стейблкоины USDT весь свой запас первой криптовалюты, 551,5 BTC.\n- South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin (Cointelegraph, профильное издание) — South Korea’s Bitmax plans to convert all its Bitcoin into USDt, citing uncertainty over Bitcoin’s short-term recovery.\n- Crypto firms join forces to protect Ethereum against quantum computing threats (A News, пересказ)\n- Crypto firms join forces to protect Ethereum against quantum computing threats (Anadolu Ajansı, пересказ)",
+   "allowed": [
+    22,
+    12,
+    30,
+    18,
+    30,
+    1,
+    8.8,
+    6.4,
+    9.9,
+    8.8,
+    7.9,
+    2.7,
+    29.1,
+    10.6,
+    10.5,
+    8.9,
+    0.1,
+    0.6,
+    0.8,
+    2.5,
+    3.2,
+    3.2,
+    1.15,
+    11.32,
+    1.06,
+    3.1,
+    0.7,
+    2.1,
+    0.4,
+    45,
+    2,
+    45,
+    50,
+    551.5
+   ],
+   "mode": "strict",
+   "ending": "vote",
+   "exempt": [],
+   "priceCheck": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 45259
+   },
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAPcayrJRLyAsoWH8LaHLYnj3Eb4AwcAAsElaxvGj1lJ_n5t56KXOJsBAAMCAAN3AAM9BA",
+   "ownerMessageId": 220
   }
  },
  "queue": [],
@@ -3762,7 +3960,7 @@
   "2026-12-21:move": 2,
   "2026-12-22:move": 1
  },
- "lastAlertCheck": "2026-12-22T18:46:41.776Z",
+ "lastAlertCheck": "2026-12-22T19:01:30.387Z",
  "lastPlanDate": "2026-12-22",
  "newsUsed": [
   {
@@ -3825,11 +4023,11 @@
   }
  ],
  "lastEndings": [
-  "more",
   "punch",
   "vote",
   "plain",
-  "more"
+  "more",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -3841,7 +4039,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 171,
+ "nextId": 172,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7317,6 +7515,11 @@
    "rubric": "asset",
    "at": "2026-12-22T16:02:39.665Z",
    "title": "Обзор: Solana"
+  },
+  {
+   "rubric": "heatmap",
+   "at": "2026-12-22T19:01:30.387Z",
+   "title": "Итоги дня"
   }
  ],
  "plan": {
@@ -7587,7 +7790,7 @@
   "asset": 1,
   "onchain": 0,
   "news": 0,
-  "heatmap": 1,
+  "heatmap": 0,
   "board": 1,
   "alert": 0,
   "ta": 1,
