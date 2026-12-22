@@ -91,7 +91,8 @@
   "2026-12-21:heatmap": "done",
   "2026-12-22:market": "done",
   "2026-12-22:news": "done",
-  "2026-12-22:flex1": "done"
+  "2026-12-22:flex1": "done",
+  "2026-12-22:news2": "done"
  },
  "attempts": {
   "2026-12-08:news2": 1,
@@ -3757,25 +3758,9 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-22T13:16:43.736Z",
+ "lastAlertCheck": "2026-12-22T13:31:33.296Z",
  "lastPlanDate": "2026-12-22",
  "newsUsed": [
-  {
-   "key": "bitcoin+blackrock+etf+ethereum+fed+ripple",
-   "tokens": [
-    "facts",
-    "bitcoin",
-    "etfs",
-    "drew",
-    "weekly",
-    "outflows",
-    "902m",
-    "morgan",
-    "stanley",
-    "added"
-   ],
-   "at": "2026-12-20T13:31:17.263Z"
-  },
   {
    "key": "binance+bitcoin+blackrock+coinbase+etf+fed+hack+quant-network+rain+record+strategy",
    "tokens": [
@@ -3822,14 +3807,25 @@
     "inflows"
    ],
    "at": "2026-12-22T08:31:24.187Z"
+  },
+  {
+   "key": "regulation+trump",
+   "tokens": [
+    "конгресс",
+    "одобрил",
+    "законопроект",
+    "death",
+    "bets"
+   ],
+   "at": "2026-12-22T13:31:33.296Z"
   }
  ],
  "lastEndings": [
-  "punch",
   "vote",
   "plain",
   "more",
-  "punch"
+  "punch",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -3841,7 +3837,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 168,
+ "nextId": 169,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6401,6 +6397,44 @@
     ]
    },
    "gist": "После сообщений об опасениях в сфере информационной безопасности отток капитала из биржевых фондов продолжился и составил 216,6 миллиона долларов. В отличие от биткоина, фонды на базе эфириума зафиксировали приток средств уже третий день подряд, по данным Crypto News. Общий отток затронул биржевые фонды на биткоин по данным PrimeXBT."
+  },
+  "85": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Запрет ставок на гибель ограничит рынки предсказаний",
+   "hookType": "cause",
+   "ending": "vote",
+   "at": "2026-12-22T13:31:33.296Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "memory": {
+    "kind": "news",
+    "key": "regulation+trump",
+    "tokens": [
+     "конгресс",
+     "одобрил",
+     "законопроект",
+     "death",
+     "bets",
+     "congress",
+     "passes",
+     "bill",
+     "prediction",
+     "markets",
+     "policy",
+     "house",
+     "banning",
+     "sending",
+     "trump",
+     "desk"
+    ],
+    "entities": [
+     "regulation",
+     "trump"
+    ]
+   },
+   "gist": "Палата представителей Конгресса США одобрила законопроект DEATH BETS Act. Документ запрещает контракты на войны, терроризм и гибель людей, сообщают ForkLog и CoinDesk. Проект направлен на подпись Дональду Трампу. Закон станет первым федеральным регулированием платформ прогнозов. Ограничения не затронут спортивный сегмент. 👍 — жду порядка в отрасли, 👎 — жду"
   }
  },
  "polls": {
@@ -7213,6 +7247,11 @@
    "rubric": "quiz",
    "at": "2026-12-22T11:02:07.878Z",
    "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-22T13:31:33.296Z",
+   "title": "Конгресс США одобрил законопроект DEATH BETS Act"
   }
  ],
  "plan": {
@@ -7476,7 +7515,7 @@
  "layouts": {
   "asset": 0,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 1,
   "alert": 2,
