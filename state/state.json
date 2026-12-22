@@ -90,7 +90,8 @@
   "2026-12-21:flex2": "done",
   "2026-12-21:heatmap": "done",
   "2026-12-22:market": "done",
-  "2026-12-22:news": "done"
+  "2026-12-22:news": "done",
+  "2026-12-22:flex1": "done"
  },
  "attempts": {
   "2026-12-08:news2": 1,
@@ -104,37 +105,6 @@
   "2026-12-21:heatmap": 1
  },
  "drafts": {
-  "133": {
-   "id": "133",
-   "rubric": "quiz",
-   "kind": "quiz",
-   "job": {
-    "rubric": "quiz"
-   },
-   "track": null,
-   "memory": null,
-   "sources": null,
-   "newsAt": null,
-   "pct": null,
-   "replyTo": null,
-   "title": "Викторина: Какая доля всех биткоинов, которые вообще будут существовать, уже добыта?",
-   "status": "published",
-   "createdAt": "2026-12-18T11:01:33.795Z",
-   "poll": {
-    "kind": "supply",
-    "question": "Какая доля всех биткоинов, которые вообще будут существовать, уже добыта?",
-    "options": [
-     "Около 80%",
-     "Около 65%",
-     "Около 96%",
-     "Около 50%"
-    ],
-    "correct": 2,
-    "explanation": "Добыто 20 124 391 из 21 млн. Награда майнерам делится пополам раз в четыре года, поэтому последние монеты добудут только около 2140 года."
-   },
-   "pollMeta": null,
-   "ownerMessageId": 177
-  },
   "135": {
    "id": "135",
    "rubric": "asset",
@@ -3682,6 +3652,37 @@
     "fixed": []
    },
    "ownerMessageId": 215
+  },
+  "167": {
+   "id": "167",
+   "rubric": "quiz",
+   "kind": "quiz",
+   "job": {
+    "rubric": "quiz"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
+   "status": "pending",
+   "createdAt": "2026-12-22T11:02:07.878Z",
+   "poll": {
+    "kind": "leader",
+    "question": "Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
+    "options": [
+     "Solana (SOL)",
+     "Monero (XMR)",
+     "Chainlink (LINK)",
+     "Canton (CC)"
+    ],
+    "correct": 3,
+    "explanation": "Canton (CC) +16,2% за 7 дней. Биткоин за то же время +1,5%."
+   },
+   "pollMeta": null,
+   "ownerMessageId": 216
   }
  },
  "queue": [],
@@ -3756,7 +3757,7 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-22T10:46:42.731Z",
+ "lastAlertCheck": "2026-12-22T11:02:07.878Z",
  "lastPlanDate": "2026-12-22",
  "newsUsed": [
   {
@@ -3840,7 +3841,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 167,
+ "nextId": 168,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7207,6 +7208,11 @@
    "rubric": "sequel",
    "at": "2026-12-22T08:31:24.187Z",
    "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов"
+  },
+  {
+   "rubric": "quiz",
+   "at": "2026-12-22T11:02:07.878Z",
+   "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?"
   }
  ],
  "plan": {
