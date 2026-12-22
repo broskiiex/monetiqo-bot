@@ -89,7 +89,8 @@
   "2026-12-21:news2": "done",
   "2026-12-21:flex2": "done",
   "2026-12-21:heatmap": "done",
-  "2026-12-22:market": "done"
+  "2026-12-22:market": "done",
+  "2026-12-22:news": "done"
  },
  "attempts": {
   "2026-12-08:news2": 1,
@@ -103,160 +104,6 @@
   "2026-12-21:heatmap": 1
  },
  "drafts": {
-  "132": {
-   "id": "132",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "64"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 44631
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+blackrock+etf+ethereum+fed+quant-network+record+regulation+sec+tether",
-    "tokens": [
-     "nasdaq",
-     "secures",
-     "approval",
-     "list",
-     "graniteshares",
-     "ether",
-     "etfs",
-     "bitcoin",
-     "lose",
-     "782m",
-     "days",
-     "slips",
-     "below",
-     "issues",
-     "landmark",
-     "action",
-     "letter",
-     "wisdomtree",
-     "tokenized",
-     "shares",
-     "continues",
-     "fluctuate",
-     "outflows",
-     "macro",
-     "pressure",
-     "four",
-     "sessions",
-     "erased",
-     "809m",
-     "inflows",
-     "квантовая",
-     "паника",
-     "толкнула",
-     "биткоин",
-     "крайне",
-     "медвежью",
-     "зону",
-     "jpmorgan",
-     "altcoins",
-     "advance",
-     "billion",
-     "reclaims",
-     "spot",
-     "usdt",
-     "balchunas",
-     "likens",
-     "slump",
-     "2002",
-     "rattles",
-     "stocks",
-     "chain",
-     "rally",
-     "fades",
-     "ethereum",
-     "outperforms"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "sec",
-     "fed",
-     "tron",
-     "regulation",
-     "blackrock",
-     "record",
-     "tether",
-     "ethereum",
-     "quant-network"
-    ]
-   },
-   "sources": [
-    {
-     "name": "Incrypted",
-     "url": "https://incrypted.com/kvantovaya-panyka-tolknula-bytkoyn-v-krayne-medvezhyu-zonu-jpmorgan/",
-     "tier": 2
-    },
-    {
-     "name": "Cointelegraph",
-     "url": "https://cointelegraph.com/markets/ether-reclaims-usdt-largest-bitcoin-below?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-     "tier": 2
-    },
-    {
-     "name": "Proactive financial news",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOLWJ5THNEQ1RobUpiaXVxN29mVDRuaW53X1N5NEhHUlBWT21PSDMxdURiR3VuWVlBVGVQMkhzT19aOE1mV1RDSEFUdmxoU0VFalhvOWNRNUxkVWhfSDl6RlZQZ2RLUnJ5bnYxZmJJUHNlbVNwZ085QVpyeERKVHNpT0JHYmtRMHhtZjR1dDQ4di1fLXNsWk5IaWFsLVpRLVNzWndmbld4NC1VNnctNXJSUlRSM29oTEtEd0YydFRNTzlXVGNoS3BHenpQbncwVWZOWDJXeHFtTmRCSlNLRTBzTjc4OEVNcHRjQ2UxeXotWUg2Ukk?oc=5",
-     "tier": 2
-    }
-   ],
-   "newsAt": 1797580643000,
-   "pct": [
-    [
-     400,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 64,
-   "title": "Продолжение: Оттоки из спотовых биржевых фондов давят на биткоин",
-   "status": "published",
-   "createdAt": "2026-12-18T08:31:18.462Z",
-   "hooks": [
-    "4,0% за сутки: продолжение оттоков привело к новым минимумам",
-    "Рекордный шорт по фонду IBIT усилил давление на биткоин",
-    "Эфир вернул вторую строчку капитализации на фоне оттоков у лидера"
-   ],
-   "hookTypes": [
-    "number",
-    "cause",
-    "context"
-   ],
-   "hookIdx": 0,
-   "body": "После сообщений об оттоке 782 миллиона долларов за четыре дня ситуация изменилась, и оттоки превысили миллиард долларов. По данным Incrypted, объем ставок на падение фонда BlackRock достиг исторического максимума.\n\nБанк зафиксировал экстремальные значения своего индикатора импульса.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Майнеры обеспечивают работу сети биткоина за вознаграждение\n— Оттоки из биткоин-ETF составили семь миллиардов долларов\n— +10,9% за сутки: эфир возглавил рост активов топ-30\n— Биткоин снизился на 2,4% за 4 часа\n— Капитализация крипторынка снизилась на 3,0% за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"16 декабря в 15:31\",\n    \"заголовок\": \"Оттоки из спотовых биржевых фондов давят на биткоин\",\n    \"что мы тогда писали\": \"По данным Bitcoin News, оттоки средств из биткоин фондов составили 782 миллиона долларов за четыре дня, на фоне чего актив снизился на 4,0% за сутки. 👍 — жду продолжения оттоков, 👎 — жду возврата притока средств\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Квантовая паника толкнула биткоин в «крайне медвежью зону» — JPMorgan (Incrypted, профильное издание) — Короткие позиции в спотовом биткоин-ETF BlackRock IBIT достигли исторического максимума. Индикатор импульса JPMorgan опустился ниже -2 — до рекордного минимума. Аналитики банка ожидают, что после января 2027 года разработчики могут достичь широкого консенсуса по квантово-устойчив\n- Bitcoin Slips While Ether and Altcoins Advance as ETF Outflows Top $1 Billion (BigGo Finance, пересказ)\n- Ether reclaims No. 2 spot from USDT as Bitcoin slips below $45K (Cointelegraph, профильное издание) — Ether regained its position as the second-largest cryptocurrency as social media optimism reached a five-month high and ETH ETF inflows rebounded.\n- Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks (Yahoo Finance, пересказ)\n- Balchunas Likens Bitcoin ETF Slump to QQQ in 2002 as Fed Rattles Stocks (BeInCrypto, пересказ)",
-   "allowed": [
-    16,
-    15,
-    31,
-    782,
-    4,
-    2,
-    2027,
-    1,
-    2,
-    45,
-    2002,
-    2002
-   ],
-   "mode": "strict",
-   "ending": "punch",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 176
-  },
   "133": {
    "id": "133",
    "rubric": "quiz",
@@ -3687,6 +3534,154 @@
     "fixed": []
    },
    "ownerMessageId": 214
+  },
+  "166": {
+   "id": "166",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "80"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 45125
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+dogecoin+etf+ethereum+hack+quant-network+record+ripple+strategy",
+    "tokens": [
+     "nasdaq",
+     "secures",
+     "approval",
+     "list",
+     "graniteshares",
+     "ether",
+     "etfs",
+     "bitcoin",
+     "lose",
+     "782m",
+     "days",
+     "slips",
+     "below",
+     "issues",
+     "landmark",
+     "action",
+     "letter",
+     "wisdomtree",
+     "tokenized",
+     "shares",
+     "continues",
+     "fluctuate",
+     "outflows",
+     "macro",
+     "pressure",
+     "four",
+     "sessions",
+     "erased",
+     "809m",
+     "inflows",
+     "квантовая",
+     "паника",
+     "толкнула",
+     "биткоин",
+     "крайне",
+     "медвежью",
+     "зону",
+     "jpmorgan",
+     "altcoins",
+     "advance",
+     "billion",
+     "reclaims",
+     "spot",
+     "usdt",
+     "balchunas",
+     "likens",
+     "slump",
+     "2002",
+     "rattles",
+     "stocks",
+     "chain",
+     "rally",
+     "fades",
+     "ethereum",
+     "outperforms",
+     "bleed",
+     "million",
+     "single",
+     "week",
+     "withdrawal"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "sec",
+     "fed",
+     "tron",
+     "regulation",
+     "blackrock",
+     "record",
+     "tether",
+     "ethereum",
+     "quant-network",
+     "strategy",
+     "rain",
+     "hack",
+     "coinbase",
+     "binance"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMUhjUDlfN1lHeFVnNVZvN1FNUVp1ekp2cEV6eENDd2ptdWVQYTZmaUVHQUJ4U3ZLRjFlajJLWklaUjctSTdYeHpFS2N2eHJRQVdyU3lNc0FQWmFkTXRhQVYyOEROSmhya1RZYVp4ekJBd1l2cWhfbHo1dmZGbTNTangyY2xXblJ2N3ZCM01uRHNmcDA1SWlLbEFBZVFOM0lsU0Jjb3JjUVBHZ2Y5WVQxclVB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "Bits.media",
+     "url": "https://bits.media/investory-bitkoin-etf-nashli-prichinu-prodat-pai-s-ubytkom/",
+     "tier": 2
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPalhET3FfLWZhb21nbFhXNFZYbGpNMHhBb3hpZUZqWVZnWWxKcm1Edm1zbGJPdEdvWXdrSW5MNEpUSHNEMjI1OHdyVjQyZ3dzZUp5MUhMNlM3X3g2YjZXYm9sdHVvaXBBb1Ntb3VHSjQxWFZJTFNmVnNOaS1lcFZQTGVIS05UbGJTSkp5alVwR0xPMHVBR28xd3MzalQ2Yk5qcWZBdUllQXJfU2dJMzdrRHRBVnpGY19kaUxz?oc=5",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1797926550000,
+   "pct": [],
+   "replyTo": 80,
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов",
+   "status": "pending",
+   "createdAt": "2026-12-22T08:31:24.187Z",
+   "hooks": [
+    "Оттоки из спотовых фондов вновь ускорили снижение биткоина"
+   ],
+   "hookTypes": [
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "После сообщений об опасениях в сфере информационной безопасности отток капитала из биржевых фондов продолжился и составил 216,6 миллиона долларов.\n\nВ отличие от биткоина, фонды на базе эфириума зафиксировали приток средств уже третий день подряд, по данным Crypto News.\n\nОбщий отток затронул биржевые фонды на биткоин по данным PrimeXBT.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Эфир снизился на 1,7% за час и пробил 1 500 $\n— Биткоин продолжил снижение после фиксации предыдущих минимумов\n— Сэйлор оценил время взлома ключей биткоина в 4 квадриллиона лет\n— −1,4% за 4 часа: биткоин пробил 45 000 $\n— −4,4% за сутки: рынок закрылся снижением большинства альткоинов\nНи один заголовок не начинай с цифры.\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"21 декабря в 12:02\",\n    \"заголовок\": \"Биткоин продолжил снижение после фиксации предыдущих минимумов\",\n    \"что мы тогда писали\": \"В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs shed $216.6 million as Ethereum funds log a third day of inflows (PrimeXBT, пересказ)\n- Bitcoin ETFs shed $216.6m as Ethereum funds see third day of inflows (Crypto News, пересказ)\n- Bitcoin Falls Below $45,000 as the ETF Exodus Continues (www.trendingtopics.eu, пересказ)\n- What Does the iShares Bitcoin ETF (ASX:IBIT) Offer Investors Seeking Bitcoin Exposure on the ASX? (Kalkine, пересказ)\n- Bitcoin trades near $45,000 as ETF outflows continue | The Moon Show (Howl.link, пересказ)",
+   "allowed": [
+    21,
+    12,
+    2,
+    216.6,
+    216.6,
+    45,
+    45
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 215
   }
  },
  "queue": [],
@@ -3761,18 +3756,9 @@
   "2026-12-20:move": 1,
   "2026-12-21:move": 2
  },
- "lastAlertCheck": "2026-12-22T08:16:40.309Z",
+ "lastAlertCheck": "2026-12-22T08:31:24.187Z",
  "lastPlanDate": "2026-12-22",
  "newsUsed": [
-  {
-   "key": "bitcoin+blackrock+dogecoin+etf+ethereum+hyperliquid+ripple+solana",
-   "tokens": [
-    "range",
-    "2026",
-    "prediction"
-   ],
-   "at": "2026-12-20T08:31:19.809Z"
-  },
   {
    "key": "bitcoin+blackrock+etf+ethereum+fed+ripple",
    "tokens": [
@@ -3821,14 +3807,28 @@
     "upgrades"
    ],
    "at": "2026-12-21T13:31:26.331Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+dogecoin+etf+ethereum+hack+quant-network+record+ripple+strategy",
+   "tokens": [
+    "bitcoin",
+    "etfs",
+    "shed",
+    "million",
+    "ethereum",
+    "funds",
+    "third",
+    "inflows"
+   ],
+   "at": "2026-12-22T08:31:24.187Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "vote",
   "plain",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3840,7 +3840,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 166,
+ "nextId": 167,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6202,7 +6202,9 @@
      "binance"
     ]
    },
-   "gist": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности."
+   "gist": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-22T08:31:24.187Z"
   },
   "81": {
    "rubric": "news",
@@ -7101,6 +7103,11 @@
    "rubric": "market",
    "at": "2026-12-22T06:01:46.919Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-22T08:31:24.187Z",
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов"
   }
  ],
  "plan": {
