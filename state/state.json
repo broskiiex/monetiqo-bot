@@ -3743,7 +3743,7 @@
  "recentMovers": [],
  "alerts": {
   "bitcoin": "2026-12-22T14:47:01.432Z",
-  "ethereum": "2026-12-21T09:01:43.690Z"
+  "ethereum": "2026-12-22T20:31:24.341Z"
  },
  "ath": {},
  "counters": {
@@ -3757,9 +3757,9 @@
   "2026-12-19:move": 2,
   "2026-12-20:move": 1,
   "2026-12-21:move": 2,
-  "2026-12-22:move": 1
+  "2026-12-22:move": 2
  },
- "lastAlertCheck": "2026-12-22T20:16:48.819Z",
+ "lastAlertCheck": "2026-12-22T20:31:24.341Z",
  "lastPlanDate": "2026-12-22",
  "newsUsed": [
   {
@@ -3822,11 +3822,11 @@
   }
  ],
  "lastEndings": [
-  "punch",
   "vote",
   "plain",
   "more",
-  "vote"
+  "vote",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -3838,7 +3838,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 172,
+ "nextId": 173,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6499,6 +6499,31 @@
    "reactions": 0,
    "votes": 0,
    "gist": "Биткоин вырос на 1,0% за 24 часа, а в топ-30 прибавили 12 монет. Лидером стал Canton с +8,8% за сутки, Figure Heloc потерял 6,4%. В мемкоинах DOGE вырос на 0,1%, TRUMP просел на 2,5%. Южнокорейская Bitmax объявила о продаже всех 551,5 BTC в USDT с убытком 50%, сообщает Cointelegraph. 👍 — жду укрепления альткоинов, 👎 — жду новой волны спада"
+  },
+  "89": {
+   "rubric": "alert",
+   "kind": "text",
+   "title": "Приток капитала стимулировал подъем Эфира",
+   "hookType": "cause",
+   "ending": "plain",
+   "at": "2026-12-22T20:31:24.341Z",
+   "hour": 22,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "ethereum",
+   "coinSymbol": "ETH",
+   "price": 1503.54,
+   "memory": {
+    "kind": "coin",
+    "key": "ethereum",
+    "tokens": [
+     "ethereum"
+    ],
+    "entities": [
+     "ethereum"
+    ]
+   },
+   "gist": "Эфир прибавил 2,1% за 4 часа и торгуется по 1504 доллара. За сутки актив зафиксировал минимум на отметке 1452 доллара и максимум на уровне 1506 долларов. Котировки преодолели круглую отметку 1500 долларов."
   }
  },
  "polls": {
@@ -7331,6 +7356,11 @@
    "rubric": "heatmap",
    "at": "2026-12-22T19:01:30.387Z",
    "title": "Итоги дня"
+  },
+  {
+   "rubric": "alert",
+   "at": "2026-12-22T20:31:24.341Z",
+   "title": "Молния: Эфир (ETH) +2,1% за 4 часа"
   }
  ],
  "plan": {
@@ -7486,9 +7516,9 @@
   },
   "ethereum": {
    "id": "ethereum",
-   "at": "2026-12-21T09:01:43.690Z",
-   "price": 1491.39,
-   "change": -1.6616
+   "at": "2026-12-22T20:31:24.341Z",
+   "price": 1503.54,
+   "change": 2.0984983513394173
   }
  },
  "errors": [
@@ -7603,7 +7633,7 @@
   "news": 0,
   "heatmap": 0,
   "board": 1,
-  "alert": 0,
+  "alert": 2,
   "ta": 1,
   "number": 1,
   "ifbought": 1,
