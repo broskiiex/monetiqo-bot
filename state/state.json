@@ -91,7 +91,8 @@
   "2026-12-22:heatmap": "done",
   "2026-12-23:market": "done",
   "2026-12-23:news": "done",
-  "2026-12-23:flex1": "done"
+  "2026-12-23:flex1": "done",
+  "2026-12-23:news2": "done"
  },
  "attempts": {
   "2026-12-10:flex1": 1,
@@ -3516,6 +3517,130 @@
     "fixed": []
    },
    "ownerMessageId": 225
+  },
+  "176": {
+   "id": "176",
+   "rubric": "news",
+   "kind": "post",
+   "job": {
+    "rubric": "news"
+   },
+   "track": {
+    "coinId": "ethereum",
+    "symbol": "ETH",
+    "price": 1517.92
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+ethereum+ripple+solana",
+    "tokens": [
+     "range",
+     "2026",
+     "prediction",
+     "bitcoin",
+     "2027",
+     "outlook",
+     "bitwise",
+     "sees",
+     "recovery",
+     "current",
+     "ethereum"
+    ],
+    "entities": [
+     "ethereum",
+     "ripple",
+     "bitcoin",
+     "solana"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE50T0NlcUVmVld5LU1jUXNuU21SdVhnalRUdlUtaGVuR0s4QU9EVXdiQXB6Tk5Ua1NYb1RjLWVENHNsaW9XWUo2QktYRDIxSGFtb2RQcEszRmZuNEI4cnBRdUVFdHpjN3dJbGxsamFRTXpyYW5GOHBB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "Fortune",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94Yk9BRkVfM2JHWjJoTVg2S1pES08xa1dEMzRIZmJXY3FOWEtTWDI0anhqZFN4UHNFR1pRUmZXR3FXUGJfb21uejdNdU5vN3Q5NkpweWNxeGotcDE1Tk1VUTY1VEVRUEtl?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Robinhood",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVk11Qkg1VlFwYmNDQzVoU1dpaG1YY1Znb0Z2b2JQZE9lNUgyU2VMaWctZWdxSE5SQnA3VHV6TjRpMUhiNmZYeFpfbEswNTBhSHpyNkYxODNHZDNyeDRVckJPaVFXT0lqM0tIZVU3bS1lb25FVlY1SEpqanF6Z3VaTmdrVzNMem1pNE9WR2JWd3hZYjdHejZOdGNUTXJMZ21NR1pyOGxkZUxiai1uazlzSGZRaGNLZw?oc=5",
+     "tier": 3
+    }
+   ],
+   "newsAt": 1798031949000,
+   "pct": [
+    [
+     340,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     1070,
+     [
+      "7д"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "ETH price range on Dec 23, 2026 at 9am EST Crypto Prediction Market",
+   "status": "pending",
+   "createdAt": "2026-12-23T13:31:29.854Z",
+   "quotes": [
+    {
+     "symbol": "ETH",
+     "priceText": "1 518 $",
+     "changeText": "+3,4%",
+     "up": true
+    }
+   ],
+   "hooks": [
+    "Прогноз Bitwise ускорил рост Эфира",
+    "Bitwise ожидает восстановление рынка криптовалют",
+    "Эфир подорожал до 1 518 $ за 24 часа"
+   ],
+   "hookTypes": [
+    "cause",
+    "who",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "Аналитики Bitwise ожидают восстановление рынка криптовалют, передает Benzinga. Об этом также пишут Reuters и Fortune. Эфир поднялся до 1 518 $.\n\nЗа 24 часа монета прибавила 3,4%, а за 7 дней — 10,7%. Если тема интересна, поставьте 🔥 — разберём подробнее долгосрочные прогнозы аналитиков.",
+   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −0,3% за 4 часа: биткоин торгуется по 45 347 $\n— Трейдеры Solana оценивают влияние снижения на 18,0% за 30 дней\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"дата\": \"23 декабря\",\n  \"кто сообщил\": \"Reuters, Fortune, Robinhood\",\n  \"сколько изданий написали об этом\": \"7\",\n  \"монета в новости\": \"Эфир (ETH)\",\n  \"цена сейчас\": \"1 518 $\",\n  \"за 24 часа\": \"+3,4%\",\n  \"за 7 дней\": \"+10,7%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- ETH price range on Dec 23, 2026 at 9am EST Crypto Prediction Market (Robinhood, пересказ)\n- XRP price at Dec 23, 2026 at 9am EST Crypto Prediction Market (Robinhood, пересказ)\n- Bitcoin, ETH, SOL, XRP 2027 Outlook: Why Bitwise Sees a Recovery (Benzinga, пересказ)\n- XRP price at Dec 23, 2026 at 8am EST Crypto Prediction Market (Robinhood, пересказ)\n- Current price of Ethereum for Dec. 23, 2026 (Fortune, профильное издание)",
+   "allowed": [
+    23,
+    7,
+    1518,
+    3.4,
+    10.7,
+    23,
+    2026,
+    9,
+    23,
+    2026,
+    9,
+    2027,
+    23,
+    2026,
+    8,
+    23,
+    2026
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [
+     "3,4% указано за неделю, а в данных это изменение за сутки"
+    ],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAPiayvNZHpmc_-NKbfnyfVAlbGf1joAAvclaxt7h2FJN7BE923C4QwBAAMCAAN3AAM9BA",
+   "ownerMessageId": 226
   }
  },
  "queue": [],
@@ -3560,7 +3685,8 @@
    "d0e2994b-27bc-4fef-ad3e-b1862bf1ee41",
    "afc2293d-6b01-470f-ae1d-1a00eb6c2a9a",
    "bad94a4c-f1af-48b5-b846-5a178fca808a",
-   "42323e69-4690-4f25-9110-72e3fb826c6e"
+   "42323e69-4690-4f25-9110-72e3fb826c6e",
+   "986bf87a-dd83-47c5-ba42-1df8c884d885"
   ],
   "asset": [
    {
@@ -3596,27 +3722,9 @@
   "2026-12-21:move": 2,
   "2026-12-22:move": 2
  },
- "lastAlertCheck": "2026-12-23T13:16:36.499Z",
+ "lastAlertCheck": "2026-12-23T13:31:29.854Z",
  "lastPlanDate": "2026-12-23",
  "newsUsed": [
-  {
-   "key": "bitcoin+hack+quant-network+strategy",
-   "tokens": [
-    "saylor",
-    "cracking",
-    "bitcoin",
-    "keys",
-    "takes",
-    "quadrillion",
-    "years",
-    "opposes",
-    "mandatory",
-    "post",
-    "quantum",
-    "upgrades"
-   ],
-   "at": "2026-12-21T13:31:26.331Z"
-  },
   {
    "key": "bitcoin+blackrock+coinbase+dogecoin+etf+ethereum+hack+quant-network+record+ripple+strategy",
    "tokens": [
@@ -3661,14 +3769,23 @@
     "rebound"
    ],
    "at": "2026-12-23T08:31:27.025Z"
+  },
+  {
+   "key": "bitcoin+ethereum+ripple+solana",
+   "tokens": [
+    "range",
+    "2026",
+    "prediction"
+   ],
+   "at": "2026-12-23T13:31:29.854Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "plain",
   "more",
   "punch",
-  "share"
+  "share",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -3680,7 +3797,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 176,
+ "nextId": 177,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7230,6 +7347,11 @@
    "rubric": "plain",
    "at": "2026-12-23T11:02:05.684Z",
    "title": "Можно ли заработать на крипте, ничего не делая: честный ответ"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-23T13:31:29.854Z",
+   "title": "ETH price range on Dec 23, 2026 at 9am EST Crypto Prediction Market"
   }
  ],
  "plan": {
@@ -7501,7 +7623,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 0,
   "alert": 2,
