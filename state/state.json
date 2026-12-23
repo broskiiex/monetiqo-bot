@@ -89,7 +89,8 @@
   "2026-12-22:news2": "done",
   "2026-12-22:flex2": "done",
   "2026-12-22:heatmap": "done",
-  "2026-12-23:market": "done"
+  "2026-12-23:market": "done",
+  "2026-12-23:news": "done"
  },
  "attempts": {
   "2026-12-10:flex1": 1,
@@ -3565,6 +3566,160 @@
     "fixed": []
    },
    "ownerMessageId": 223
+  },
+  "174": {
+   "id": "174",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "80"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 47243
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+etf+ethereum+quant-network+record+regulation+strategy",
+    "tokens": [
+     "nasdaq",
+     "secures",
+     "approval",
+     "list",
+     "graniteshares",
+     "ether",
+     "etfs",
+     "bitcoin",
+     "lose",
+     "782m",
+     "days",
+     "slips",
+     "below",
+     "issues",
+     "landmark",
+     "action",
+     "letter",
+     "wisdomtree",
+     "tokenized",
+     "shares",
+     "continues",
+     "fluctuate",
+     "outflows",
+     "macro",
+     "pressure",
+     "four",
+     "sessions",
+     "erased",
+     "809m",
+     "inflows",
+     "квантовая",
+     "паника",
+     "толкнула",
+     "биткоин",
+     "крайне",
+     "медвежью",
+     "зону",
+     "jpmorgan",
+     "altcoins",
+     "advance",
+     "billion",
+     "reclaims",
+     "spot",
+     "usdt",
+     "balchunas",
+     "likens",
+     "slump",
+     "2002",
+     "rattles",
+     "stocks",
+     "chain",
+     "rally",
+     "fades",
+     "ethereum",
+     "outperforms",
+     "bleed",
+     "million",
+     "single",
+     "week",
+     "withdrawal"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "sec",
+     "fed",
+     "tron",
+     "regulation",
+     "blackrock",
+     "record",
+     "tether",
+     "ethereum",
+     "quant-network",
+     "strategy",
+     "rain",
+     "hack",
+     "coinbase",
+     "binance"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Reuters",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE50T0NlcUVmVld5LU1jUXNuU21SdVhnalRUdlUtaGVuR0s4QU9EVXdiQXB6Tk5Ua1NYb1RjLWVENHNsaW9XWUo2QktYRDIxSGFtb2RQcEszRmZuNEI4cnBRdUVFdHpjN3dJbGxsamFRTXpyYW5GOHBB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/tech/2026/12/23/anthropic-s-claude-flags-gaps-in-bitcoin-s-plan-to-guard-against-quantum-computers",
+     "tier": 2
+    },
+    {
+     "name": "ForkLog",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQWEM3Q05NTzltT2dsZVg1Z0xHbzBhTm5MQ3VrRmJONTFiZzNqeFEwa3hrZEZOcFBqeDlQQ2gzVnQybXdobGRTYkdOR1lMb3o1cFFNWURlbERvM2NwYXNxYlI4azJkSTlJMVhIMUhmcWRCVmdoRERZVk9wQ05BVk1qa2tXdE5kdVN6d29PQ1lmNExNbzZOdnc?oc=5",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798011436000,
+   "pct": [],
+   "replyTo": 80,
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов",
+   "status": "pending",
+   "createdAt": "2026-12-23T08:31:27.025Z",
+   "hooks": [
+    "Китайский биткоин-фонд вырос на 5% после нашего прошлого материала",
+    "Оттоки из американских биткоин- фондов достигли 14 миллиардов долларов",
+    "ChinaAMC Bitcoin ETF прибавил 5% на фоне отчетов о защите"
+   ],
+   "hookTypes": [
+    "context",
+    "cause",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "В развитие темы с уязвимостями ChinaAMC Bitcoin ETF вырос более чем на 5% на фоне интереса к квантовой защите. По данным ForkLog, оттоки из американских фондов достигли 14 миллиардов долларов.\n\nИздание CoinDesk сообщает о пробелах в защите кошельков.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −0,3% за 4 часа: биткоин торгуется по 45 347 $\n— Трейдеры Solana оценивают влияние снижения на 18,0% за 30 дней\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"21 декабря в 12:02\",\n    \"заголовок\": \"Биткоин продолжил снижение после фиксации предыдущих минимумов\",\n    \"что мы тогда писали\": \"В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- ETF Alert | ChinaAMC Bitcoin ETF (03042) Gains Over 5% Amid Rising Interest in Quantum Security Research; Bitcoin Short Squeeze Drives Rebound (Moomoo, пересказ)\n- Inside Claude's review of bitcoin's quantum defenses and the gaps it found (CoinDesk, профильное издание) — The review says wallets could sidestep the proposed protection and warns that one poorly designed rule change could make blocks take ten times longer to check.\n- BTC news: What Anthropic's Claude found when it examined bitcoin's quantum backup plan (CoinDesk, профильное издание)\n- Bitcoin ETF Outflows in the U.S. Reach $14 Billion Since October 2025 (ForkLog, профильное издание)\n- Bitcoin ETF Outflows in the U.S. Reach $14 Billion Since October 2025 (ForkLog, профильное издание)",
+   "allowed": [
+    21,
+    12,
+    2,
+    3042,
+    5,
+    14,
+    2025,
+    14,
+    2025
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 224
   }
  },
  "queue": [],
@@ -3644,24 +3799,9 @@
   "2026-12-21:move": 2,
   "2026-12-22:move": 2
  },
- "lastAlertCheck": "2026-12-23T08:16:45.330Z",
+ "lastAlertCheck": "2026-12-23T08:31:27.025Z",
  "lastPlanDate": "2026-12-23",
  "newsUsed": [
-  {
-   "key": "binance+bitcoin+blackrock+coinbase+etf+fed+hack+quant-network+rain+record+strategy",
-   "tokens": [
-    "bitcoin",
-    "etfs",
-    "bleed",
-    "million",
-    "single",
-    "week",
-    "ether",
-    "withdrawal",
-    "streak"
-   ],
-   "at": "2026-12-21T08:31:25.053Z"
-  },
   {
    "key": "bitcoin+hack+quant-network+strategy",
    "tokens": [
@@ -3704,14 +3844,34 @@
     "bets"
    ],
    "at": "2026-12-22T13:31:33.296Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+etf+ethereum+quant-network+record+regulation+strategy",
+   "tokens": [
+    "alert",
+    "chinaamc",
+    "bitcoin",
+    "03042",
+    "gains",
+    "rising",
+    "interest",
+    "quantum",
+    "security",
+    "research",
+    "short",
+    "squeeze",
+    "drives",
+    "rebound"
+   ],
+   "at": "2026-12-23T08:31:27.025Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "more",
   "vote",
   "plain",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3723,7 +3883,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 174,
+ "nextId": 175,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6086,8 +6246,8 @@
     ]
    },
    "gist": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.",
-   "sequels": 1,
-   "lastSequelAt": "2026-12-22T08:31:24.187Z"
+   "sequels": 2,
+   "lastSequelAt": "2026-12-23T08:31:27.025Z"
   },
   "81": {
    "rubric": "news",
@@ -7263,6 +7423,11 @@
    "rubric": "market",
    "at": "2026-12-23T06:01:40.011Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-23T08:31:27.025Z",
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов"
   }
  ],
  "plan": {
