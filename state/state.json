@@ -91,7 +91,8 @@
   "2026-12-23:heatmap": "done",
   "2026-12-24:market": "done",
   "2026-12-24:news": "done",
-  "2026-12-24:flex1": "done"
+  "2026-12-24:flex1": "done",
+  "2026-12-24:news2": "done"
  },
  "attempts": {
   "2026-12-10:flex1": 1,
@@ -3633,7 +3634,8 @@
    "afc2293d-6b01-470f-ae1d-1a00eb6c2a9a",
    "bad94a4c-f1af-48b5-b846-5a178fca808a",
    "42323e69-4690-4f25-9110-72e3fb826c6e",
-   "986bf87a-dd83-47c5-ba42-1df8c884d885"
+   "986bf87a-dd83-47c5-ba42-1df8c884d885",
+   "a916f924-19e5-4f92-8bc1-fbfc2386e623"
   ],
   "asset": [
    {
@@ -3668,7 +3670,7 @@
   "2026-12-21:move": 2,
   "2026-12-22:move": 2
  },
- "lastAlertCheck": "2026-12-24T13:16:42.478Z",
+ "lastAlertCheck": "2026-12-24T13:31:19.916Z",
  "lastPlanDate": "2026-12-24",
  "newsUsed": [
   {
@@ -3724,14 +3726,24 @@
     "coupon"
    ],
    "at": "2026-12-24T08:31:20.982Z"
+  },
+  {
+   "key": "liquidations+solana",
+   "tokens": [
+    "strategies",
+    "продала",
+    "запасов",
+    "solana"
+   ],
+   "at": "2026-12-24T13:31:19.916Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "more",
   "punch",
-  "share"
+  "share",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -3743,7 +3755,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 182,
+ "nextId": 183,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6441,6 +6453,47 @@
    "reactions": 0,
    "votes": 0,
    "gist": "Биткоин прибавил 5,2% за 24 часа — до 47 061 $. Эфир поднялся на 4,3% за сутки и достигал 1 520 $, а его рост за 7 дней составил 8,0%. Индекс страха и жадности на уровне 10 из 100 указывает на сильный страх среди инвесторов. 📐 По графику: RSI(14) на дневном — 41 (нейтральная зона). При удержании поддержки 45 000 $ возможен отскок к 55 120 $, при пробое откр"
+  },
+  "91": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "SOL Strategies продала треть резервов Solana для долгов",
+   "hookType": "cause",
+   "ending": "more",
+   "at": "2026-12-24T13:31:19.916Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "solana",
+   "coinSymbol": "SOL",
+   "price": 60.51,
+   "memory": {
+    "kind": "news",
+    "key": "liquidations+solana",
+    "tokens": [
+     "strategies",
+     "продала",
+     "запасов",
+     "solana",
+     "около",
+     "своих",
+     "криптовалютных",
+     "резервов",
+     "погашения",
+     "долгов",
+     "sold",
+     "since",
+     "september",
+     "keep",
+     "lenders",
+     "paid"
+    ],
+    "entities": [
+     "solana",
+     "liquidations"
+    ]
+   },
+   "gist": "По данным профильных изданий ForkLog, Incrypted и CoinDesk, компания SOL Strategies продала 35% резервов Solana для погашения долгов. В ее распоряжении осталось около 302 000 монет, а часть активов выступает обеспечением займа в Kamino. Solana торгуется по 60,51 доллара, прибавив 2,7% за 24 часа. Если тема интересна, поставьте 🔥 — разберём подробнее влияние"
   }
  },
  "polls": {
@@ -7323,6 +7376,11 @@
    "rubric": "scam",
    "at": "2026-12-24T11:02:00.447Z",
    "title": "Мошенник в комментариях выдаёт себя за админа канала"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-24T13:31:19.916Z",
+   "title": "SOL Strategies продала 35% запасов Solana"
   }
  ],
  "plan": {
@@ -7606,7 +7664,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 1,
   "alert": 2,
