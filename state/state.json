@@ -89,7 +89,8 @@
   "2026-12-23:news2": "done",
   "2026-12-23:flex2": "done",
   "2026-12-23:heatmap": "done",
-  "2026-12-24:market": "done"
+  "2026-12-24:market": "done",
+  "2026-12-24:news": "done"
  },
  "attempts": {
   "2026-12-10:flex1": 1,
@@ -104,176 +105,6 @@
   "2026-12-23:flex2": 1
  },
  "drafts": {
-  "149": {
-   "id": "149",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "71"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 46563
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+blackrock+dogecoin+etf+ethereum+hyperliquid+ripple+solana",
-    "tokens": [
-     "nasdaq",
-     "secures",
-     "approval",
-     "list",
-     "graniteshares",
-     "ether",
-     "etfs",
-     "bitcoin",
-     "lose",
-     "782m",
-     "days",
-     "slips",
-     "below",
-     "issues",
-     "landmark",
-     "action",
-     "letter",
-     "wisdomtree",
-     "tokenized",
-     "shares",
-     "continues",
-     "fluctuate",
-     "outflows",
-     "macro",
-     "pressure",
-     "four",
-     "sessions",
-     "erased",
-     "809m",
-     "inflows",
-     "квантовая",
-     "паника",
-     "толкнула",
-     "биткоин",
-     "крайне",
-     "медвежью",
-     "зону",
-     "jpmorgan",
-     "altcoins",
-     "advance",
-     "billion",
-     "reclaims",
-     "spot",
-     "usdt",
-     "balchunas",
-     "likens",
-     "slump",
-     "2002",
-     "rattles",
-     "stocks",
-     "chain",
-     "rally",
-     "fades",
-     "ethereum",
-     "outperforms",
-     "range",
-     "2026",
-     "prediction",
-     "before",
-     "hype"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "sec",
-     "fed",
-     "tron",
-     "regulation",
-     "blackrock",
-     "record",
-     "tether",
-     "ethereum",
-     "quant-network",
-     "ripple",
-     "hyperliquid",
-     "dogecoin",
-     "solana"
-    ]
-   },
-   "sources": [
-    {
-     "name": "CoinDesk",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPdFFKNTBxUFlqWGdKdjI5cC1Ld3l1UmRYSzZZbkxsWU9wZ0VXVFVCVzNsUzdYYmdrVk9zY1N6RFJDNUNFME4zVDBxZ2Q4MUgwaVIzMjBtS2tFX0pkcl8wZ1VwMFNOR2w2SUxyNC1vdWF2UWdsaWpHeGJRSWlfQ3pOaWczU1hvM0l0czZTOWJMY0hsU2ZJSHEwNFFoclEzbTQ3MGtSMFphdFpvSHhVeXZ4aHk1U3pmUWVfNkdQMlY0QUZTamlxZjRv?oc=5",
-     "tier": 2
-    },
-    {
-     "name": "Robinhood",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQT08yX0pwLWVBa3VYVzJRRTdScnR3VEhfMWNfWjN5bHBCVFF4ZU0tYmJzT0hyZzBxMF93RVl1TUQ5NXRaalowTWI3NnE2LVlydXZ1OVBjZVhaRzJZTmtUc2lYaE82WHZubWIwTTZYa0VvWDRobzFBUmg3cUVSTElhbjB1OTJsd2lKSjVoQlZsUVRnRFdZVkNfTERnSjVIcl9zc2puVlEtcFNmdlZmbS1vcHBGT1Jldw?oc=5",
-     "tier": 3
-    },
-    {
-     "name": "Crypto News",
-     "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5tZWdhVVg5Y1VKTFZpcmVISkhEV3lJeXZUQUotbXpqRzVZWjJRdzFaLVdVZkxCNUl2M0RVX2FvZDVzcUYtX3dOVjFwVTFDRDN4TXBIY21tY0Ytd1Q4bkIwSFpYM2FOTEk0WkNuZVQ5SQ?oc=5",
-     "tier": 3
-    }
-   ],
-   "newsAt": 1797753831000,
-   "pct": [
-    [
-     400,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 71,
-   "title": "Продолжение: 4,0% за сутки: продолжение оттоков привело к новым минимумам",
-   "status": "expired",
-   "createdAt": "2026-12-20T08:31:19.809Z",
-   "hooks": [
-    "Оттоки из спотовых BTC ETF превысили миллиард долларов",
-    "Incrypted зафиксировала рост коротких позиций по фонду BlackRock",
-    "Давление на биткоин усилилось после сообщений об оттоках из ETF"
-   ],
-   "hookTypes": [
-    "fact",
-    "who",
-    "cause"
-   ],
-   "hookIdx": 0,
-   "body": "История с оттоками капитала из биткоин-фондов получила новое развитие. По данным Incrypted, объем коротких позиций по фонду BlackRock достиг исторического максимума после того, как совокупный вывод средств превысил миллиард долларов.\n\nПоказатели индикатора импульса банка зафиксировали экстремальные значения. Участники рынка продолжают наращивать ставки на снижение на фоне сохраняющегося давления.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Какая доля всех биткоинов, которые вообще будут существовать, уже добыта?\n— Хакеры из КНДР использовали фейковую компанию для кражи криптовалюты\n— +4,6% за 4 часа: эфир преодолел 1 500 $\n— +10,3% за сутки: эфир достиг 1 575 $\n— Эксперты потребовали от Tether усилить подушку безопасности\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"18 декабря в 10:36\",\n    \"заголовок\": \"4,0% за сутки: продолжение оттоков привело к новым минимумам\",\n    \"что мы тогда писали\": \"После сообщений об оттоке 782 миллиона долларов за четыре дня ситуация изменилась, и оттоки превысили миллиард долларов. По данным Incrypted, объем ставок на падение фонда BlackRock достиг исторического максимума. Банк зафиксировал экстремальные значения своего индикатора импульса.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- BTC price range on Dec 20, 2026 at 4am EST Crypto Prediction Market (Robinhood, пересказ)\n- XRP price at Dec 20, 2026 at 4am EST Crypto Prediction Market (Robinhood, пересказ)\n- Can Bitcoin price hit $50K before the end of 2026? (Crypto News, пересказ)\n- HYPE price on Dec 19, 2026 at 11pm EST Crypto Prediction Market (Robinhood, пересказ)\n- Dogecoin price on Dec 19, 2026 at 10pm EST Crypto Prediction Market (Robinhood, пересказ)",
-   "allowed": [
-    18,
-    10,
-    36,
-    4,
-    782,
-    20,
-    2026,
-    4,
-    20,
-    2026,
-    4,
-    50,
-    2026,
-    19,
-    2026,
-    11,
-    19,
-    2026,
-    10
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 196
-  },
   "150": {
    "id": "150",
    "rubric": "week",
@@ -3682,6 +3513,159 @@
    },
    "photoFileId": "AgACAgIAAxkDAAPoayy13ypif3EeyMplwhWuGr7h_DUAAkUkaxt7h2lJEKwKHroDNqEBAAMCAAN3AAM9BA",
    "ownerMessageId": 232
+  },
+  "180": {
+   "id": "180",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "80"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 48019
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+etf+fed+quant-network+zcash",
+    "tokens": [
+     "nasdaq",
+     "secures",
+     "approval",
+     "list",
+     "graniteshares",
+     "ether",
+     "etfs",
+     "bitcoin",
+     "lose",
+     "782m",
+     "days",
+     "slips",
+     "below",
+     "issues",
+     "landmark",
+     "action",
+     "letter",
+     "wisdomtree",
+     "tokenized",
+     "shares",
+     "continues",
+     "fluctuate",
+     "outflows",
+     "macro",
+     "pressure",
+     "four",
+     "sessions",
+     "erased",
+     "809m",
+     "inflows",
+     "квантовая",
+     "паника",
+     "толкнула",
+     "биткоин",
+     "крайне",
+     "медвежью",
+     "зону",
+     "jpmorgan",
+     "altcoins",
+     "advance",
+     "billion",
+     "reclaims",
+     "spot",
+     "usdt",
+     "balchunas",
+     "likens",
+     "slump",
+     "2002",
+     "rattles",
+     "stocks",
+     "chain",
+     "rally",
+     "fades",
+     "ethereum",
+     "outperforms",
+     "bleed",
+     "million",
+     "single",
+     "week",
+     "withdrawal"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "sec",
+     "fed",
+     "tron",
+     "regulation",
+     "blackrock",
+     "record",
+     "tether",
+     "ethereum",
+     "quant-network",
+     "strategy",
+     "rain",
+     "hack",
+     "coinbase",
+     "binance"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CNBC",
+     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUQ?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798095752000,
+   "pct": [],
+   "replyTo": 80,
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов",
+   "status": "pending",
+   "createdAt": "2026-12-24T08:31:20.982Z",
+   "hooks": [
+    "Биткоин перешел к росту относительно недельного тренда",
+    "Замедление оттоков из ETF вернуло интерес к биткоину",
+    "Citigroup выпустит ноты на BlackRock Bitcoin ETF"
+   ],
+   "hookTypes": [
+    "context",
+    "cause",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "После волны вывода средств из биржевых фондов давление на биткоин ослабло. По информации BigGo Finance, отток капитала из ETF замедлился.\n\nПо данным WEEX, подразделение Citigroup подало заявку на выпуск структурных нот, привязанных к BlackRock Bitcoin ETF, с условным купоном 39,7% годовых.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −0,3% за 4 часа: биткоин торгуется по 45 347 $\n— Трейдеры Solana оценивают влияние снижения на 18,0% за 30 дней\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"21 декабря в 12:02\",\n    \"заголовок\": \"Биткоин продолжил снижение после фиксации предыдущих минимумов\",\n    \"что мы тогда писали\": \"В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Citigroup plans Bitcoin ETF-linked notes with a 39.7% conditional annual coupon (PrimeXBT, пересказ)\n- Citigroup Files for BlackRock Bitcoin ETF-Linked Notes With 39.7% Conditional Annual Coupon (CoinGape, пересказ)\n- Citigroup unit files for structured notes linked to BlackRock Bitcoin ETF (WEEX, пересказ)\n- Bitcoin Reclaims $47,000 as ETF Outflows Slow; Zhao Calls Weakness a Cycle Low (BigGo Finance, пересказ)\n- Citigroup to Issue BlackRock Bitcoin ETF-Linked Note on Dec. 29 With 39.7% Annual Yield (BigGo Finance, пересказ)",
+   "allowed": [
+    21,
+    12,
+    2,
+    39.7,
+    39.7,
+    47,
+    29,
+    39.7
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 233
   }
  },
  "queue": [],
@@ -3763,7 +3747,7 @@
   "2026-12-21:move": 2,
   "2026-12-22:move": 2
  },
- "lastAlertCheck": "2026-12-24T08:16:37.873Z",
+ "lastAlertCheck": "2026-12-24T08:31:20.982Z",
  "lastPlanDate": "2026-12-24",
  "newsUsed": [
   {
@@ -3819,14 +3803,28 @@
     "prediction"
    ],
    "at": "2026-12-23T13:31:29.854Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+etf+fed+quant-network+zcash",
+   "tokens": [
+    "citigroup",
+    "plans",
+    "bitcoin",
+    "linked",
+    "notes",
+    "conditional",
+    "annual",
+    "coupon"
+   ],
+   "at": "2026-12-24T08:31:20.982Z"
   }
  ],
  "lastEndings": [
-  "share",
   "more",
   "plain",
   "punch",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3838,7 +3836,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 180,
+ "nextId": 181,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6201,8 +6199,8 @@
     ]
    },
    "gist": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.",
-   "sequels": 2,
-   "lastSequelAt": "2026-12-23T08:31:27.025Z"
+   "sequels": 3,
+   "lastSequelAt": "2026-12-24T08:31:20.982Z"
   },
   "81": {
    "rubric": "news",
@@ -7408,6 +7406,11 @@
    "rubric": "market",
    "at": "2026-12-24T06:01:38.668Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-24T08:31:20.982Z",
+   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов"
   }
  ],
  "plan": {
