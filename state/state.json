@@ -4524,15 +4524,6 @@
  "lastPlanDate": "2026-12-25",
  "newsUsed": [
   {
-   "key": "bitcoin+ethereum+ripple+solana",
-   "tokens": [
-    "range",
-    "2026",
-    "prediction"
-   ],
-   "at": "2026-12-23T13:31:29.854Z"
-  },
-  {
    "key": "bitcoin+blackrock+coinbase+etf+fed+quant-network+zcash",
    "tokens": [
     "citigroup",
