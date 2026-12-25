@@ -100,7 +100,8 @@
   "2026-12-19:news": 1,
   "2026-12-21:heatmap": 1,
   "2026-12-22:flex2": 1,
-  "2026-12-23:flex2": 1
+  "2026-12-23:flex2": 1,
+  "2026-12-25:news": 1
  },
  "drafts": {
   "157": {
@@ -4392,7 +4393,7 @@
   "2026-12-22:move": 2,
   "2026-12-24:move": 1
  },
- "lastAlertCheck": "2026-12-25T08:16:44.713Z",
+ "lastAlertCheck": "2026-12-25T08:31:21.470Z",
  "lastPlanDate": "2026-12-25",
  "newsUsed": [
   {
@@ -4466,7 +4467,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 187,
+ "nextId": 188,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8290,12 +8291,6 @@
  },
  "errors": [
   {
-   "at": "2026-12-05T19:04:35.584Z",
-   "rubric": "heatmap",
-   "source": "redo",
-   "msg": "fetch failed"
-  },
-  {
    "at": "2026-12-06T11:16:36.680Z",
    "rubric": "alert",
    "source": "alert",
@@ -8378,6 +8373,12 @@
    "rubric": "why",
    "source": "schedule",
    "msg": "Нет монет для разбора"
+  },
+  {
+   "at": "2026-12-25T08:31:21.470Z",
+   "rubric": "sequel",
+   "source": "schedule",
+   "msg": "текст не прошёл проверку: число «281,7 млн $» не из ДАННЫХ — убери его или возьми цифру ровно из ДАННЫХ"
   }
  ],
  "reportIdeas": [
