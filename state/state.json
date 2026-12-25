@@ -93,7 +93,8 @@
   "2026-12-25:news": "done",
   "2026-12-25:flex1": "done",
   "2026-12-25:news2": "done",
-  "2026-12-25:flex2": "done"
+  "2026-12-25:flex2": "done",
+  "2026-12-25:heatmap": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -4494,6 +4495,203 @@
    },
    "photoFileId": "AgACAgIAAxkDAAP1ay6TvIJLLl3itbXL5S0v-rnOWkUAAhUnaxuy43hJqjmr0GAn0H8BAAMCAAN3AAM9BA",
    "ownerMessageId": 245
+  },
+  "192": {
+   "id": "192",
+   "rubric": "heatmap",
+   "kind": "post",
+   "job": {
+    "rubric": "heatmap"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": [
+    [
+     190,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     610,
+     [
+      "?"
+     ]
+    ],
+    [
+     40,
+     [
+      "?"
+     ]
+    ],
+    [
+     580,
+     [
+      "?"
+     ]
+    ],
+    [
+     520,
+     [
+      "?"
+     ]
+    ],
+    [
+     470,
+     [
+      "?"
+     ]
+    ],
+    [
+     1000,
+     [
+      "?"
+     ]
+    ],
+    [
+     640,
+     [
+      "?"
+     ]
+    ],
+    [
+     480,
+     [
+      "?"
+     ]
+    ],
+    [
+     450,
+     [
+      "?"
+     ]
+    ],
+    [
+     60,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     20,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     10,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     110,
+     [
+      "24ч",
+      "?"
+     ]
+    ],
+    [
+     210,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     33820,
+     [
+      "?"
+     ]
+    ],
+    [
+     180,
+     [
+      "?"
+     ]
+    ],
+    [
+     600,
+     [
+      "?"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "Итоги дня",
+   "status": "pending",
+   "createdAt": "2026-12-25T19:01:47.623Z",
+   "quotes": null,
+   "hooks": [
+    "+6,1% за сутки: Zcash стал лидером роста среди топ-30 монет",
+    "Биткоин подорожал на 1,9% за 24 часа 25 декабря",
+    "Zcash опередил рынок на фоне нового рекорда фонда OUSG"
+   ],
+   "hookTypes": [
+    "number",
+    "fact",
+    "context"
+   ],
+   "hookIdx": 0,
+   "body": "Рынок завершил 25 декабря ростом: 23 из 30 монет поднялись в цене, биткоин прибавил 1,9% за 24 часа. Лидером дня стал Zcash с ростом на 6,1% за сутки, а фонд OUSG установил рекорд на уровне 117,75 $.\n\nПо данным CoinDesk, биржу Coinbase взломали из-за ошибки в системе обработки депозитов.\n\nЕсли тема интересна, поставьте 🔥 — разберём подробнее инцидент с Coinbase",
+   "original": "Рубрика «Итоги дня» — вечерний пост к картинке с тепловой картой топ-30 монет (зелёные выросли, красные упали). Это единственный пост за день про альткоины и мемы, поэтому главное здесь — они. Одной фразой — каким был день (биткоин коротко). Дальше: кто из альтов выстрелил и кто провалился, что с мемкоинами, у кого рекорд, что ищут на CoinGecko — только из ДАННЫХ, коротко, с цифрами, без перечисления всего подряд: выбери самое интересное. В конце одной-двумя фразами — главная новость дня из НОВОСТЕЙ, если она есть. Без списков со значками — короткие абзацы.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n— SOL Strategies продала треть резервов Solana для долгов\n— Инвесторы подняли цену биткоина до 49 647 $\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"дата\": \"25 декабря\",\n  \"монет из топ-30, которые выросли за сутки\": \"23 из 30\",\n  \"монет из топ-30, которые упали за сутки\": \"7 из 30\",\n  \"биткоин за 24 часа\": \"+1,9%\",\n  \"лучшая из топ-30\": \"Zcash (ZEC) +6,1%\",\n  \"худшая из топ-30\": \"Avalanche (AVAX) −0,4%\",\n  \"альты дня (топ-100 без главных монет): сильнее всех выросли\": \"ZEC +6,1%, CC +5,8%, RAY +5,2%, KCS +4,7%\",\n  \"альты дня: сильнее всех упали\": \"BTW −10,0%, STRK −6,4%, APEPE −4,8%, ALGO −4,5%\",\n  \"мемкоины за сутки\": \"DOGE +0,6%, SHIB +0,2%, PEPE +0,1%, TRUMP +1,1%, SPX +2,1%, PENGU −1,1%\",\n  \"новый рекорд цены за сутки\": \"Ondo Short-Term U.S. Government Bond Fund (OUSG) 117,75 $\",\n  \"что больше всего ищут на CoinGecko\": \"INKU +338,2%, BTC +1,8%, ZEC +6,0%, TRUMP +1,1%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Why Is Bitcoin Going Up? ETF Outflows Hit $6.5B (Bitcoin Foundation, пересказ)\n- SGOV ETF Beat Bitcoin, Nvidia and Gold in 2026: Should Investors Buy Treasury ETFs for 2027? (TradingView, пересказ)\n- Coinbase exploited for more than $80 million through deposit-processing bug (CoinDesk, профильное издание)\n- Coinbase exploited for more than $80 million through deposit-processing bug (CoinDesk, профильное издание)\n- Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack (The Block, профильное издание) — This Christmas, we look back at 12 of the biggest stories that defined the crypto industry in 2026, from bitcoin's downturn to record hacks.\n- Crypto’s Worst Year Ever: Hacks, Scandals, and Bitcoin’s Crash (Gizmodo, пересказ)",
+   "allowed": [
+    25,
+    23,
+    30,
+    7,
+    30,
+    1.9,
+    6.1,
+    0.4,
+    6.1,
+    5.8,
+    5.2,
+    4.7,
+    10,
+    6.4,
+    4.8,
+    4.5,
+    0.6,
+    0.2,
+    0.1,
+    1.1,
+    2.1,
+    1.1,
+    117.75,
+    338.2,
+    1.8,
+    6,
+    1.1,
+    6.5,
+    2026,
+    2027,
+    80,
+    80,
+    12,
+    2026,
+    6.3,
+    12,
+    2026
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "priceCheck": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 49465
+   },
+   "qa": {
+    "critical": [],
+    "warnings": [
+     "BTC: суточное изменение 1.9% против -0.2% по графику"
+    ],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAP2ay697IOQDY4nVTCwFxyKko_LYTIAArQoaxuy43hJPaSxh5-_2jkBAAMCAAN3AAM9BA",
+   "ownerMessageId": 246
   }
  },
  "queue": [],
@@ -4582,7 +4780,7 @@
   "2026-12-22:move": 2,
   "2026-12-24:move": 1
  },
- "lastAlertCheck": "2026-12-25T18:46:37.393Z",
+ "lastAlertCheck": "2026-12-25T19:01:47.623Z",
  "lastPlanDate": "2026-12-25",
  "newsUsed": [
   {
@@ -4640,11 +4838,11 @@
   }
  ],
  "lastEndings": [
-  "more",
   "plain",
   "more",
   "share",
-  "plain"
+  "plain",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4656,7 +4854,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 192,
+ "nextId": 193,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8336,6 +8534,11 @@
    "rubric": "asset",
    "at": "2026-12-25T16:02:40.101Z",
    "title": "Обзор: Ripple"
+  },
+  {
+   "rubric": "heatmap",
+   "at": "2026-12-25T19:01:47.623Z",
+   "title": "Итоги дня"
   }
  ],
  "plan": {
@@ -8610,7 +8813,7 @@
   "asset": 0,
   "onchain": 0,
   "news": 1,
-  "heatmap": 0,
+  "heatmap": 1,
   "board": 0,
   "alert": 0,
   "ta": 1,
