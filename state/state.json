@@ -91,7 +91,8 @@
   "2026-12-24:heatmap": "done",
   "2026-12-25:market": "done",
   "2026-12-25:news": "done",
-  "2026-12-25:flex1": "done"
+  "2026-12-25:flex1": "done",
+  "2026-12-25:news2": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -4304,6 +4305,137 @@
     ]
    },
    "ownerMessageId": 242
+  },
+  "190": {
+   "id": "190",
+   "rubric": "news",
+   "kind": "post",
+   "job": {
+    "rubric": "news"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 49540
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+ethereum+ripple+trump",
+    "tokens": [
+     "asked",
+     "bitcoin",
+     "ethereum",
+     "worth",
+     "next",
+     "christmas",
+     "whale",
+     "buys",
+     "november",
+     "selloff",
+     "news",
+     "zooms",
+     "above",
+     "rally",
+     "happens",
+     "return",
+     "gift",
+     "paid",
+     "hands",
+     "back",
+     "2026",
+     "shakeout",
+     "nearly",
+     "billion",
+     "flees"
+    ],
+    "entities": [
+     "bitcoin",
+     "ethereum",
+     "ripple",
+     "etf",
+     "trump"
+    ]
+   },
+   "sources": [
+    {
+     "name": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaUVMVkdndWJJWm5yVVRPbUY1VGxPOWdMbzZxWDUzZDczSEVRdURfWTUxYmw0S0NYeXFERU50S1F1YnAxSjRYWVRiMnJfUmdBbzRFS3JkSl8xcURHaWJXTmJrRGFUZzR1ZjhfWjhGY2EteDZva1RfMnk4QUo1VFMzd09GU01USnNMWHhKUXVYYzVNZzhhRVhHelVYN3RyOS01MUxvZC15UW1UTmpGd3ZuU29n?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    },
+    {
+     "name": "Yahoo Finance",
+     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPa2pqOVlkSFJ2cjMxaG84VDFITGhUcTFXaHUxeUlKYUZEbmFMZG5WaXJJV1g2ZUVScFQ1WVRtVWR3YkZRazlKckRKQ01IMmVTQmhBcm9UOW1kRVc1Q2RoeWJfSEdDbDdJaldGbk82SU5pamd2WTFSc2RXZWtJTmkwd3lrX0pITmRBRjByT3owR18?oc=5",
+     "tier": 3
+    }
+   ],
+   "newsAt": 1798200436000,
+   "pct": [
+    [
+     200,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     1300,
+     [
+      "7д"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
+   "status": "pending",
+   "createdAt": "2026-12-25T13:31:24.925Z",
+   "quotes": [
+    {
+     "symbol": "BTC",
+     "priceText": "49 540 $",
+     "changeText": "+2,0%",
+     "up": true
+    }
+   ],
+   "hooks": [
+    "+2,0% за 24 часа: курс биткоина достиг 49 540 $",
+    "Рождественское ралли вернуло биткоин к отметке 50 000 $",
+    "Биткоин прибавил 13,0% за 7 дней на фоне праздничного ралли"
+   ],
+   "hookTypes": [
+    "number",
+    "cause",
+    "fact"
+   ],
+   "hookIdx": 0,
+   "body": "Биткоин превысил отметку 50 000 $ в ходе рождественского ралли, сообщает CoinDesk. По данным на 25 декабря, актив торгуется по 49 540 $, прибавив 2,0% за 24 часа и 13,0% за 7 дней.\n\nСохраните публикацию или отправьте ее тем, кто отслеживает динамику крипторынка на праздниках.",
+   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n— SOL Strategies продала треть резервов Solana для долгов\n— Инвесторы подняли цену биткоина до 49 647 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Закончи коротким предложением сохранить пост или переслать тому, кому он пригодится (уточни кому). Одной фразой, без пафоса.\n\nДАННЫЕ:\n{\n  \"дата\": \"25 декабря\",\n  \"кто сообщил\": \"CoinDesk, Cointelegraph, Yahoo Finance\",\n  \"сколько изданий написали об этом\": \"9\",\n  \"монета в новости\": \"Биткоин (BTC)\",\n  \"цена сейчас\": \"49 540 $\",\n  \"за 24 часа\": \"+2,0%\",\n  \"за 7 дней\": \"+13,0%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas (Yahoo Finance, пересказ)\n- Ethereum ICO whale buys $30m worth of ETH after November selloff (Crypto News, пересказ)\n- BTC price news: Bitcoin zooms above $50,000 in Christmas rally (CoinDesk, профильное издание)\n- What happens when you return a Christmas gift paid for in Bitcoin? (Crypto News, пересказ)\n- Christmas Rally Hands Bitcoin Back Its $50,000 (www.trendingtopics.eu, пересказ)",
+   "allowed": [
+    25,
+    9,
+    49540,
+    2,
+    13,
+    1,
+    30,
+    50,
+    50
+   ],
+   "mode": "strict",
+   "ending": "share",
+   "exempt": [],
+   "qa": {
+    "critical": [
+     "13,0% указано за сутки, а в данных это изменение за неделю"
+    ],
+    "warnings": [],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAPzay5wTEQNGXjLS8dtJrSlEbjCuKIAAoskaxuy43BJ6z1dUEYhFQkBAAMCAAN3AAM9BA",
+   "ownerMessageId": 243
   }
  },
  "queue": [],
@@ -4352,7 +4484,8 @@
    "bad94a4c-f1af-48b5-b846-5a178fca808a",
    "42323e69-4690-4f25-9110-72e3fb826c6e",
    "986bf87a-dd83-47c5-ba42-1df8c884d885",
-   "a916f924-19e5-4f92-8bc1-fbfc2386e623"
+   "a916f924-19e5-4f92-8bc1-fbfc2386e623",
+   "688eb64f-1568-4e70-af12-79c7678fa21c"
   ],
   "asset": [
    {
@@ -4387,7 +4520,7 @@
   "2026-12-22:move": 2,
   "2026-12-24:move": 1
  },
- "lastAlertCheck": "2026-12-25T13:16:46.938Z",
+ "lastAlertCheck": "2026-12-25T13:31:24.925Z",
  "lastPlanDate": "2026-12-25",
  "newsUsed": [
   {
@@ -4439,14 +4572,26 @@
     "positive"
    ],
    "at": "2026-12-25T08:34:27.606Z"
+  },
+  {
+   "key": "bitcoin+etf+ethereum+ripple+trump",
+   "tokens": [
+    "asked",
+    "bitcoin",
+    "ethereum",
+    "worth",
+    "next",
+    "christmas"
+   ],
+   "at": "2026-12-25T13:31:24.925Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "more",
   "plain",
-  "more"
+  "more",
+  "share"
  ],
  "settings": {
   "paused": false,
@@ -4458,7 +4603,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 190,
+ "nextId": 191,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8128,6 +8273,11 @@
    "rubric": "vote",
    "at": "2026-12-25T11:01:37.750Z",
    "title": "Опрос: о чём написать"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-25T13:31:24.925Z",
+   "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas"
   }
  ],
  "plan": {
@@ -8401,7 +8551,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 0,
+  "news": 1,
   "heatmap": 0,
   "board": 0,
   "alert": 0,
