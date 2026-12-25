@@ -89,7 +89,8 @@
   "2026-12-24:news2": "done",
   "2026-12-24:flex2": "done",
   "2026-12-24:heatmap": "done",
-  "2026-12-25:market": "done"
+  "2026-12-25:market": "done",
+  "2026-12-25:news": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -104,170 +105,6 @@
   "2026-12-25:news": 1
  },
  "drafts": {
-  "157": {
-   "id": "157",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "71"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 45490
-   },
-   "memory": {
-    "kind": "news",
-    "key": "binance+bitcoin+blackrock+coinbase+etf+fed+hack+quant-network+rain+record+strategy",
-    "tokens": [
-     "nasdaq",
-     "secures",
-     "approval",
-     "list",
-     "graniteshares",
-     "ether",
-     "etfs",
-     "bitcoin",
-     "lose",
-     "782m",
-     "days",
-     "slips",
-     "below",
-     "issues",
-     "landmark",
-     "action",
-     "letter",
-     "wisdomtree",
-     "tokenized",
-     "shares",
-     "continues",
-     "fluctuate",
-     "outflows",
-     "macro",
-     "pressure",
-     "four",
-     "sessions",
-     "erased",
-     "809m",
-     "inflows",
-     "квантовая",
-     "паника",
-     "толкнула",
-     "биткоин",
-     "крайне",
-     "медвежью",
-     "зону",
-     "jpmorgan",
-     "altcoins",
-     "advance",
-     "billion",
-     "reclaims",
-     "spot",
-     "usdt",
-     "balchunas",
-     "likens",
-     "slump",
-     "2002",
-     "rattles",
-     "stocks",
-     "chain",
-     "rally",
-     "fades",
-     "ethereum",
-     "outperforms",
-     "bleed",
-     "million",
-     "single",
-     "week",
-     "withdrawal"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "sec",
-     "fed",
-     "tron",
-     "regulation",
-     "blackrock",
-     "record",
-     "tether",
-     "ethereum",
-     "quant-network",
-     "strategy",
-     "rain",
-     "hack",
-     "coinbase",
-     "binance"
-    ]
-   },
-   "sources": [
-    {
-     "name": "Decrypt",
-     "url": "https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months",
-     "tier": 2
-    },
-    {
-     "name": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5BSUp5c3V2Sk0yX3hSMElUdEtYeWVaMWJFQmkzZWZBazBIWEVsZnc0eFRyY1liUGtXNUcyZXJ5dHJLZHJTWHBHNHlfSTlGOWFwWEVBZ1J0WUQ0REdMcXVUelJQbjd5TXRFTXdha0RMenZvTGw0WVE?oc=5",
-     "tier": 3
-    },
-    {
-     "name": "bloomingbit",
-     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5PLXVYUW14MmwxRXJsUkliR09SS3JVejhRVThvdUx1Y01aNWFhY3ZYTllMcllFSXNoWkxORV9sWXcwYUVPeWc5cmN1NlA0djdIdUV5Zg?oc=5",
-     "tier": 3
-    }
-   ],
-   "newsAt": 1797837900000,
-   "pct": [
-    [
-     400,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 71,
-   "title": "Продолжение: 4,0% за сутки: продолжение оттоков привело к новым минимумам",
-   "status": "published",
-   "createdAt": "2026-12-21T08:31:25.053Z",
-   "hooks": [
-    "Биткоин продолжил снижение после фиксации предыдущих минимумов",
-    "Оттоки средств из фондов усилили давление на биткоин",
-    "Доля коротких позиций по фонду BlackRock обновила максимум"
-   ],
-   "hookTypes": [
-    "context",
-    "cause",
-    "who"
-   ],
-   "hookIdx": 0,
-   "body": "В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов.\n\nПо данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— +4,6% за 4 часа: эфир преодолел 1 500 $\n— +10,3% за сутки: эфир достиг 1 575 $\n— Эксперты потребовали от Tether усилить подушку безопасности\n— Оттоки из ETF давят на биткоин\n— Биткоин снизился до 46 145 $ за час\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"18 декабря в 10:36\",\n    \"заголовок\": \"4,0% за сутки: продолжение оттоков привело к новым минимумам\",\n    \"что мы тогда писали\": \"После сообщений об оттоке 782 миллиона долларов за четыре дня ситуация изменилась, и оттоки превысили миллиард долларов. По данным Incrypted, объем ставок на падение фонда BlackRock достиг исторического максимума. Банк зафиксировал экстремальные значения своего индикатора импульса.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs Bleed $900 Million in a Single Week as Ether ETFs End 11-Week Withdrawal Streak (BigGo Finance, пересказ)\n- BlackRock Spot Bitcoin ETF Short Interest Hits 4.2%, Highest Since Listing (bloomingbit, пересказ)\n- Bitcoin Slips Under $46,000 as ETF Outflows and Quantum Fears Cloud 2026 Outlook (BigGo Finance, пересказ)\n- Bitcoin falls below $46,000 as ETF outflows, security fears weigh (Yahoo Finance, пересказ)\n- Bitcoin falls below $46,000 as ETF outflows, security fears weigh (Yahoo Finance, пересказ)",
-   "allowed": [
-    18,
-    10,
-    36,
-    4,
-    782,
-    900,
-    11,
-    4.2,
-    46,
-    2026,
-    46,
-    46
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 206
-  },
   "159": {
    "id": "159",
    "rubric": "plain",
@@ -4310,6 +4147,160 @@
    },
    "photoFileId": "AgACAgIAAxkDAAPway4HKaj68oN41K16WF9Fcn_yyTgAAiIiaxuy43BJVwNtVZbfbhIBAAMCAAN3AAM9BA",
    "ownerMessageId": 240
+  },
+  "188": {
+   "id": "188",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "77"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 49889
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+ethereum+hyperliquid+ripple+solana+zcash",
+    "tokens": [
+     "facts",
+     "bitcoin",
+     "etfs",
+     "drew",
+     "weekly",
+     "outflows",
+     "902m",
+     "morgan",
+     "stanley",
+     "added",
+     "ends",
+     "week",
+     "meet",
+     "313m",
+     "short",
+     "squeeze",
+     "blackrock",
+     "million",
+     "other",
+     "биткоин",
+     "потеряли",
+     "тогда",
+     "фонды",
+     "ethereum",
+     "вернулись",
+     "притоку",
+     "капитала",
+     "grayscale",
+     "trust",
+     "gbtc",
+     "options",
+     "chain",
+     "yahoo",
+     "finance",
+     "executive",
+     "predicted",
+     "early",
+     "2027",
+     "saying",
+     "daily",
+     "inflows",
+     "increased",
+     "nearly",
+     "fold",
+     "flow",
+     "turned",
+     "positive",
+     "going",
+     "rebound",
+     "nears",
+     "extends",
+     "christmas",
+     "draw",
+     "ether",
+     "funds",
+     "lead",
+     "holiday",
+     "slip",
+     "tech",
+     "fears"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "blackrock",
+     "ethereum",
+     "ripple",
+     "fed",
+     "solana",
+     "hyperliquid",
+     "zcash"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Fortune",
+     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE91bXVod0traUJmN2xad2U0V3hyc3lvdkxYa0t2c2QyVFpxT2RpbFh6U1dmeXdzakVkdDR2T21vdmNyOG1DTXVNLWh2UERMZ0dIYm5KckdxUTNoRVVBY2hEa01tUDB5VDg?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/news/markets/2026-12-24-xrp-sol-dominate-altcoin-etf-flows-2026-zec-hype-emerge-new-contenders-448117",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-nears-50k-as-global-tensions-ease-but-christmas-rally-faces-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798186751000,
+   "pct": [
+    [
+     10,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 77,
+   "title": "Продолжение: Оттоки из ETF давят на биткоин",
+   "status": "pending",
+   "createdAt": "2026-12-25T08:34:27.606Z",
+   "hooks": [
+    "Приток в биткоин-ETF увеличился почти в 14 раз",
+    "Криптофонды вернулись к росту после недели оттока",
+    "Возобновление притоков в ETF подтолкнуло биткоин"
+   ],
+   "hookTypes": [
+    "context",
+    "who",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "После оттока капитала от 20 декабря тренд в американских биткоин-ETF сменился. По данным Cryptonews.net, суточный приток средств увеличился почти в 14 раз, а недельный показатель снова стал положительным.\n\nЕсли тема интересна, поставьте 🔥 — разберём подробнее изменение структуры притоков.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n— SOL Strategies продала треть резервов Solana для долгов\n— Инвесторы подняли цену биткоина до 49 647 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"20 декабря в 15:31\",\n    \"заголовок\": \"Оттоки из ETF давят на биткоин\",\n    \"что мы тогда писали\": \"Американские фонды на базе биткоина зафиксировали крупный недельный отток, причем основные потери пришлись на фонд от BlackRock, по данным издания Incrypted. Биткоин снизился на 0,1% за сутки. Если тема интересна, поставьте 🔥 — разберём подробнее структуру движения капитала.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Daily Inflows into Bitcoin ETFs Increased Nearly 14-Fold, Weekly Flow Turned Positive (Cryptonews.net, пересказ)\n- Why Is Bitcoin Going Up? ETF Inflows and 3.6% Rebound (Bitcoin Foundation, пересказ)\n- Bitcoin nears $50k as crypto extends Christmas rebound (Investing.com, пересказ)\n- Bitcoin ETFs draw $281.7 million on Christmas Eve, but Ether funds lead the week (PrimeXBT, пересказ)\n- Bitcoin nears $50,000 in holiday rebound as oil prices slip, tech fears ease (Anadolu Ajansı, пересказ)",
+   "allowed": [
+    20,
+    15,
+    31,
+    0.1,
+    14,
+    3.6,
+    50,
+    281.7,
+    50
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 241
   }
  },
  "queue": [],
@@ -4397,26 +4388,6 @@
  "lastPlanDate": "2026-12-25",
  "newsUsed": [
   {
-   "key": "bitcoin+blackrock+coinbase+etf+ethereum+quant-network+record+regulation+strategy",
-   "tokens": [
-    "alert",
-    "chinaamc",
-    "bitcoin",
-    "03042",
-    "gains",
-    "rising",
-    "interest",
-    "quantum",
-    "security",
-    "research",
-    "short",
-    "squeeze",
-    "drives",
-    "rebound"
-   ],
-   "at": "2026-12-23T08:31:27.025Z"
-  },
-  {
    "key": "bitcoin+ethereum+ripple+solana",
    "tokens": [
     "range",
@@ -4448,14 +4419,31 @@
     "solana"
    ],
    "at": "2026-12-24T13:31:19.916Z"
+  },
+  {
+   "key": "bitcoin+etf+ethereum+hyperliquid+ripple+solana+zcash",
+   "tokens": [
+    "daily",
+    "inflows",
+    "bitcoin",
+    "etfs",
+    "increased",
+    "nearly",
+    "fold",
+    "weekly",
+    "flow",
+    "turned",
+    "positive"
+   ],
+   "at": "2026-12-25T08:34:27.606Z"
   }
  ],
  "lastEndings": [
-  "more",
   "plain",
   "punch",
   "more",
-  "plain"
+  "plain",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4467,7 +4455,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 188,
+ "nextId": 189,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6680,7 +6668,9 @@
      "fed"
     ]
    },
-   "gist": "Американские фонды на базе биткоина зафиксировали крупный недельный отток, причем основные потери пришлись на фонд от BlackRock, по данным издания Incrypted. Биткоин снизился на 0,1% за сутки. Если тема интересна, поставьте 🔥 — разберём подробнее структуру движения капитала."
+   "gist": "Американские фонды на базе биткоина зафиксировали крупный недельный отток, причем основные потери пришлись на фонд от BlackRock, по данным издания Incrypted. Биткоин снизился на 0,1% за сутки. Если тема интересна, поставьте 🔥 — разберём подробнее структуру движения капитала.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-25T08:34:27.606Z"
   },
   "78": {
    "rubric": "alert",
@@ -8125,6 +8115,11 @@
    "rubric": "market",
    "at": "2026-12-25T06:01:33.066Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-25T08:34:27.606Z",
+   "title": "Продолжение: Оттоки из ETF давят на биткоин"
   }
  ],
  "plan": {
