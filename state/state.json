@@ -3050,7 +3050,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Опрос: о чём написать",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-25T11:01:37.750Z",
    "poll": {
     "question": "О чём сделать разбор на этой неделе? Победитель выйдет в ближайшие дни",
@@ -4592,7 +4592,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-26T22:46:35.280Z",
+ "lastAlertCheck": "2026-12-26T23:01:40.810Z",
  "lastPlanDate": "2026-12-26",
  "newsUsed": [
   {
