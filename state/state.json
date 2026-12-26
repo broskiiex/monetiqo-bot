@@ -108,37 +108,6 @@
   "2026-12-25:flex2": 1
  },
  "drafts": {
-  "167": {
-   "id": "167",
-   "rubric": "quiz",
-   "kind": "quiz",
-   "job": {
-    "rubric": "quiz"
-   },
-   "track": null,
-   "memory": null,
-   "sources": null,
-   "newsAt": null,
-   "pct": null,
-   "replyTo": null,
-   "title": "Викторина: Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
-   "status": "expired",
-   "createdAt": "2026-12-22T11:02:07.878Z",
-   "poll": {
-    "kind": "leader",
-    "question": "Какая монета из топ-20 сильнее всех выросла за последнюю неделю?",
-    "options": [
-     "Solana (SOL)",
-     "Monero (XMR)",
-     "Chainlink (LINK)",
-     "Canton (CC)"
-    ],
-    "correct": 3,
-    "explanation": "Canton (CC) +16,2% за 7 дней. Биткоин за то же время +1,5%."
-   },
-   "pollMeta": null,
-   "ownerMessageId": 216
-  },
   "170": {
    "id": "170",
    "rubric": "asset",
