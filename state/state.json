@@ -91,7 +91,8 @@
   "2026-12-25:heatmap": "done",
   "2026-12-26:market": "done",
   "2026-12-26:news": "done",
-  "2026-12-26:poll": "done"
+  "2026-12-26:poll": "done",
+  "2026-12-26:flex1": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -4511,6 +4512,37 @@
     "resolveDate": "2027-01-03"
    },
    "ownerMessageId": 251
+  },
+  "197": {
+   "id": "197",
+   "rubric": "quiz",
+   "kind": "quiz",
+   "job": {
+    "rubric": "quiz"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?",
+   "status": "pending",
+   "createdAt": "2026-12-26T11:01:32.393Z",
+   "poll": {
+    "kind": "dominance",
+    "question": "Какая доля всего крипторынка сейчас приходится на один биткоин?",
+    "options": [
+     "Около 55%",
+     "Около 70%",
+     "Около 40%",
+     "Около 30%"
+    ],
+    "correct": 0,
+    "explanation": "Сейчас 55,3%. Остальное делят эфир, стейблкоины и тысячи альткоинов."
+   },
+   "pollMeta": null,
+   "ownerMessageId": 252
   }
  },
  "queue": [],
@@ -4599,7 +4631,7 @@
   "2026-12-24:move": 1,
   "2026-12-26:move": 1
  },
- "lastAlertCheck": "2026-12-26T10:46:42.752Z",
+ "lastAlertCheck": "2026-12-26T11:01:32.393Z",
  "lastPlanDate": "2026-12-26",
  "newsUsed": [
   {
@@ -4668,7 +4700,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 197,
+ "nextId": 198,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8373,6 +8405,11 @@
    "rubric": "poll",
    "at": "2026-12-26T09:01:35.563Z",
    "title": "Опрос: где будет биткоин"
+  },
+  {
+   "rubric": "quiz",
+   "at": "2026-12-26T11:01:32.393Z",
+   "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?"
   }
  ],
  "plan": {
