@@ -92,7 +92,8 @@
   "2026-12-26:market": "done",
   "2026-12-26:news": "done",
   "2026-12-26:poll": "done",
-  "2026-12-26:flex1": "done"
+  "2026-12-26:flex1": "done",
+  "2026-12-26:news2": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -4600,19 +4601,9 @@
   "2026-12-24:move": 1,
   "2026-12-26:move": 1
  },
- "lastAlertCheck": "2026-12-26T13:16:41.631Z",
+ "lastAlertCheck": "2026-12-26T13:31:24.826Z",
  "lastPlanDate": "2026-12-26",
  "newsUsed": [
-  {
-   "key": "liquidations+solana",
-   "tokens": [
-    "strategies",
-    "продала",
-    "запасов",
-    "solana"
-   ],
-   "at": "2026-12-24T13:31:19.916Z"
-  },
   {
    "key": "bitcoin+etf+ethereum+hyperliquid+ripple+solana+zcash",
    "tokens": [
@@ -4650,14 +4641,29 @@
     "prediction"
    ],
    "at": "2026-12-26T08:31:32.798Z"
+  },
+  {
+   "key": "bitcoin+blackrock+coinbase+etf+ethereum+fed",
+   "tokens": [
+    "bitcoin",
+    "inflows",
+    "return",
+    "record",
+    "short",
+    "interest",
+    "hanging",
+    "blackrock",
+    "ibit"
+   ],
+   "at": "2026-12-26T13:31:24.826Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "more",
   "vote",
   "punch",
-  "plain"
+  "plain",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4669,7 +4675,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 198,
+ "nextId": 199,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7449,6 +7455,70 @@
     ]
    },
    "gist": "Биткоин поднялся на 1,2% за 4 часа до 50 090 $, пробив уровень 50 000 $. За сутки цена прибавила 2,7% при диапазоне от 48 554 $ до 50 412 $. В топ-20 снизились 2 из 19 монет. 📐 По графику: RSI(14) на дневном равен 50, это нейтральная зона. Если поддержка 45 000 $ удержится, возможен отскок к 54 858–58 508 $; при пробое открывается уровень 43 042 $. 🟢 — жду"
+  },
+  "94": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Биткоин снизился на 0,6% за сутки",
+   "hookType": "number",
+   "ending": "more",
+   "at": "2026-12-26T13:31:24.826Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 49309,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+coinbase+etf+ethereum+fed",
+    "tokens": [
+     "bitcoin",
+     "inflows",
+     "return",
+     "record",
+     "short",
+     "interest",
+     "hanging",
+     "blackrock",
+     "ibit",
+     "facts",
+     "china",
+     "proposes",
+     "mining",
+     "curb",
+     "expansion",
+     "etfs",
+     "draw",
+     "strategy",
+     "adds",
+     "2026",
+     "outflows",
+     "losing",
+     "year",
+     "четырехлетний",
+     "цикл",
+     "биткоина",
+     "оказался",
+     "угрозой",
+     "измениться",
+     "2027",
+     "took",
+     "overnight",
+     "dollar",
+     "volume",
+     "through"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "blackrock",
+     "fed",
+     "ethereum",
+     "coinbase"
+    ]
+   },
+   "gist": "По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина."
   }
  },
  "polls": {
@@ -8379,6 +8449,11 @@
    "rubric": "quiz",
    "at": "2026-12-26T11:01:32.393Z",
    "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-26T13:31:24.826Z",
+   "title": "Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT"
   }
  ],
  "plan": {
@@ -8651,7 +8726,7 @@
  "layouts": {
   "asset": 0,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 1,
   "board": 1,
   "alert": 2,
