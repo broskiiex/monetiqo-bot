@@ -2961,7 +2961,7 @@
    "pct": [],
    "replyTo": 84,
    "title": "Продолжение: Оттоки из спотовых фондов вновь ускорили снижение биткоина",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-26T08:31:32.798Z",
    "hooks": [
     "BlackRock и Fidelity привлекли 281 миллион долларов в ETF",
@@ -4517,7 +4517,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-27T20:16:36.798Z",
+ "lastAlertCheck": "2026-12-27T20:31:43.818Z",
  "lastPlanDate": "2026-12-27",
  "newsUsed": [
   {
