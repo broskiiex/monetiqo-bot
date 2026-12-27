@@ -1,13 +1,6 @@
 {
  "offset": 542303778,
  "slots": {
-  "2026-12-12:market": "done",
-  "2026-12-12:news": "done",
-  "2026-12-12:poll": "done",
-  "2026-12-12:flex1": "done",
-  "2026-12-12:news2": "done",
-  "2026-12-12:flex2": "done",
-  "2026-12-12:heatmap": "done",
   "2026-12-13:market": "done",
   "2026-12-13:news": "done",
   "2026-12-13:week": "done",
@@ -4592,7 +4585,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-26T23:46:48.707Z",
+ "lastAlertCheck": "2026-12-27T00:01:44.500Z",
  "lastPlanDate": "2026-12-26",
  "newsUsed": [
   {
