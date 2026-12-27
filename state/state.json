@@ -3014,7 +3014,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Опрос: где будет биткоин",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-26T09:01:35.563Z",
    "poll": {
     "question": "Где будет биткоин в воскресенье, 3 января? Сейчас 49 101 $",
@@ -4517,7 +4517,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-27T20:46:42.376Z",
+ "lastAlertCheck": "2026-12-27T21:01:37.055Z",
  "lastPlanDate": "2026-12-27",
  "newsUsed": [
   {
