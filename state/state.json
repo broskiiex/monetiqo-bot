@@ -3055,7 +3055,7 @@
    "pct": null,
    "replyTo": null,
    "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-26T11:01:32.393Z",
    "poll": {
     "kind": "dominance",
@@ -4517,7 +4517,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-27T22:46:39.398Z",
+ "lastAlertCheck": "2026-12-27T23:01:41.887Z",
  "lastPlanDate": "2026-12-27",
  "newsUsed": [
   {
