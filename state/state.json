@@ -3115,7 +3115,7 @@
    ],
    "replyTo": null,
    "title": "Итоги дня",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-26T19:01:34.080Z",
    "quotes": null,
    "hooks": [
@@ -4723,7 +4723,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-28T06:46:49.189Z",
+ "lastAlertCheck": "2026-12-28T07:01:52.492Z",
  "lastPlanDate": "2026-12-28",
  "newsUsed": [
   {
