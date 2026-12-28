@@ -2632,7 +2632,7 @@
    "pct": [],
    "replyTo": null,
    "title": "Почему одни монеты дорогие, а другие стоят копейки — и почему это ничего не значит",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-27T11:01:38.693Z",
    "cardSpec": {
     "type": "text",
@@ -4011,7 +4011,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-28T22:46:40.535Z",
+ "lastAlertCheck": "2026-12-28T23:01:50.960Z",
  "lastPlanDate": "2026-12-28",
  "newsUsed": [
   {
