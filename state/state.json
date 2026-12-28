@@ -3147,7 +3147,7 @@
    ],
    "replyTo": null,
    "title": "Цифра дня: 41 из 100 крупнейших монет дешевле своего рекорда в 10 раз и больше",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-26T16:01:33.993Z",
    "quotes": null,
    "hooks": [
@@ -4510,7 +4510,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-28T03:46:40.170Z",
+ "lastAlertCheck": "2026-12-28T04:01:43.430Z",
  "lastPlanDate": "2026-12-27",
  "newsUsed": [
   {
