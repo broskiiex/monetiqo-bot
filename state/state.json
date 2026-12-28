@@ -89,7 +89,8 @@
   "2026-12-27:news2": "done",
   "2026-12-27:flex2": "done",
   "2026-12-27:heatmap": "done",
-  "2026-12-28:market": "done"
+  "2026-12-28:market": "done",
+  "2026-12-28:news": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -107,159 +108,6 @@
   "2026-12-27:heatmap": 1
  },
  "drafts": {
-  "180": {
-   "id": "180",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "80"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 48019
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+blackrock+coinbase+etf+fed+quant-network+zcash",
-    "tokens": [
-     "nasdaq",
-     "secures",
-     "approval",
-     "list",
-     "graniteshares",
-     "ether",
-     "etfs",
-     "bitcoin",
-     "lose",
-     "782m",
-     "days",
-     "slips",
-     "below",
-     "issues",
-     "landmark",
-     "action",
-     "letter",
-     "wisdomtree",
-     "tokenized",
-     "shares",
-     "continues",
-     "fluctuate",
-     "outflows",
-     "macro",
-     "pressure",
-     "four",
-     "sessions",
-     "erased",
-     "809m",
-     "inflows",
-     "квантовая",
-     "паника",
-     "толкнула",
-     "биткоин",
-     "крайне",
-     "медвежью",
-     "зону",
-     "jpmorgan",
-     "altcoins",
-     "advance",
-     "billion",
-     "reclaims",
-     "spot",
-     "usdt",
-     "balchunas",
-     "likens",
-     "slump",
-     "2002",
-     "rattles",
-     "stocks",
-     "chain",
-     "rally",
-     "fades",
-     "ethereum",
-     "outperforms",
-     "bleed",
-     "million",
-     "single",
-     "week",
-     "withdrawal"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "sec",
-     "fed",
-     "tron",
-     "regulation",
-     "blackrock",
-     "record",
-     "tether",
-     "ethereum",
-     "quant-network",
-     "strategy",
-     "rain",
-     "hack",
-     "coinbase",
-     "binance"
-    ]
-   },
-   "sources": [
-    {
-     "name": "CNBC",
-     "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1SMlZEalFuN2dmTmJLM1FRMm9waWpTcEJ0c0pmMUluVnByWVoyRGZGSkQ1SE53VnNpRkdVZm94azdyR1E1bC1JTDl4ekczMEdqMWdfd01sZWdmZ0REdEQzRWhOdUFLNWNBRVRzWlBZZGIxaWgzMG90Yk5LaUJSUQ?oc=5",
-     "tier": 1
-    },
-    {
-     "name": "Cointelegraph",
-     "url": "https://cointelegraph.com/markets/bitcoin-holds-gains-us-core-us-inflation-rises?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-     "tier": 2
-    },
-    {
-     "name": "CoinDesk",
-     "url": "https://www.coindesk.com/tech/2026/12/23/live-updates-bitcoin-trading-near-usd47-000-ahead-of-key-inflation-data",
-     "tier": 2
-    }
-   ],
-   "newsAt": 1798095752000,
-   "pct": [],
-   "replyTo": 80,
-   "title": "Продолжение: Биткоин продолжил снижение после фиксации предыдущих минимумов",
-   "status": "expired",
-   "createdAt": "2026-12-24T08:31:20.982Z",
-   "hooks": [
-    "Биткоин перешел к росту относительно недельного тренда",
-    "Замедление оттоков из ETF вернуло интерес к биткоину",
-    "Citigroup выпустит ноты на BlackRock Bitcoin ETF"
-   ],
-   "hookTypes": [
-    "context",
-    "cause",
-    "fact"
-   ],
-   "hookIdx": 0,
-   "body": "После волны вывода средств из биржевых фондов давление на биткоин ослабло. По информации BigGo Finance, отток капитала из ETF замедлился.\n\nПо данным WEEX, подразделение Citigroup подало заявку на выпуск структурных нот, привязанных к BlackRock Bitcoin ETF, с условным купоном 39,7% годовых.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— −0,3% за 4 часа: биткоин торгуется по 45 347 $\n— Трейдеры Solana оценивают влияние снижения на 18,0% за 30 дней\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"21 декабря в 12:02\",\n    \"заголовок\": \"Биткоин продолжил снижение после фиксации предыдущих минимумов\",\n    \"что мы тогда писали\": \"В развитие темы с оттоком капитала биткоин зафиксировал новые потери на фоне продолжающегося вывода средств из биржевых фондов. По данным Yahoo Finance, дополнительным фактором давления стали опасения в сфере информационной безопасности.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Citigroup plans Bitcoin ETF-linked notes with a 39.7% conditional annual coupon (PrimeXBT, пересказ)\n- Citigroup Files for BlackRock Bitcoin ETF-Linked Notes With 39.7% Conditional Annual Coupon (CoinGape, пересказ)\n- Citigroup unit files for structured notes linked to BlackRock Bitcoin ETF (WEEX, пересказ)\n- Bitcoin Reclaims $47,000 as ETF Outflows Slow; Zhao Calls Weakness a Cycle Low (BigGo Finance, пересказ)\n- Citigroup to Issue BlackRock Bitcoin ETF-Linked Note on Dec. 29 With 39.7% Annual Yield (BigGo Finance, пересказ)",
-   "allowed": [
-    21,
-    12,
-    2,
-    39.7,
-    39.7,
-    47,
-    29,
-    39.7
-   ],
-   "mode": "strict",
-   "ending": "punch",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 233
-  },
   "181": {
    "id": "181",
    "rubric": "scam",
@@ -4629,6 +4477,162 @@
     "fixed": []
    },
    "ownerMessageId": 269
+  },
+  "212": {
+   "id": "212",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "94"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 47949
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+etf+ethereum+just+zcash",
+    "tokens": [
+     "bitcoin",
+     "inflows",
+     "return",
+     "record",
+     "short",
+     "interest",
+     "hanging",
+     "blackrock",
+     "ibit",
+     "facts",
+     "china",
+     "proposes",
+     "mining",
+     "curb",
+     "expansion",
+     "etfs",
+     "draw",
+     "strategy",
+     "adds",
+     "2026",
+     "outflows",
+     "losing",
+     "year",
+     "четырехлетний",
+     "цикл",
+     "биткоина",
+     "оказался",
+     "угрозой",
+     "измениться",
+     "2027",
+     "took",
+     "overnight",
+     "dollar",
+     "volume",
+     "through",
+     "ended",
+     "christmas",
+     "week",
+     "surprise",
+     "rebound",
+     "faces",
+     "pressure",
+     "hits",
+     "rises",
+     "weeks",
+     "ends",
+     "800s",
+     "heavy",
+     "resistance",
+     "just",
+     "pause",
+     "zcash",
+     "beats",
+     "ethereum",
+     "funds",
+     "reach",
+     "make",
+     "million",
+     "satoshis",
+     "worth"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "blackrock",
+     "fed",
+     "ethereum",
+     "coinbase",
+     "just",
+     "zcash"
+    ]
+   },
+   "sources": [
+    {
+     "name": "The Block",
+     "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
+     "tier": 2
+    },
+    {
+     "name": "Coinpaper",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVmR6d1lCb0JRc29MMGFycndHQ0ZZWnNjaXlEdWMtd2MyTFpsaWRQeEcyOHJtRDVmWXhEQXBqckU0WFBBQ2pUQ281eGVWVllxcVlUNURUZGdqQmZ5WklvR201dWJBcUpuVjdYSUpTcGZxdHhxNGsxMzNqcWZqbExMZ29uUDVnbnkwNUFTOEhnd0Q2SFNxSTZaRHp3SUk0RU1RQURBaGJrWmM?oc=5",
+     "tier": 3
+    },
+    {
+     "name": "TradingView",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPanRWR3lOR1NRMTgycEFmak5vYjdLQm0xUVhucW1ZR3pXcUFLcWxKaHpqZWJjaWUtaDlOM000TEw2dmUzdjhyZGZmQTUwdlFoR2duV3ZnU1JRb0lJcm1ua1NHbHNob1ktNFNxQ085dWVoVFlhRVpUTzh3RVVXSi1zRzVfblE3cGxsVnNHcXoyTWE0LVBLSXNDVS0yOEdrdWVpb19JaTR6OW9INXBaNC1vWVE4ZTFWVUhUNEVleFBHWm9EZ1BLUWFnUXQySzNKbUt5?oc=5",
+     "tier": 3
+    }
+   ],
+   "newsAt": 1798435498000,
+   "pct": [
+    [
+     60,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 94,
+   "title": "Продолжение: Биткоин снизился на 0,6% за сутки",
+   "status": "pending",
+   "createdAt": "2026-12-28T08:31:27.864Z",
+   "hooks": [
+    "Биткоин завершил год около 49 800 $ после снижения до 49 309 $",
+    "Биткоин поднялся к 49 800 $ на фоне паузы притоков в ETF",
+    "Рост коротких позиций по ETF BlackRock сдерживает биткоин у 50 000 $"
+   ],
+   "hookTypes": [
+    "context",
+    "fact",
+    "cause"
+   ],
+   "hookIdx": 0,
+   "body": "После недавней просадки до 49 309 $ биткоин завершил год в районе 49 800 $, сообщает BigGo Finance. Притоки в спотовые биржевые фонды приостановились около отметки 50 000 $.\n\nПо информации TradingView, объем коротких позиций по биткоин-ETF компании BlackRock вырос на 55% за две недели.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Инвесторы подняли цену биткоина до 49 647 $\n— +1,2% за 4 часа: биткоин преодолел 50 000 $\n— Биткоин снизился на 0,6% за сутки\n— -0,4% за последний час: биткоин опустился до 49 240 $\n— Биржа Paribu потеряла 13 млн долларов из-за взлома\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"26 декабря в 15:31\",\n    \"заголовок\": \"Биткоин снизился на 0,6% за сутки\",\n    \"что мы тогда писали\": \"По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs Ended Christmas Week With a Surprise Rebound, BTC Faces Pressure (Coinpaper, пересказ)\n- BlackRock's Bitcoin ETF Short Interest Hits Record, Rises 55% in Two Weeks (TradingView, пересказ)\n- Bitcoin Ends Year in the $49,800s, Heavy Resistance Just Shy of $50,000 — ETF Inflows Pause (BigGo Finance, пересказ)\n- Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? (Cryptonews.net, пересказ)\n- What Would Bitcoin Have to Reach to Make 1 Million Satoshis Worth $10,000? (AOL.com, пересказ)",
+   "allowed": [
+    26,
+    15,
+    31,
+    0.6,
+    0.6,
+    49309,
+    55,
+    49.8,
+    50,
+    1,
+    1,
+    10
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 270
   }
  },
  "queue": [],
@@ -4723,7 +4727,7 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-28T08:16:41.935Z",
+ "lastAlertCheck": "2026-12-28T08:31:27.864Z",
  "lastPlanDate": "2026-12-28",
  "newsUsed": [
   {
@@ -4770,14 +4774,29 @@
     "взломе"
    ],
    "at": "2026-12-27T13:31:25.114Z"
+  },
+  {
+   "key": "bitcoin+blackrock+etf+ethereum+just+zcash",
+   "tokens": [
+    "bitcoin",
+    "etfs",
+    "ended",
+    "christmas",
+    "week",
+    "surprise",
+    "rebound",
+    "faces",
+    "pressure"
+   ],
+   "at": "2026-12-28T08:31:27.864Z"
   }
  ],
  "lastEndings": [
-  "punch",
   "vote",
   "more",
   "plain",
-  "vote"
+  "vote",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -4789,7 +4808,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 212,
+ "nextId": 213,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7632,7 +7651,9 @@
      "coinbase"
     ]
    },
-   "gist": "По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина."
+   "gist": "По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-28T08:31:27.864Z"
   },
   "95": {
    "rubric": "alert",
@@ -8676,6 +8697,11 @@
    "rubric": "market",
    "at": "2026-12-28T06:01:46.727Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-28T08:31:27.864Z",
+   "title": "Продолжение: Биткоин снизился на 0,6% за сутки"
   }
  ],
  "plan": {
