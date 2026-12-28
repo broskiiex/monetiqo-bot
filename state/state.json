@@ -4731,15 +4731,6 @@
  "lastPlanDate": "2026-12-28",
  "newsUsed": [
   {
-   "key": "bitcoin+blackrock+etf+fed+sec",
-   "tokens": [
-    "range",
-    "2026",
-    "prediction"
-   ],
-   "at": "2026-12-26T08:31:32.798Z"
-  },
-  {
    "key": "bitcoin+blackrock+coinbase+etf+ethereum+fed",
    "tokens": [
     "bitcoin",
