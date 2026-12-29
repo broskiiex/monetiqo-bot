@@ -2687,7 +2687,7 @@
    "pct": [],
    "replyTo": null,
    "title": "Обещают удвоить крипту, если отправишь её на кошелёк",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-28T11:02:01.621Z",
    "cardSpec": {
     "type": "text",
