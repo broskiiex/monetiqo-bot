@@ -91,7 +91,8 @@
   "2026-12-28:heatmap": "done",
   "2026-12-29:market": "done",
   "2026-12-29:news": "done",
-  "2026-12-29:flex1": "done"
+  "2026-12-29:flex1": "done",
+  "2026-12-29:news2": "done"
  },
  "attempts": {
   "2026-12-15:market": 1,
@@ -109,137 +110,6 @@
   "2026-12-27:heatmap": 1
  },
  "drafts": {
-  "190": {
-   "id": "190",
-   "rubric": "news",
-   "kind": "post",
-   "job": {
-    "rubric": "news"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 49540
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+etf+ethereum+ripple+trump",
-    "tokens": [
-     "asked",
-     "bitcoin",
-     "ethereum",
-     "worth",
-     "next",
-     "christmas",
-     "whale",
-     "buys",
-     "november",
-     "selloff",
-     "news",
-     "zooms",
-     "above",
-     "rally",
-     "happens",
-     "return",
-     "gift",
-     "paid",
-     "hands",
-     "back",
-     "2026",
-     "shakeout",
-     "nearly",
-     "billion",
-     "flees"
-    ],
-    "entities": [
-     "bitcoin",
-     "ethereum",
-     "ripple",
-     "etf",
-     "trump"
-    ]
-   },
-   "sources": [
-    {
-     "name": "CoinDesk",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNaUVMVkdndWJJWm5yVVRPbUY1VGxPOWdMbzZxWDUzZDczSEVRdURfWTUxYmw0S0NYeXFERU50S1F1YnAxSjRYWVRiMnJfUmdBbzRFS3JkSl8xcURHaWJXTmJrRGFUZzR1ZjhfWjhGY2EteDZva1RfMnk4QUo1VFMzd09GU01USnNMWHhKUXVYYzVNZzhhRVhHelVYN3RyOS01MUxvZC15UW1UTmpGd3ZuU29n?oc=5",
-     "tier": 2
-    },
-    {
-     "name": "Cointelegraph",
-     "url": "https://cointelegraph.com/markets/bitcoin-taps-50k-first-time-two-weeks-btc-price-santa-rally-holds?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-     "tier": 2
-    },
-    {
-     "name": "Yahoo Finance",
-     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPa2pqOVlkSFJ2cjMxaG84VDFITGhUcTFXaHUxeUlKYUZEbmFMZG5WaXJJV1g2ZUVScFQ1WVRtVWR3YkZRazlKckRKQ01IMmVTQmhBcm9UOW1kRVc1Q2RoeWJfSEdDbDdJaldGbk82SU5pamd2WTFSc2RXZWtJTmkwd3lrX0pITmRBRjByT3owR18?oc=5",
-     "tier": 3
-    }
-   ],
-   "newsAt": 1798200436000,
-   "pct": [
-    [
-     200,
-     [
-      "24ч"
-     ]
-    ],
-    [
-     1300,
-     [
-      "7д"
-     ]
-    ]
-   ],
-   "replyTo": null,
-   "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
-   "status": "expired",
-   "createdAt": "2026-12-25T13:31:24.925Z",
-   "quotes": [
-    {
-     "symbol": "BTC",
-     "priceText": "49 540 $",
-     "changeText": "+2,0%",
-     "up": true
-    }
-   ],
-   "hooks": [
-    "+2,0% за 24 часа: курс биткоина достиг 49 540 $",
-    "Рождественское ралли вернуло биткоин к отметке 50 000 $",
-    "Биткоин прибавил 13,0% за 7 дней на фоне праздничного ралли"
-   ],
-   "hookTypes": [
-    "number",
-    "cause",
-    "fact"
-   ],
-   "hookIdx": 0,
-   "body": "Биткоин превысил отметку 50 000 $ в ходе рождественского ралли, сообщает CoinDesk. По данным на 25 декабря, актив торгуется по 49 540 $, прибавив 2,0% за 24 часа и 13,0% за 7 дней.\n\nСохраните публикацию или отправьте ее тем, кто отслеживает динамику крипторынка на праздниках.",
-   "original": "Рубрика «Разбор новости». Главная история из блока НОВОСТИ. Структура: что произошло и кто сообщил — первым абзацем, с названием издания («по данным Reuters»); почему это важно для рынка или держателей актива; реакция цены, если она есть в ДАННЫХ, с периодом. Только факты из НОВОСТЕЙ и ДАННЫХ. Если сообщение пока только у одного издания — так и напиши («пока сообщает только …»). Если источники расходятся — укажи, в чём. cardTitle — суть новости в 4–7 словах по-русски.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Bitmax решила ликвидировать резерв из 551,5 BTC\n— Приток капитала стимулировал подъем Эфира\n— Биткоин поднялся до 47 061 $ за сутки\n— SOL Strategies продала треть резервов Solana для долгов\n— Инвесторы подняли цену биткоина до 49 647 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n\nКонцовка: Закончи коротким предложением сохранить пост или переслать тому, кому он пригодится (уточни кому). Одной фразой, без пафоса.\n\nДАННЫЕ:\n{\n  \"дата\": \"25 декабря\",\n  \"кто сообщил\": \"CoinDesk, Cointelegraph, Yahoo Finance\",\n  \"сколько изданий написали об этом\": \"9\",\n  \"монета в новости\": \"Биткоин (BTC)\",\n  \"цена сейчас\": \"49 540 $\",\n  \"за 24 часа\": \"+2,0%\",\n  \"за 7 дней\": \"+13,0%\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas (Yahoo Finance, пересказ)\n- Ethereum ICO whale buys $30m worth of ETH after November selloff (Crypto News, пересказ)\n- BTC price news: Bitcoin zooms above $50,000 in Christmas rally (CoinDesk, профильное издание)\n- What happens when you return a Christmas gift paid for in Bitcoin? (Crypto News, пересказ)\n- Christmas Rally Hands Bitcoin Back Its $50,000 (www.trendingtopics.eu, пересказ)",
-   "allowed": [
-    25,
-    9,
-    49540,
-    2,
-    13,
-    1,
-    30,
-    50,
-    50
-   ],
-   "mode": "strict",
-   "ending": "share",
-   "exempt": [],
-   "qa": {
-    "critical": [
-     "13,0% указано за сутки, а в данных это изменение за неделю"
-    ],
-    "warnings": [],
-    "fixed": []
-   },
-   "photoFileId": "AgACAgIAAxkDAAPzay5wTEQNGXjLS8dtJrSlEbjCuKIAAoskaxuy43BJ6z1dUEYhFQkBAAMCAAN3AAM9BA",
-   "ownerMessageId": 243
-  },
   "191": {
    "id": "191",
    "rubric": "asset",
@@ -3914,7 +3784,8 @@
    "986bf87a-dd83-47c5-ba42-1df8c884d885",
    "a916f924-19e5-4f92-8bc1-fbfc2386e623",
    "688eb64f-1568-4e70-af12-79c7678fa21c",
-   "cad11436-1dd8-4618-b0b2-502d44ffe12c"
+   "cad11436-1dd8-4618-b0b2-502d44ffe12c",
+   "b96a530c-b44f-4ba7-9c60-cdc0a114973b"
   ],
   "asset": [
    {
@@ -3958,19 +3829,9 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-29T13:16:37.405Z",
+ "lastAlertCheck": "2026-12-29T13:31:27.603Z",
  "lastPlanDate": "2026-12-29",
  "newsUsed": [
-  {
-   "key": "hack",
-   "tokens": [
-    "paribu",
-    "опубликовала",
-    "отчет",
-    "взломе"
-   ],
-   "at": "2026-12-27T13:31:25.114Z"
-  },
   {
    "key": "bitcoin+blackrock+etf+ethereum+just+zcash",
    "tokens": [
@@ -4011,14 +3872,30 @@
     "outflows"
    ],
    "at": "2026-12-29T08:31:20.044Z"
+  },
+  {
+   "key": "bitcoin+etf+zcash",
+   "tokens": [
+    "facts",
+    "bitcoin",
+    "outflows",
+    "sberbank",
+    "launched",
+    "trading",
+    "gopax",
+    "partly",
+    "resumed",
+    "transfers"
+   ],
+   "at": "2026-12-29T13:31:27.603Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "more",
   "plain",
   "punch",
-  "more"
+  "more",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4030,7 +3907,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 220,
+ "nextId": 221,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6991,6 +6868,68 @@
    "reactions": 0,
    "votes": 0,
    "gist": "Биткоин вырос на 1,2% за 24 часа до 48 996 $, увеличив недельный прирост до 7,5%. Капитализация рынка снизилась на 0,2% за 24 часа до 1,81 трлн $ при доле BTC 54,4%. Индекс страха и жадности находится на отметке 12 из 100, что указывает на преобладание сильного страха среди участников торгов. 🎯 Уровни дня: поддержка 48 296 $ и 45 000 $, сопротивление 50 000"
+  },
+  "99": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "Биткоин держится около 48 201 $ после снижения на 0,7% за 24 часа",
+   "hookType": "fact",
+   "ending": "vote",
+   "at": "2026-12-29T13:31:27.603Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 48201,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+etf+zcash",
+    "tokens": [
+     "facts",
+     "bitcoin",
+     "outflows",
+     "sberbank",
+     "launched",
+     "trading",
+     "gopax",
+     "partly",
+     "resumed",
+     "transfers",
+     "spot",
+     "etfs",
+     "extend",
+     "inflow",
+     "streak",
+     "third",
+     "straight",
+     "session",
+     "million",
+     "pinned",
+     "below",
+     "weak",
+     "demand",
+     "weigh",
+     "inflows",
+     "three",
+     "days",
+     "stalls",
+     "australian",
+     "movers",
+     "tuesday",
+     "ishares",
+     "gainer",
+     "christmas",
+     "recovery",
+     "449m"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "zcash"
+    ]
+   },
+   "gist": "По данным Investing.com, слабый спрос на спотовом рынке сдерживает котировки биткоина. Актив торгуется по 48 201 $, показав снижение на 0,7% за 24 часа и рост на 6,8% за 7 дней. 👍 — жду удержания позиций, 👎 — жду дальнейшего спада."
   }
  },
  "polls": {
@@ -8021,6 +7960,11 @@
    "rubric": "plain",
    "at": "2026-12-29T11:01:39.520Z",
    "title": "Зачем людям мемкоины с собачками"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-29T13:31:27.603Z",
+   "title": "Key facts: Bitcoin ETF outflows; Sberbank launched BTC trading; GOPAX partly resumed transfers"
   }
  ],
  "plan": {
@@ -8282,7 +8226,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 0,
