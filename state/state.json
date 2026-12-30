@@ -91,7 +91,8 @@
   "2026-12-29:heatmap": "done",
   "2026-12-30:market": "done",
   "2026-12-30:news": "done",
-  "2026-12-30:flex1": "done"
+  "2026-12-30:flex1": "done",
+  "2026-12-30:news2": "done"
  },
  "attempts": {
   "2026-12-16:heatmap": 1,
@@ -3810,22 +3811,9 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-30T13:16:40.645Z",
+ "lastAlertCheck": "2026-12-30T13:31:30.721Z",
  "lastPlanDate": "2026-12-30",
  "newsUsed": [
-  {
-   "key": "bitcoin+regulation",
-   "tokens": [
-    "сложность",
-    "майнинга",
-    "биткоина",
-    "впервые",
-    "истории",
-    "снизилась",
-    "итогам"
-   ],
-   "at": "2026-12-28T13:31:20.452Z"
-  },
   {
    "key": "bitcoin+etf+fed+ripple+trump+zcash",
    "tokens": [
@@ -3863,14 +3851,28 @@
     "prediction"
    ],
    "at": "2026-12-30T08:31:29.633Z"
+  },
+  {
+   "key": "bitcoin+dogecoin+etf+ethereum+fed+liquidations+ripple+solana",
+   "tokens": [
+    "benjamin",
+    "cowen",
+    "buying",
+    "bitcoin",
+    "again",
+    "eyes",
+    "ethereum",
+    "next"
+   ],
+   "at": "2026-12-30T13:31:30.721Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "punch",
   "plain",
   "more",
-  "punch"
+  "punch",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -3882,7 +3884,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 226,
+ "nextId": 227,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6905,6 +6907,68 @@
     ]
    },
    "gist": "По данным Investing.com, слабый спрос на спотовом рынке сдерживает котировки биткоина. Актив торгуется по 48 201 $, показав снижение на 0,7% за 24 часа и рост на 6,8% за 7 дней. 👍 — жду удержания позиций, 👎 — жду дальнейшего спада."
+  },
+  "100": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "+0,7% за 24 часа: курс биткоина вырос до 48 543 $",
+   "hookType": "number",
+   "ending": "plain",
+   "at": "2026-12-30T13:31:30.721Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 48543,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+dogecoin+etf+ethereum+fed+liquidations+ripple+solana",
+    "tokens": [
+     "benjamin",
+     "cowen",
+     "buying",
+     "bitcoin",
+     "again",
+     "eyes",
+     "ethereum",
+     "next",
+     "dogecoin",
+     "edge",
+     "lower",
+     "ahead",
+     "meeting",
+     "minutes",
+     "here",
+     "analyst",
+     "remains",
+     "incredibly",
+     "bullish",
+     "2027",
+     "december",
+     "rises",
+     "21shares",
+     "решила",
+     "закрыть",
+     "solana",
+     "bear",
+     "markets",
+     "keep",
+     "getting",
+     "deeper"
+    ],
+    "entities": [
+     "bitcoin",
+     "ethereum",
+     "ripple",
+     "dogecoin",
+     "fed",
+     "solana",
+     "etf",
+     "liquidations"
+    ]
+   },
+   "gist": "Компания 21Shares закрывает три фонда на базе Ethereum, Solana и Dogecoin, сообщает ForkLog. Сделки по этим инструментам остановят 28 января, а расчеты с держателями паев завершат 4 февраля. Курс биткоина достиг 48 543 $, показав рост на 0,7% за 24 часа."
   }
  },
  "polls": {
@@ -7965,6 +8029,11 @@
    "rubric": "quiz",
    "at": "2026-12-30T11:02:05.245Z",
    "title": "Викторина: Какая доля всего крипторынка сейчас приходится на один биткоин?"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-30T13:31:30.721Z",
+   "title": "Benjamin Cowen Is Buying Bitcoin Again, Eyes Ethereum Next"
   }
  ],
  "plan": {
@@ -8236,7 +8305,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 1,
+  "news": 0,
   "heatmap": 0,
   "board": 1,
   "alert": 0,
