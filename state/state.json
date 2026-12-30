@@ -89,7 +89,8 @@
   "2026-12-29:news2": "done",
   "2026-12-29:flex2": "done",
   "2026-12-29:heatmap": "done",
-  "2026-12-30:market": "done"
+  "2026-12-30:market": "done",
+  "2026-12-30:news": "done"
  },
  "attempts": {
   "2026-12-16:heatmap": 1,
@@ -3750,6 +3751,165 @@
     "fixed": []
    },
    "ownerMessageId": 283
+  },
+  "224": {
+   "id": "224",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "94"
+   },
+   "track": {
+    "coinId": "ethereum",
+    "symbol": "ETH",
+    "price": 1575
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+blackrock+dogecoin+etf+ethereum+fed+hack+liquidations+quant-network+ripple+solana+starknet+tether",
+    "tokens": [
+     "bitcoin",
+     "inflows",
+     "return",
+     "record",
+     "short",
+     "interest",
+     "hanging",
+     "blackrock",
+     "ibit",
+     "facts",
+     "china",
+     "proposes",
+     "mining",
+     "curb",
+     "expansion",
+     "etfs",
+     "draw",
+     "strategy",
+     "adds",
+     "2026",
+     "outflows",
+     "losing",
+     "year",
+     "четырехлетний",
+     "цикл",
+     "биткоина",
+     "оказался",
+     "угрозой",
+     "измениться",
+     "2027",
+     "took",
+     "overnight",
+     "dollar",
+     "volume",
+     "through",
+     "range",
+     "prediction",
+     "dogecoin",
+     "21shares",
+     "решила",
+     "закрыть",
+     "ethereum",
+     "solana",
+     "shuts",
+     "ether",
+     "cuts",
+     "most",
+     "lineup"
+    ],
+    "entities": [
+     "bitcoin",
+     "etf",
+     "blackrock",
+     "fed",
+     "ethereum",
+     "coinbase",
+     "dogecoin",
+     "ripple",
+     "solana",
+     "liquidations",
+     "quant-network",
+     "hack",
+     "starknet",
+     "tether"
+    ]
+   },
+   "sources": [
+    {
+     "name": "ForkLog",
+     "url": "https://forklog.com/21shares-reshila-zakryt-etf-na-ethereum-solana-i-dogecoin-v-ssha",
+     "tier": 2
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://www.coindesk.com/markets/2026/12/30/21shares-shuts-dogecoin-ether-and-sol-etfs-as-it-cuts-most-of-its-u-s-lineup",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/news/21shares-to-shutter-9-us-crypto-etfs-in-january?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798617849000,
+   "pct": [
+    [
+     60,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 94,
+   "title": "Продолжение: Биткоин снизился на 0,6% за сутки",
+   "status": "pending",
+   "createdAt": "2026-12-30T08:31:29.633Z",
+   "hooks": [
+    "21Shares закроет ETF на Dogecoin, Ethereum и Solana к 28 января",
+    "Эмитент 21Shares объявил о ликвидации трех ETF на альткоины в США"
+   ],
+   "hookTypes": [
+    "fact",
+    "who"
+   ],
+   "hookIdx": 0,
+   "body": "Вслед за рисками для рынка биткоина управляющие начали закрывать фонды на другие монеты. По данным CoinDesk, эмитент 21Shares ликвидирует ETF на Dogecoin, Ethereum и Solana.\n\nТорги прекратятся 28 января. По данным ForkLog, выплаты инвесторам состоятся 4 февраля.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— -0,4% за последний час: биткоин опустился до 49 240 $\n— Биржа Paribu потеряла 13 млн долларов из-за взлома\n— Сложность сети BTC упала за год вопреки недельному росту цены на 7,0%\n— Биткоин прибавил 7,5% за 7 дней при суточном росте на 1,2%\n— Биткоин держится около 48 201 $ после снижения на 0,7% за 24 часа\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"26 декабря в 15:31\",\n    \"заголовок\": \"Биткоин снизился на 0,6% за сутки\",\n    \"что мы тогда писали\": \"По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- ETH price range on Dec 30, 2026 at 4am EST Crypto Prediction Market (Robinhood, пересказ)\n- Dogecoin price on Dec 30, 2026 at 4am EST Crypto Prediction Market (Robinhood, пересказ)\n- XRP price at Dec 30, 2026 at 3am EST Crypto Prediction Market (Robinhood, пересказ)\n- 21Shares решила закрыть ETF на Ethereum, Solana и Dogecoin в США (ForkLog, профильное издание) — 29 декабря компания 21Shares объявил о ликвидации еще трех фондов: стейкинговых на базе Ethereum (TETH) и Solana (TSOL), а также спотового на Dogecoin (TDOG). Торги ими прекратятся после закрытия биржевой сессии 28 января. Оставшимся инвесторам 4 февраля выплатят стоимость чистых\n- 21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup (CoinDesk, профильное издание) — The issuer will liquidate its ether staking, solana staking and dogecoin funds a week after pulling six others. The nine held just under $29 million combined, against more than $1 billion in its bitcoin fund.",
+   "allowed": [
+    26,
+    15,
+    31,
+    0.6,
+    0.6,
+    49309,
+    30,
+    2026,
+    4,
+    30,
+    2026,
+    4,
+    30,
+    2026,
+    3,
+    21,
+    29,
+    21,
+    28,
+    4,
+    21,
+    29,
+    1
+   ],
+   "mode": "strict",
+   "ending": "punch",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 284
   }
  },
  "queue": [],
@@ -3847,24 +4007,9 @@
   "2026-12-26:move": 1,
   "2026-12-27:move": 1
  },
- "lastAlertCheck": "2026-12-30T08:16:42.761Z",
+ "lastAlertCheck": "2026-12-30T08:31:29.633Z",
  "lastPlanDate": "2026-12-30",
  "newsUsed": [
-  {
-   "key": "bitcoin+blackrock+etf+ethereum+just+zcash",
-   "tokens": [
-    "bitcoin",
-    "etfs",
-    "ended",
-    "christmas",
-    "week",
-    "surprise",
-    "rebound",
-    "faces",
-    "pressure"
-   ],
-   "at": "2026-12-28T08:31:27.864Z"
-  },
   {
    "key": "bitcoin+regulation",
    "tokens": [
@@ -3906,14 +4051,23 @@
     "transfers"
    ],
    "at": "2026-12-29T13:31:27.603Z"
+  },
+  {
+   "key": "bitcoin+blackrock+dogecoin+etf+ethereum+fed+hack+liquidations+quant-network+ripple+solana+starknet+tether",
+   "tokens": [
+    "range",
+    "2026",
+    "prediction"
+   ],
+   "at": "2026-12-30T08:31:29.633Z"
   }
  ],
  "lastEndings": [
-  "more",
   "vote",
   "punch",
   "plain",
-  "more"
+  "more",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3925,7 +4079,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 224,
+ "nextId": 225,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -6769,8 +6923,8 @@
     ]
    },
    "gist": "По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина.",
-   "sequels": 2,
-   "lastSequelAt": "2026-12-29T08:31:20.044Z"
+   "sequels": 3,
+   "lastSequelAt": "2026-12-30T08:31:29.633Z"
   },
   "95": {
    "rubric": "alert",
@@ -7998,6 +8152,11 @@
    "rubric": "market",
    "at": "2026-12-30T06:01:38.427Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-30T08:31:29.633Z",
+   "title": "Продолжение: Биткоин снизился на 0,6% за сутки"
   }
  ],
  "plan": {
