@@ -2286,7 +2286,7 @@
    ],
    "replyTo": 94,
    "title": "Продолжение: Биткоин снизился на 0,6% за сутки",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-30T08:31:29.633Z",
    "hooks": [
     "21Shares закроет ETF на Dogecoin, Ethereum и Solana к 28 января",
@@ -4043,7 +4043,7 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2026-12-31T20:16:36.522Z",
+ "lastAlertCheck": "2026-12-31T20:31:38.671Z",
  "lastPlanDate": "2026-12-31",
  "newsUsed": [
   {
