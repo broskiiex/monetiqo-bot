@@ -2063,7 +2063,7 @@
    ],
    "replyTo": null,
    "title": "Рынок за ночь",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-30T06:01:38.427Z",
    "cardSpec": {
     "type": "board",
@@ -4033,7 +4033,7 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2026-12-31T17:46:42.058Z",
+ "lastAlertCheck": "2026-12-31T18:01:43.408Z",
  "lastPlanDate": "2026-12-31",
  "newsUsed": [
   {
