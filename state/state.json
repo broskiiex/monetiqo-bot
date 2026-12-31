@@ -91,7 +91,8 @@
   "2026-12-30:heatmap": "done",
   "2026-12-31:market": "done",
   "2026-12-31:news": "done",
-  "2026-12-31:flex1": "done"
+  "2026-12-31:flex1": "done",
+  "2026-12-31:news2": "done"
  },
  "attempts": {
   "2026-12-17:news": 1,
@@ -4080,25 +4081,9 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 1
  },
- "lastAlertCheck": "2026-12-31T13:16:46.560Z",
+ "lastAlertCheck": "2026-12-31T13:31:29.151Z",
  "lastPlanDate": "2026-12-31",
  "newsUsed": [
-  {
-   "key": "bitcoin+etf+zcash",
-   "tokens": [
-    "facts",
-    "bitcoin",
-    "outflows",
-    "sberbank",
-    "launched",
-    "trading",
-    "gopax",
-    "partly",
-    "resumed",
-    "transfers"
-   ],
-   "at": "2026-12-29T13:31:27.603Z"
-  },
   {
    "key": "bitcoin+blackrock+dogecoin+etf+ethereum+fed+hack+liquidations+quant-network+ripple+solana+starknet+tether",
    "tokens": [
@@ -4133,14 +4118,28 @@
     "show"
    ],
    "at": "2026-12-31T08:31:44.085Z"
+  },
+  {
+   "key": "bitcoin+hack+quant-network+regulation",
+   "tokens": [
+    "quantum",
+    "bitcoin",
+    "hacks",
+    "long",
+    "miller",
+    "value",
+    "partners",
+    "bill"
+   ],
+   "at": "2026-12-31T13:31:29.151Z"
   }
  ],
  "lastEndings": [
-  "more",
   "plain",
   "punch",
   "more",
-  "plain"
+  "plain",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -4152,7 +4151,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 233,
+ "nextId": 234,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7239,6 +7238,54 @@
    "gist": "Компания 21Shares закрывает три фонда на базе Ethereum, Solana и Dogecoin, сообщает ForkLog. Сделки по этим инструментам остановят 28 января, а расчеты с держателями паев завершат 4 февраля. Курс биткоина достиг 48 543 $, показав рост на 0,7% за 24 часа.",
    "sequels": 1,
    "lastSequelAt": "2026-12-31T08:31:44.085Z"
+  },
+  "101": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "Ожидания вокруг криптографии поддержали котировки биткоина",
+   "hookType": "cause",
+   "ending": "vote",
+   "at": "2026-12-31T13:31:29.151Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 50846,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+hack+quant-network+regulation",
+    "tokens": [
+     "quantum",
+     "bitcoin",
+     "hacks",
+     "long",
+     "miller",
+     "value",
+     "partners",
+     "bill",
+     "solace",
+     "year",
+     "rally",
+     "bursts",
+     "through",
+     "cryptography",
+     "hopes",
+     "stages",
+     "consensus",
+     "tops",
+     "security",
+     "compromise",
+     "fuels"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "hack",
+     "regulation"
+    ]
+   },
+   "gist": "Биткоин укрепился на фоне ожиданий вокруг криптографической устойчивости сети, сообщают CNBC, WSJ и MarketWatch. Билл Миллер IV из Miller Value Partners заявил CNBC, что квантовый взлом сети остается делом далекого будущего. За 24 часа цена актива выросла на 4,7% до 50 846 $. 👍 — жду продолжения роста, 👎 — жду коррекции."
   }
  },
  "polls": {
@@ -8334,6 +8381,11 @@
    "rubric": "plain",
    "at": "2026-12-31T11:01:45.928Z",
    "title": "Почему биткоин называют цифровым золотом"
+  },
+  {
+   "rubric": "news",
+   "at": "2026-12-31T13:31:29.151Z",
+   "title": "Quantum Bitcoin hacks are a long way off, says Miller Value Partners' Bill Miller IV"
   }
  ],
  "plan": {
@@ -8596,7 +8648,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 1,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 1,
