@@ -89,7 +89,8 @@
   "2026-12-30:news2": "done",
   "2026-12-30:flex2": "done",
   "2026-12-30:heatmap": "done",
-  "2026-12-31:market": "done"
+  "2026-12-31:market": "done",
+  "2026-12-31:news": "done"
  },
  "attempts": {
   "2026-12-17:news": 1,
@@ -104,160 +105,6 @@
   "2026-12-27:heatmap": 1
  },
  "drafts": {
-  "203": {
-   "id": "203",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "77"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 49743
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+blackrock+etf+ethereum+fed",
-    "tokens": [
-     "facts",
-     "bitcoin",
-     "etfs",
-     "drew",
-     "weekly",
-     "outflows",
-     "902m",
-     "morgan",
-     "stanley",
-     "added",
-     "ends",
-     "week",
-     "meet",
-     "313m",
-     "short",
-     "squeeze",
-     "blackrock",
-     "million",
-     "other",
-     "биткоин",
-     "потеряли",
-     "тогда",
-     "фонды",
-     "ethereum",
-     "вернулись",
-     "притоку",
-     "капитала",
-     "grayscale",
-     "trust",
-     "gbtc",
-     "options",
-     "chain",
-     "yahoo",
-     "finance",
-     "executive",
-     "predicted",
-     "early",
-     "2027",
-     "saying",
-     "завершили",
-     "неделю",
-     "плюсе",
-     "lost",
-     "last",
-     "falling",
-     "damage",
-     "exits",
-     "ibit",
-     "takes",
-     "overnight",
-     "volume",
-     "liquidity",
-     "concentrates",
-     "hours",
-     "institutional",
-     "commands",
-     "trading",
-     "december",
-     "2026",
-     "hashdex"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "blackrock",
-     "ethereum",
-     "ripple",
-     "fed"
-    ]
-   },
-   "sources": [
-    {
-     "name": "Incrypted",
-     "url": "https://incrypted.com/bytkoyn-y-ethereum-etf-zavershyly-nedelyu-v-plyuse/",
-     "tier": 2
-    },
-    {
-     "name": "Memeburn",
-     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE94TzJOdkVOcFQxeVVaTGNOYzI0M3E3ZUFYR2RWTGp1YXcyZFhJNHV5V3VZRXVqc3BkLURpMV9PNVE2ck4tNGJjYUpWMjhNaVRuX2Y2TFUxNXE4QWxKeXJlOGxFd2NROWZ1Nk4wdzhB?oc=5",
-     "tier": 3
-    },
-    {
-     "name": "BigGo Finance",
-     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1KRFdCR1JGek5BVFZ3a3oxTFBOa0JNd1NndV93Q2xyOVlZTzd0LVluNlNyUzZubWZROWwwamRSTmN0NEtRNHRBdmhkdnRKemVLcmZ0ZUdmazFkUm5qWmtGZHlUUDJsV2tYZ1hKRjc4UzZzUmxjTVE?oc=5",
-     "tier": 3
-    }
-   ],
-   "newsAt": 1798356734000,
-   "pct": [
-    [
-     10,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 77,
-   "title": "Продолжение: Оттоки из ETF давят на биткоин",
-   "status": "expired",
-   "createdAt": "2026-12-27T08:31:18.514Z",
-   "hooks": [
-    "Биткоин-ETF привлекли 7,44 млн долларов за прошедшую неделю",
-    "Приток капитала в ETF сменил прошлый недельный отток",
-    "Incrypted сообщил о возврате притоков в биржевые фонды"
-   ],
-   "hookTypes": [
-    "fact",
-    "cause",
-    "who"
-   ],
-   "hookIdx": 0,
-   "body": "Тенденция к выводу капитала из американских биржевых фондов сменилась возвратом средств. После периода, когда инвесторы забрали свыше 902 млн долларов, спотовые биткоин-ETF вернулись к положительным значениям, сообщает Incrypted.\n\nЗа прошедшую неделю биткоин-фонды получили 7,44 млн долларов. Приток в Ethereum-ETF составил 16,8 млн долларов, из которых 42,58 млн долларов пришлись на Grayscale Ethereum Mini Trust.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— SOL Strategies продала треть резервов Solana для долгов\n— Инвесторы подняли цену биткоина до 49 647 $\n— +1,2% за 4 часа: биткоин преодолел 50 000 $\n— Биткоин снизился на 0,6% за сутки\n— -0,4% за последний час: биткоин опустился до 49 240 $\n\nДлина body: 2–3 коротких абзаца, не больше 400 символов.\n\nЗаголовки — по одному на каждый подход:\n1) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"20 декабря в 15:31\",\n    \"заголовок\": \"Оттоки из ETF давят на биткоин\",\n    \"что мы тогда писали\": \"Американские фонды на базе биткоина зафиксировали крупный недельный отток, причем основные потери пришлись на фонд от BlackRock, по данным издания Incrypted. Биткоин снизился на 0,1% за сутки. Если тема интересна, поставьте 🔥 — разберём подробнее структуру движения капитала.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Биткоин- и Ethereum-ETF завершили неделю «в плюсе» (Incrypted, профильное издание) — Спотовые биткоин-ETF в США привлекли $7,44 млн после предыдущего оттока более чем на $902 млн. Ethereum-фонды получили $16,8 млн, а крупнейший приток среди отдельных продуктов зафиксировал Grayscale Ethereum Mini Trust — $42,58 млн. Среди альткоин-ETF лидерами стали ZEC-фонды с $\n- Bitcoin ETFs Lost $902 Million Last Week. Falling Prices Did Far More Damage Than the Exits (Memeburn, пересказ)\n- BlackRock's IBIT Takes 87.8% of Overnight Volume as Bitcoin ETF Liquidity Concentrates After Hours (BigGo Finance, пересказ)\n- INSTITUTIONAL | BlackRock Commands ~90% of Overnight Bitcoin ETF Trading in December 2026 (BitKE, пересказ)\n- HASHDEX BITCOIN ETF INTRADAY VA (^DEFI-IV) Seasonal returns chart (Yahoo Finance UK, пересказ)",
-   "allowed": [
-    20,
-    15,
-    31,
-    0.1,
-    7440000,
-    902000000,
-    16800000,
-    42580000,
-    902,
-    87.8,
-    90,
-    2026
-   ],
-   "mode": "strict",
-   "ending": "plain",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 260
-  },
   "204": {
    "id": "204",
    "rubric": "week",
@@ -4063,6 +3910,158 @@
     "fixed": []
    },
    "ownerMessageId": 292
+  },
+  "231": {
+   "id": "231",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "100"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 51109
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+dash+fed+just+liquidations+quant-network+zcash",
+    "tokens": [
+     "benjamin",
+     "cowen",
+     "buying",
+     "bitcoin",
+     "again",
+     "eyes",
+     "ethereum",
+     "next",
+     "dogecoin",
+     "edge",
+     "lower",
+     "ahead",
+     "meeting",
+     "minutes",
+     "here",
+     "analyst",
+     "remains",
+     "incredibly",
+     "bullish",
+     "2027",
+     "december",
+     "rises",
+     "21shares",
+     "решила",
+     "закрыть",
+     "solana",
+     "bear",
+     "markets",
+     "keep",
+     "getting",
+     "deeper",
+     "jumps",
+     "above",
+     "dash",
+     "steal",
+     "show",
+     "surges",
+     "reclaims",
+     "zcash",
+     "gains",
+     "just",
+     "recovered",
+     "signs",
+     "consensus",
+     "security"
+    ],
+    "entities": [
+     "bitcoin",
+     "ethereum",
+     "ripple",
+     "dogecoin",
+     "fed",
+     "solana",
+     "etf",
+     "liquidations",
+     "zcash",
+     "dash",
+     "just",
+     "quant-network"
+    ]
+   },
+   "sources": [
+    {
+     "name": "Bloomberg.com",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ3JVbXpEc1RiNEdRTEFNbngwMEJoaVlpb01qVDI2NGpvLW9lM1hac3dldEZZZ204SDBYajROYVFXSm8tQnVqamdUbGhaN2hMYzEtWjJvNUtaRWVhQmJxMHNTVTIwME1WLVhNaGs2NmkwbDFibE9YbGR5cEdkTktULUU5aTBHWDlXZklJX3JOc25HZ3ZZRHF3VGJDSk04RGtfNExHU2hDMTFtbWxHMGplRERB?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "CoinDesk",
+     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjczMkxDZnNkVUlfdGVsMF8zUFpqb3hyMGN6UFJHTjA4X0ZVMW91QXhhSl9sZnB4LXh4NFRCRFdGOHY4YVluZzV2RkRWMlQxNllQVVFuRk1Rd2lRYW15dHl4cjdqeEVEV052bEs0RVQtcFhqaHhudHpNdmpvYUtWWi1VUjJzUXBRZnhYc1gxQWV2VnRjTWFsdl9PeGxEcDB3TDV3R3JyLWI?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Cointelegraph",
+     "url": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798702156000,
+   "pct": [
+    [
+     70,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 100,
+   "title": "Продолжение: +0,7% за 24 часа: курс биткоина вырос до 48 543 $",
+   "status": "pending",
+   "createdAt": "2026-12-31T08:31:44.085Z",
+   "hooks": [
+    "Консенсус по безопасности ускорил подъем рынка после 48 543 $",
+    "Bloomberg зафиксировал восстановление крипторынка",
+    "Рынок продолжил подъем после закрытия продуктов 21Shares"
+   ],
+   "hookTypes": [
+    "cause",
+    "who",
+    "context"
+   ],
+   "hookIdx": 0,
+   "body": "Вслед за решением 21Shares закрыть три фонда и ростом актива до 48 543 $ позитивная динамика продолжилась. По данным Bloomberg, драйвером движения стали признаки согласия по новым мерам безопасности.\n\nЕсли тема интересна, поставьте 🔥 — разберём эти меры подробнее.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биржа Paribu потеряла 13 млн долларов из-за взлома\n— Сложность сети BTC упала за год вопреки недельному росту цены на 7,0%\n— Биткоин прибавил 7,5% за 7 дней при суточном росте на 1,2%\n— Биткоин держится около 48 201 $ после снижения на 0,7% за 24 часа\n— +0,7% за 24 часа: курс биткоина вырос до 48 543 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n2) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Закончи одной фразой: если тема интересна, поставьте 🔥 — разберём подробнее (скажи, что именно). Без восклицаний.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"30 декабря в 15:31\",\n    \"заголовок\": \"+0,7% за 24 часа: курс биткоина вырос до 48 543 $\",\n    \"что мы тогда писали\": \"Компания 21Shares закрывает три фонда на базе Ethereum, Solana и Dogecoin, сообщает ForkLog. Сделки по этим инструментам остановят 28 января, а расчеты с держателями паев завершат 4 февраля. Курс биткоина достиг 48 543 $, показав рост на 0,7% за 24 часа.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin jumps above $51,000, and ZEC and DASH steal the show (CoinDesk, профильное издание)\n- Bitcoin jumps above $51,000, and ZEC and DASH steal the show (CoinDesk, профильное издание)\n- Crypto market surges as Bitcoin price reclaims $51K, Zcash jumps 19% and Dash gains 25% (Crypto News, пересказ)\n- Bitcoin Just Recovered Above $50,000. Here’s Why (BeInCrypto, пересказ)\n- Bitcoin Reclaims $50,000 on Signs of Consensus on New Security (Bloomberg.com, первоисточник или информагентство)",
+   "allowed": [
+    30,
+    15,
+    31,
+    0.7,
+    24,
+    48543,
+    21,
+    28,
+    4,
+    48543,
+    0.7,
+    24,
+    51,
+    51,
+    51,
+    19,
+    25,
+    50,
+    50
+   ],
+   "mode": "strict",
+   "ending": "more",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 293
   }
  },
  "queue": [],
@@ -4160,22 +4159,9 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 1
  },
- "lastAlertCheck": "2026-12-31T08:16:45.274Z",
+ "lastAlertCheck": "2026-12-31T08:31:44.085Z",
  "lastPlanDate": "2026-12-31",
  "newsUsed": [
-  {
-   "key": "bitcoin+etf+fed+ripple+trump+zcash",
-   "tokens": [
-    "markets",
-    "today",
-    "bitcoin",
-    "etfs",
-    "head",
-    "year",
-    "outflows"
-   ],
-   "at": "2026-12-29T08:31:20.044Z"
-  },
   {
    "key": "bitcoin+etf+zcash",
    "tokens": [
@@ -4214,14 +4200,26 @@
     "next"
    ],
    "at": "2026-12-30T13:31:30.721Z"
+  },
+  {
+   "key": "bitcoin+dash+fed+just+liquidations+quant-network+zcash",
+   "tokens": [
+    "bitcoin",
+    "jumps",
+    "above",
+    "dash",
+    "steal",
+    "show"
+   ],
+   "at": "2026-12-31T08:31:44.085Z"
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "more",
   "plain",
-  "punch"
+  "punch",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4233,7 +4231,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 231,
+ "nextId": 232,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7317,7 +7315,9 @@
      "liquidations"
     ]
    },
-   "gist": "Компания 21Shares закрывает три фонда на базе Ethereum, Solana и Dogecoin, сообщает ForkLog. Сделки по этим инструментам остановят 28 января, а расчеты с держателями паев завершат 4 февраля. Курс биткоина достиг 48 543 $, показав рост на 0,7% за 24 часа."
+   "gist": "Компания 21Shares закрывает три фонда на базе Ethereum, Solana и Dogecoin, сообщает ForkLog. Сделки по этим инструментам остановят 28 января, а расчеты с держателями паев завершат 4 февраля. Курс биткоина достиг 48 543 $, показав рост на 0,7% за 24 часа.",
+   "sequels": 1,
+   "lastSequelAt": "2026-12-31T08:31:44.085Z"
   }
  },
  "polls": {
@@ -8403,6 +8403,11 @@
    "rubric": "market",
    "at": "2026-12-31T06:01:38.533Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2026-12-31T08:31:44.085Z",
+   "title": "Продолжение: +0,7% за 24 часа: курс биткоина вырос до 48 543 $"
   }
  ],
  "plan": {
