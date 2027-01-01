@@ -2319,7 +2319,7 @@
    ],
    "replyTo": null,
    "title": "Молния: Биткоин (BTC) +5,0% за 4 часа",
-   "status": "pending",
+   "status": "expired",
    "createdAt": "2026-12-31T00:31:33.119Z",
    "quotes": [
     {
@@ -3843,7 +3843,7 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2027-01-01T12:16:34.639Z",
+ "lastAlertCheck": "2027-01-01T12:31:49.933Z",
  "lastPlanDate": "2027-01-01",
  "newsUsed": [
   {
