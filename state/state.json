@@ -91,7 +91,8 @@
   "2026-12-31:heatmap": "done",
   "2027-01-01:market": "done",
   "2027-01-01:news": "done",
-  "2027-01-01:flex1": "done"
+  "2027-01-01:flex1": "done",
+  "2027-01-01:news2": "done"
  },
  "attempts": {
   "2026-12-18:flex2": 1,
@@ -3843,23 +3844,9 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2027-01-01T13:17:01.153Z",
+ "lastAlertCheck": "2027-01-01T13:31:44.854Z",
  "lastPlanDate": "2027-01-01",
  "newsUsed": [
-  {
-   "key": "bitcoin+dogecoin+etf+ethereum+fed+liquidations+ripple+solana",
-   "tokens": [
-    "benjamin",
-    "cowen",
-    "buying",
-    "bitcoin",
-    "again",
-    "eyes",
-    "ethereum",
-    "next"
-   ],
-   "at": "2026-12-30T13:31:30.721Z"
-  },
   {
    "key": "bitcoin+dash+fed+just+liquidations+quant-network+zcash",
    "tokens": [
@@ -3897,14 +3884,27 @@
     "2027"
    ],
    "at": "2027-01-01T08:31:46.007Z"
+  },
+  {
+   "key": "hack",
+   "tokens": [
+    "relay",
+    "halts",
+    "services",
+    "2027",
+    "kicks",
+    "suspected",
+    "exploit"
+   ],
+   "at": "2027-01-01T13:31:44.854Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "plain",
   "punch",
   "plain",
-  "share"
+  "share",
+  "punch"
  ],
  "settings": {
   "paused": false,
@@ -3916,7 +3916,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 240,
+ "nextId": 241,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7078,6 +7078,34 @@
    "gist": "Биткоин потерял 3,8% за 4 часа и торгуется по 49 066 $, пробив уровень 50 000 $. Суточный минимум составил 48 243 $, максимум — 51 365 $. За 24 часа монета прибавляет 0,9%. 📐 По графику: RSI(14) на дневном равен 48, это нейтральная зона индикатора перекупленности. Если поддержка 48 198 $ удержится — возможен отскок к 51 388 $, если будет пробита — к 45 000 ",
    "sequels": 1,
    "lastSequelAt": "2027-01-01T08:31:46.007Z"
+  },
+  "103": {
+   "rubric": "news",
+   "kind": "text",
+   "title": "1 издание сообщило об эксплойте: Relay приостановил работу",
+   "hookType": "number",
+   "ending": "punch",
+   "at": "2027-01-01T13:31:44.854Z",
+   "hour": 15,
+   "reactions": 0,
+   "votes": 0,
+   "memory": {
+    "kind": "news",
+    "key": "hack",
+    "tokens": [
+     "relay",
+     "halts",
+     "services",
+     "2027",
+     "kicks",
+     "suspected",
+     "exploit"
+    ],
+    "entities": [
+     "hack"
+    ]
+   },
+   "gist": "Протокол Relay приостановил предоставление услуг из-за подозрения на эксплойт. Об инциденте пока сообщает только Cointelegraph. Команда проекта заявила, что средства пользователей находятся в безопасности. Специалисты определили источник инцидента и работают над исправлением."
   }
  },
  "polls": {
@@ -8208,6 +8236,11 @@
    "rubric": "scam",
    "at": "2027-01-01T11:01:37.034Z",
    "title": "Подарки и «редкие» NFT в Telegram, которые оказываются подделкой"
+  },
+  {
+   "rubric": "news",
+   "at": "2027-01-01T13:31:44.854Z",
+   "title": "Relay halts services as 2027 kicks off with suspected $11M exploit"
   }
  ],
  "plan": {
@@ -8483,7 +8516,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 1,
+  "news": 0,
   "heatmap": 0,
   "board": 1,
   "alert": 2,
