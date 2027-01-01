@@ -92,7 +92,8 @@
   "2027-01-01:market": "done",
   "2027-01-01:news": "done",
   "2027-01-01:flex1": "done",
-  "2027-01-01:news2": "done"
+  "2027-01-01:news2": "done",
+  "2027-01-01:flex2": "done"
  },
  "attempts": {
   "2026-12-18:flex2": 1,
@@ -3746,6 +3747,97 @@
     "fixed": []
    },
    "ownerMessageId": 302
+  },
+  "241": {
+   "id": "241",
+   "rubric": "why",
+   "kind": "post",
+   "job": {
+    "rubric": "why"
+   },
+   "track": {
+    "coinId": "the-open-network",
+    "symbol": "GRAM",
+    "price": 0.699732
+   },
+   "memory": {
+    "kind": "coin",
+    "key": "the-open-network",
+    "tokens": [
+     "почему",
+     "toncoin",
+     "вырос"
+    ],
+    "entities": [
+     "the-open-network"
+    ]
+   },
+   "sources": null,
+   "newsAt": null,
+   "pct": [
+    [
+     340,
+     [
+      "24ч"
+     ]
+    ],
+    [
+     510,
+     [
+      "7д"
+     ]
+    ],
+    [
+     110,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": null,
+   "title": "Почему Toncoin вырос",
+   "status": "pending",
+   "createdAt": "2027-01-01T16:01:41.103Z",
+   "quotes": [
+    {
+     "symbol": "GRAM",
+     "priceText": "0,700 $",
+     "changeText": "+3,4% за сутки",
+     "up": true
+    }
+   ],
+   "hooks": [
+    "Toncoin прибавил 3,4% за сутки вопреки снижению биткоина",
+    "Локальный спрос поднял курс Toncoin до 0,700 $ за 24 часа",
+    "Toncoin опередил рынок на фоне падения биткоина на 1,1% за сутки"
+   ],
+   "hookTypes": [
+    "who",
+    "cause",
+    "context"
+   ],
+   "hookIdx": 0,
+   "body": "Toncoin, нативный токен блокчейна первого уровня, подорожал на 3,4% за 24 часа до 0,700 $.\n\nПрямых новостных поводов для движения нет. На фоне общего спада подобные отскоки часто вызваны локальной активностью покупателей.\n\n👍 — жду продолжения роста, 👎 — жду возврата к падению",
+   "original": "Рубрика «Почему это случилось». Монета из ДАННЫХ двинулась сильнее остальных крупных монет за сутки. Одной фразой — что это за проект. Причину бери ТОЛЬКО из блока НОВОСТИ ПРО МОНЕТУ. Если его нет или причина там не видна — честно скажи, что явного повода не видно, и объясни, почему такие рывки вообще бывают, без выдумок.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин держится около 48 201 $ после снижения на 0,7% за 24 часа\n— +0,7% за 24 часа: курс биткоина вырос до 48 543 $\n— Ожидания вокруг криптографии поддержали котировки биткоина\n— −3,8% за 4 часа: курс биткоина ушёл ниже 50 000 $\n— 1 издание сообщило об эксплойте: Relay приостановил работу\nНи один заголовок не начинай с цифры.\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n\nКонцовка: Закончи голосованием реакциями по теме поста: два спокойных варианта с разными эмодзи — про ожидание, не про действия «покупаю/продаю». Например «👍 — жду продолжения снижения, 👎 — жду восстановления». Варианты придумай под этот пост.\n\nДАННЫЕ:\n{\n  \"монета\": \"Toncoin (GRAM)\",\n  \"место по капитализации\": \"№40\",\n  \"цена сейчас\": \"0,700 $\",\n  \"за 24 часа\": \"+3,4%\",\n  \"за 7 дней\": \"−5,1%\",\n  \"биткоин за 24 часа\": \"−1,1%\"\n}\n\nДРУГИЕ НОВОСТИ ДНЯ (только для общего контекста):\n- 10 outrageous forecasts for 2027 (CoinDesk)\n- 10 outrageous forecasts for 2027 (CoinDesk)\n- Bitcoin Forecast 2027: BTC Will Make a Comeback This Year If History Repeats (FXEmpire)\n- ‘I Buy Bitcoin on Every Floor,’ Says Michael Saylor. Strategy Stock Plunged 58% in 2026 as Bitcoin’s Slide Weighed on MSTR (The Globe and Mail)\n- Crypto 2027: $85K-$100K Bitcoin, $600B Stablecoins (shattered.io)\n- Crypto experts see a 2027 comeback hinging on Fed policy and security upgrades (PrimeXBT)\n- Prediction market mania: Where do they go from here? (The Block)\n- United States dollar - Cardano (USD - ADA) price chart (Business Insider)",
+   "allowed": [
+    40,
+    0.7,
+    3.4,
+    5.1,
+    1.1
+   ],
+   "mode": "strict",
+   "ending": "vote",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [
+     "GRAM: суточное изменение 3.4% против 1.8% по графику"
+    ],
+    "fixed": []
+   },
+   "photoFileId": "AgACAgIAAxkDAAIBMGs3zenwXRsGF3zdqkYoov_TXAa-AAKTJmsbLJHBSWM5cZVBpWgsAQADAgADdwADPQQ",
+   "ownerMessageId": 304
   }
  },
  "queue": [],
@@ -3827,7 +3919,12 @@
    }
   ]
  },
- "recentMovers": [],
+ "recentMovers": [
+  {
+   "id": "the-open-network",
+   "at": "2027-01-01T16:01:41.103Z"
+  }
+ ],
  "alerts": {
   "bitcoin": "2026-12-31T17:01:52.099Z",
   "ethereum": "2026-12-22T20:31:24.341Z"
@@ -3844,7 +3941,7 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2027-01-01T15:46:55.957Z",
+ "lastAlertCheck": "2027-01-01T16:01:41.103Z",
  "lastPlanDate": "2027-01-01",
  "newsUsed": [
   {
@@ -3900,11 +3997,11 @@
   }
  ],
  "lastEndings": [
-  "plain",
   "punch",
   "plain",
   "share",
-  "punch"
+  "punch",
+  "vote"
  ],
  "settings": {
   "paused": false,
@@ -3916,7 +4013,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 241,
+ "nextId": 242,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8241,6 +8338,11 @@
    "rubric": "news",
    "at": "2027-01-01T13:31:44.854Z",
    "title": "Relay halts services as 2027 kicks off with suspected $11M exploit"
+  },
+  {
+   "rubric": "why",
+   "at": "2027-01-01T16:01:41.103Z",
+   "title": "Почему Toncoin вырос"
   }
  ],
  "plan": {
@@ -8524,7 +8626,7 @@
   "number": 0,
   "ifbought": 1,
   "week": 0,
-  "why": 2
+  "why": 0
  },
  "lastOnchainAt": "2026-12-31T16:02:50.464Z",
  "lastTaAt": "2027-01-01T06:01:37.603Z"
