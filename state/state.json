@@ -89,7 +89,8 @@
   "2026-12-31:news2": "done",
   "2026-12-31:flex2": "done",
   "2026-12-31:heatmap": "done",
-  "2027-01-01:market": "done"
+  "2027-01-01:market": "done",
+  "2027-01-01:news": "done"
  },
  "attempts": {
   "2026-12-18:flex2": 1,
@@ -104,162 +105,6 @@
   "2026-12-31:flex2": 1
  },
  "drafts": {
-  "212": {
-   "id": "212",
-   "rubric": "sequel",
-   "kind": "text",
-   "job": {
-    "rubric": "sequel",
-    "postMid": "94"
-   },
-   "track": {
-    "coinId": "bitcoin",
-    "symbol": "BTC",
-    "price": 47949
-   },
-   "memory": {
-    "kind": "news",
-    "key": "bitcoin+blackrock+etf+ethereum+just+zcash",
-    "tokens": [
-     "bitcoin",
-     "inflows",
-     "return",
-     "record",
-     "short",
-     "interest",
-     "hanging",
-     "blackrock",
-     "ibit",
-     "facts",
-     "china",
-     "proposes",
-     "mining",
-     "curb",
-     "expansion",
-     "etfs",
-     "draw",
-     "strategy",
-     "adds",
-     "2026",
-     "outflows",
-     "losing",
-     "year",
-     "четырехлетний",
-     "цикл",
-     "биткоина",
-     "оказался",
-     "угрозой",
-     "измениться",
-     "2027",
-     "took",
-     "overnight",
-     "dollar",
-     "volume",
-     "through",
-     "ended",
-     "christmas",
-     "week",
-     "surprise",
-     "rebound",
-     "faces",
-     "pressure",
-     "hits",
-     "rises",
-     "weeks",
-     "ends",
-     "800s",
-     "heavy",
-     "resistance",
-     "just",
-     "pause",
-     "zcash",
-     "beats",
-     "ethereum",
-     "funds",
-     "reach",
-     "make",
-     "million",
-     "satoshis",
-     "worth"
-    ],
-    "entities": [
-     "bitcoin",
-     "etf",
-     "blackrock",
-     "fed",
-     "ethereum",
-     "coinbase",
-     "just",
-     "zcash"
-    ]
-   },
-   "sources": [
-    {
-     "name": "The Block",
-     "url": "https://www.theblock.co/news/markets/2026-12-27-bitcoin-etfs-see-282-million-christmas-eve-rebound-while-zcashs-fund-takes-the-crown-457874",
-     "tier": 2
-    },
-    {
-     "name": "Coinpaper",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVmR6d1lCb0JRc29MMGFycndHQ0ZZWnNjaXlEdWMtd2MyTFpsaWRQeEcyOHJtRDVmWXhEQXBqckU0WFBBQ2pUQ281eGVWVllxcVlUNURUZGdqQmZ5WklvR201dWJBcUpuVjdYSUpTcGZxdHhxNGsxMzNqcWZqbExMZ29uUDVnbnkwNUFTOEhnd0Q2SFNxSTZaRHp3SUk0RU1RQURBaGJrWmM?oc=5",
-     "tier": 3
-    },
-    {
-     "name": "TradingView",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPanRWR3lOR1NRMTgycEFmak5vYjdLQm0xUVhucW1ZR3pXcUFLcWxKaHpqZWJjaWUtaDlOM000TEw2dmUzdjhyZGZmQTUwdlFoR2duV3ZnU1JRb0lJcm1ua1NHbHNob1ktNFNxQ085dWVoVFlhRVpUTzh3RVVXSi1zRzVfblE3cGxsVnNHcXoyTWE0LVBLSXNDVS0yOEdrdWVpb19JaTR6OW9INXBaNC1vWVE4ZTFWVUhUNEVleFBHWm9EZ1BLUWFnUXQySzNKbUt5?oc=5",
-     "tier": 3
-    }
-   ],
-   "newsAt": 1798435498000,
-   "pct": [
-    [
-     60,
-     [
-      "24ч"
-     ]
-    ]
-   ],
-   "replyTo": 94,
-   "title": "Продолжение: Биткоин снизился на 0,6% за сутки",
-   "status": "expired",
-   "createdAt": "2026-12-28T08:31:27.864Z",
-   "hooks": [
-    "Биткоин завершил год около 49 800 $ после снижения до 49 309 $",
-    "Биткоин поднялся к 49 800 $ на фоне паузы притоков в ETF",
-    "Рост коротких позиций по ETF BlackRock сдерживает биткоин у 50 000 $"
-   ],
-   "hookTypes": [
-    "context",
-    "fact",
-    "cause"
-   ],
-   "hookIdx": 0,
-   "body": "После недавней просадки до 49 309 $ биткоин завершил год в районе 49 800 $, сообщает BigGo Finance. Притоки в спотовые биржевые фонды приостановились около отметки 50 000 $.\n\nПо информации TradingView, объем коротких позиций по биткоин-ETF компании BlackRock вырос на 55% за две недели.",
-   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Инвесторы подняли цену биткоина до 49 647 $\n— +1,2% за 4 часа: биткоин преодолел 50 000 $\n— Биткоин снизился на 0,6% за сутки\n— -0,4% за последний час: биткоин опустился до 49 240 $\n— Биржа Paribu потеряла 13 млн долларов из-за взлома\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Факт в контексте: сравнение с неделей, рекордом или другим активом из ДАННЫХ.\n2) Агентский заголовок: актив, событие, цифра и период в одной фразе («Биткоин снизился до 42 600 $ за сутки»).\n3) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n\nКонцовка: Последний абзац — конкретная деталь из ДАННЫХ или НОВОСТЕЙ, которая ещё не прозвучала: цифра, имя, сравнение. Не вывод, не мораль, не обобщение. Без вопроса и без призыва.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"26 декабря в 15:31\",\n    \"заголовок\": \"Биткоин снизился на 0,6% за сутки\",\n    \"что мы тогда писали\": \"По данным Incrypted, четырехлетний цикл биткоина находится под угрозой из-за возможных убытков два года подряд. Биткоин снизился на 0,6% за сутки до 49 309 $. Если тема интересна, поставьте 🔥 — разберём подробнее влияние новых данных на цикл биткоина.\"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Bitcoin ETFs Ended Christmas Week With a Surprise Rebound, BTC Faces Pressure (Coinpaper, пересказ)\n- BlackRock's Bitcoin ETF Short Interest Hits Record, Rises 55% in Two Weeks (TradingView, пересказ)\n- Bitcoin Ends Year in the $49,800s, Heavy Resistance Just Shy of $50,000 — ETF Inflows Pause (BigGo Finance, пересказ)\n- Zcash ETF Beats Bitcoin and Ethereum Funds: Can ZEC Reach $1,000? (Cryptonews.net, пересказ)\n- What Would Bitcoin Have to Reach to Make 1 Million Satoshis Worth $10,000? (AOL.com, пересказ)",
-   "allowed": [
-    26,
-    15,
-    31,
-    0.6,
-    0.6,
-    49309,
-    55,
-    49.8,
-    50,
-    1,
-    1,
-    10
-   ],
-   "mode": "strict",
-   "ending": "punch",
-   "exempt": [],
-   "qa": {
-    "critical": [],
-    "warnings": [],
-    "fixed": []
-   },
-   "ownerMessageId": 270
-  },
   "213": {
    "id": "213",
    "rubric": "scam",
@@ -3762,6 +3607,143 @@
    },
    "photoFileId": "AgACAgIAAxkDAAIBLGs3QUngSdxE3ZhZwK4RVHsRiipXAAKoJGsby0e5SXUFY0cvGhTwAQADAgADdwADPQQ",
    "ownerMessageId": 300
+  },
+  "238": {
+   "id": "238",
+   "rubric": "sequel",
+   "kind": "text",
+   "job": {
+    "rubric": "sequel",
+    "postMid": "102"
+   },
+   "track": {
+    "coinId": "bitcoin",
+    "symbol": "BTC",
+    "price": 49367
+   },
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+ethereum+fed+quant-network",
+    "tokens": [
+     "bitcoin",
+     "understanding",
+     "cryptocurrency",
+     "digital",
+     "assets",
+     "2027",
+     "quantum",
+     "risks",
+     "ease",
+     "cryptoquant",
+     "ethereum",
+     "january",
+     "dates",
+     "watch",
+     "whale",
+     "opens",
+     "long",
+     "nearly",
+     "profit",
+     "trade",
+     "down",
+     "today"
+    ],
+    "entities": [
+     "bitcoin",
+     "quant-network",
+     "fed",
+     "ethereum"
+    ]
+   },
+   "sources": [
+    {
+     "name": "WSJ",
+     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeUtERE1yV3ZvWE42Q2tHeml6NWNfbVFxSjJOWXBQb1RkU21QVTdKcnMycE9UeThTMm9SVHBPeG9ULVNDVkNuVWVWbThoMDV1Nk53S2V5cGk3OG9NbjZvNGR0eEE1WmMyeGZ2amxwTnAzTUR2MWJmbEtvU3dGY04yVjhwUDhFQlFDeGdhWHNrcktBRkdBY3dVbXNJVkZOLTJYM0xSRW16bw?oc=5",
+     "tier": 1
+    },
+    {
+     "name": "The Block",
+     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQMzNiUUlQLXg2YkhFTEJ5U2FQV3VHOE1HWTBSNi14Mkc3NWxzbmJUQno5b2R5dWtXTjF0anc1cGNmUGZGeDZjTUtDX0wyZ1p3VmZ4RzNuZmVKWFBxblVPMzhoaXhveUFWeEs2SWozNFFVaU4yeGRXaGl6UnVUdFRkX0NlU3pJQnM1X0phSmxoSVR3Nm1URk54bW8yX1RGLWFZdVlFUlFZandPeG45cGxBRGp1YUVMVmVyeUtOejFVeWtpUDRESjBQMEduTWNNM0xPWVR6d21qYjVHbnN2amt6NTkzaFpQdw?oc=5",
+     "tier": 2
+    },
+    {
+     "name": "Decrypt",
+     "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026",
+     "tier": 2
+    }
+   ],
+   "newsAt": 1798790591000,
+   "pct": [
+    [
+     380,
+     [
+      "4ч"
+     ]
+    ],
+    [
+     90,
+     [
+      "24ч"
+     ]
+    ]
+   ],
+   "replyTo": 102,
+   "title": "Продолжение: −3,8% за 4 часа: курс биткоина ушёл ниже 50 000 $",
+   "status": "pending",
+   "createdAt": "2027-01-01T08:31:46.007Z",
+   "hooks": [
+    "49 066 $ за монету: на рынке появились новые долгосрочные ориентиры",
+    "Смягчение политики ФРС поддержит биткоин в долгосрочной перспективе",
+    "CryptoQuant связала движение биткоина с действиями ФРС"
+   ],
+   "hookTypes": [
+    "number",
+    "cause",
+    "who"
+   ],
+   "hookIdx": 0,
+   "body": "После ухода биткоина ниже 50 000 $ появились новые долгосрочные оценки рынка.\n\nПо данным Crypto News со ссылкой на CryptoQuant, котировки могут укрепиться в случае смягчения политики ФРС и снижения квантовых рисков.",
+   "original": "Рубрика «Продолжение истории». Пост выходит ответом на наш же старый пост в канале, подписчики увидят их рядом. В ДАННЫХ — что мы писали тогда, в НОВОСТЯХ — что случилось после. Начни так, чтобы сразу было ясно: у той истории есть продолжение (своими словами, без шаблона «Продолжение истории:»). Суть старого поста — максимум одной фразой, дальше только новое: что изменилось, какие цифры, кто что сделал, чем это отличается от того, что было. Если старая и новая версия расходятся — так и скажи. Без «мы же говорили» и без прогнозов.\n\nПоследние заголовки канала (не повторяй их начало, построение и глаголы):\n— Биткоин прибавил 7,5% за 7 дней при суточном росте на 1,2%\n— Биткоин держится около 48 201 $ после снижения на 0,7% за 24 часа\n— +0,7% за 24 часа: курс биткоина вырос до 48 543 $\n— Ожидания вокруг криптографии поддержали котировки биткоина\n— −3,8% за 4 часа: курс биткоина ушёл ниже 50 000 $\n\nДлина body: 1–2 коротких абзаца, не больше 280 символов. Только суть и одна-две цифры.\n\nЗаголовки — по одному на каждый подход:\n1) Цифра в начале: главная цифра из ДАННЫХ и период («−4,9% за сутки: …»).\n2) Причина и следствие, только если причина есть в НОВОСТЯХ («Оттоки из ETF давят на биткоин»).\n3) Кто действует: регулятор, компания, фонд и что сделал («BlackRock подала заявку на новый биржевой фонд»).\n\nКонцовка: Без специальной концовки: пост заканчивается последним фактом. Не добавляй итоговую фразу, вывод или пожелание.\n\nДАННЫЕ:\n{\n  \"наш прошлый пост\": {\n    \"когда\": \"31 декабря в 19:01\",\n    \"заголовок\": \"−3,8% за 4 часа: курс биткоина ушёл ниже 50 000 $\",\n    \"что мы тогда писали\": \"Биткоин потерял 3,8% за 4 часа и торгуется по 49 066 $, пробив уровень 50 000 $. Суточный минимум составил 48 243 $, максимум — 51 365 $. За 24 часа монета прибавляет 0,9%. 📐 По графику: RSI(14) на дневном равен 48, это нейтральная зона индикатора перекупленности. Если поддержка 48 198 $ удержится — возможен отскок к 51 388 $, если будет пробита — к 45 000 \"\n  },\n  \"что нужно сделать\": \"рассказать, что нового случилось в этой истории после нашего поста (новости — в блоке НОВОСТИ)\"\n}\n\nНОВОСТИ (заголовок, источник, анонс):\n- Understanding Cryptocurrency, Bitcoin & Digital Assets — Apr 20, 2027 (Community Impact, пересказ)\n- Bitcoin could hit $99K in 2027 if Fed and quantum risks ease: CryptoQuant (Crypto News, пересказ)\n- Bitcoin could hit $99K in 2027 if Fed and quantum risks ease: CryptoQuant (Crypto News, пересказ)\n- Bitcoin and Ethereum in January 2027: 4 Dates to Watch (Yahoo Finance, пересказ)\n- Whale opens $37.7m Ethereum long after nearly $9m profit on Bitcoin trade (Crypto News, пересказ)",
+   "allowed": [
+    31,
+    19,
+    1,
+    3.8,
+    4,
+    50000,
+    3.8,
+    4,
+    49066,
+    50000,
+    48243,
+    51365,
+    24,
+    0.9,
+    14,
+    48,
+    48198,
+    51388,
+    45000,
+    20,
+    2027,
+    99,
+    2027,
+    99,
+    2027,
+    2027,
+    4,
+    37.7,
+    9
+   ],
+   "mode": "strict",
+   "ending": "plain",
+   "exempt": [],
+   "qa": {
+    "critical": [],
+    "warnings": [],
+    "fixed": []
+   },
+   "ownerMessageId": 301
   }
  },
  "queue": [],
@@ -3859,18 +3841,9 @@
   "2026-12-27:move": 1,
   "2026-12-31:move": 2
  },
- "lastAlertCheck": "2027-01-01T08:16:43.973Z",
+ "lastAlertCheck": "2027-01-01T08:31:46.007Z",
  "lastPlanDate": "2027-01-01",
  "newsUsed": [
-  {
-   "key": "bitcoin+blackrock+dogecoin+etf+ethereum+fed+hack+liquidations+quant-network+ripple+solana+starknet+tether",
-   "tokens": [
-    "range",
-    "2026",
-    "prediction"
-   ],
-   "at": "2026-12-30T08:31:29.633Z"
-  },
   {
    "key": "bitcoin+dogecoin+etf+ethereum+fed+liquidations+ripple+solana",
    "tokens": [
@@ -3910,14 +3883,26 @@
     "bill"
    ],
    "at": "2026-12-31T13:31:29.151Z"
+  },
+  {
+   "key": "bitcoin+ethereum+fed+quant-network",
+   "tokens": [
+    "understanding",
+    "cryptocurrency",
+    "bitcoin",
+    "digital",
+    "assets",
+    "2027"
+   ],
+   "at": "2027-01-01T08:31:46.007Z"
   }
  ],
  "lastEndings": [
-  "vote",
   "punch",
   "vote",
   "plain",
-  "punch"
+  "punch",
+  "plain"
  ],
  "settings": {
   "paused": false,
@@ -3929,7 +3914,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 238,
+ "nextId": 239,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7088,7 +7073,9 @@
      "bitcoin"
     ]
    },
-   "gist": "Биткоин потерял 3,8% за 4 часа и торгуется по 49 066 $, пробив уровень 50 000 $. Суточный минимум составил 48 243 $, максимум — 51 365 $. За 24 часа монета прибавляет 0,9%. 📐 По графику: RSI(14) на дневном равен 48, это нейтральная зона индикатора перекупленности. Если поддержка 48 198 $ удержится — возможен отскок к 51 388 $, если будет пробита — к 45 000 "
+   "gist": "Биткоин потерял 3,8% за 4 часа и торгуется по 49 066 $, пробив уровень 50 000 $. Суточный минимум составил 48 243 $, максимум — 51 365 $. За 24 часа монета прибавляет 0,9%. 📐 По графику: RSI(14) на дневном равен 48, это нейтральная зона индикатора перекупленности. Если поддержка 48 198 $ удержится — возможен отскок к 51 388 $, если будет пробита — к 45 000 ",
+   "sequels": 1,
+   "lastSequelAt": "2027-01-01T08:31:46.007Z"
   }
  },
  "polls": {
@@ -8209,6 +8196,11 @@
    "rubric": "market",
    "at": "2027-01-01T06:01:37.603Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "sequel",
+   "at": "2027-01-01T08:31:46.007Z",
+   "title": "Продолжение: −3,8% за 4 часа: курс биткоина ушёл ниже 50 000 $"
   }
  ],
  "plan": {
