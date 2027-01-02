@@ -89,7 +89,8 @@
   "2027-01-01:news2": "done",
   "2027-01-01:flex2": "done",
   "2027-01-01:heatmap": "done",
-  "2027-01-02:market": "done"
+  "2027-01-02:market": "done",
+  "2027-01-02:news": "done"
  },
  "attempts": {
   "2026-12-19:news": 1,
@@ -4412,7 +4413,8 @@
    "a916f924-19e5-4f92-8bc1-fbfc2386e623",
    "688eb64f-1568-4e70-af12-79c7678fa21c",
    "cad11436-1dd8-4618-b0b2-502d44ffe12c",
-   "b96a530c-b44f-4ba7-9c60-cdc0a114973b"
+   "b96a530c-b44f-4ba7-9c60-cdc0a114973b",
+   "8e225a3c-27ad-40f5-8508-3932d89a6dcd"
   ],
   "asset": [
    {
@@ -4459,7 +4461,7 @@
   "2026-12-31:move": 2,
   "2027-01-02:move": 1
  },
- "lastAlertCheck": "2027-01-02T08:16:34.601Z",
+ "lastAlertCheck": "2027-01-02T08:31:20.031Z",
  "lastPlanDate": "2027-01-02",
  "newsUsed": [
   {
@@ -4512,14 +4514,28 @@
     "exploit"
    ],
    "at": "2027-01-01T13:31:44.854Z"
+  },
+  {
+   "key": "bitcoin+solana",
+   "tokens": [
+    "escalation",
+    "upended",
+    "outlook",
+    "surges",
+    "bitcoin",
+    "tumbles",
+    "strikes",
+    "iran"
+   ],
+   "at": "2027-01-02T08:31:20.031Z"
   }
  ],
  "lastEndings": [
-  "punch",
   "vote",
   "plain",
   "punch",
-  "vote"
+  "vote",
+  "more"
  ],
  "settings": {
   "paused": false,
@@ -4531,7 +4547,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 245,
+ "nextId": 246,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -7721,6 +7737,51 @@
     ]
    },
    "gist": "Протокол Relay приостановил предоставление услуг из-за подозрения на эксплойт. Об инциденте пока сообщает только Cointelegraph. Команда проекта заявила, что средства пользователей находятся в безопасности. Специалисты определили источник инцидента и работают над исправлением."
+  },
+  "104": {
+   "rubric": "news",
+   "kind": "post",
+   "title": "США и Израиль нанесли удары по Ирану: биткоин теряет позиции",
+   "hookType": "who",
+   "ending": "more",
+   "at": "2027-01-02T08:31:20.031Z",
+   "hour": 10,
+   "reactions": 0,
+   "votes": 0,
+   "coin": "bitcoin",
+   "coinSymbol": "BTC",
+   "price": 46883,
+   "memory": {
+    "kind": "news",
+    "key": "bitcoin+solana",
+    "tokens": [
+     "escalation",
+     "upended",
+     "outlook",
+     "surges",
+     "bitcoin",
+     "tumbles",
+     "strikes",
+     "iran",
+     "jumps",
+     "offshore",
+     "trading",
+     "slides",
+     "israel",
+     "launch",
+     "falls",
+     "strike",
+     "below",
+     "ether",
+     "solana",
+     "slide"
+    ],
+    "entities": [
+     "bitcoin",
+     "solana"
+    ]
+   },
+   "gist": "Биткоин перешел к снижению после ударов США и Израиля по Ирану, передают MarketWatch, South China Morning Post и Bitcoin Magazine. Эскалация изменила настроения инвесторов: за 24 часа актив подешевел на 5,0% до 46 883 $. Если тема интересна, поставьте 🔥 — разберем подробнее реакцию рынка на геополитику."
   }
  },
  "polls": {
@@ -8876,6 +8937,11 @@
    "rubric": "market",
    "at": "2027-01-02T06:01:30.878Z",
    "title": "Рынок за ночь"
+  },
+  {
+   "rubric": "news",
+   "at": "2027-01-02T08:31:20.031Z",
+   "title": "Escalation ‘upended outlook’: oil surges, bitcoin tumbles after strikes on Iran"
   }
  ],
  "plan": {
@@ -9151,7 +9217,7 @@
  "layouts": {
   "asset": 1,
   "onchain": 0,
-  "news": 0,
+  "news": 1,
   "heatmap": 1,
   "board": 0,
   "alert": 0,
