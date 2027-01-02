@@ -90,7 +90,8 @@
   "2027-01-01:flex2": "done",
   "2027-01-01:heatmap": "done",
   "2027-01-02:market": "done",
-  "2027-01-02:news": "done"
+  "2027-01-02:news": "done",
+  "2027-01-02:poll": "done"
  },
  "attempts": {
   "2026-12-19:news": 1,
@@ -4207,6 +4208,47 @@
     "fixed": []
    },
    "ownerMessageId": 309
+  },
+  "246": {
+   "id": "246",
+   "rubric": "poll",
+   "kind": "poll",
+   "job": {
+    "rubric": "poll"
+   },
+   "track": null,
+   "memory": null,
+   "sources": null,
+   "newsAt": null,
+   "pct": null,
+   "replyTo": null,
+   "title": "Опрос: где будет биткоин",
+   "status": "pending",
+   "createdAt": "2027-01-02T09:01:36.405Z",
+   "poll": {
+    "question": "Где будет биткоин в воскресенье, 10 января? Сейчас 46 898 $",
+    "options": [
+     "Ниже 45 000 $",
+     "От 45 000 до 49 000 $",
+     "Выше 49 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ]
+   },
+   "pollMeta": {
+    "kind": "predict",
+    "question": "Где будет биткоин в воскресенье, 10 января? Сейчас 46 898 $",
+    "options": [
+     "Ниже 45 000 $",
+     "От 45 000 до 49 000 $",
+     "Выше 49 000 $",
+     "Не угадываю, смотрю результаты 👀"
+    ],
+    "lo": 45000,
+    "hi": 49000,
+    "price": 46898,
+    "resolveDate": "2027-01-10"
+   },
+   "ownerMessageId": 311
   }
  },
  "queue": [],
@@ -4311,7 +4353,7 @@
   "2026-12-31:move": 2,
   "2027-01-02:move": 1
  },
- "lastAlertCheck": "2027-01-02T08:46:39.269Z",
+ "lastAlertCheck": "2027-01-02T09:01:36.405Z",
  "lastPlanDate": "2027-01-02",
  "newsUsed": [
   {
@@ -4385,7 +4427,7 @@
   "alerts": true,
   "replies": true
  },
- "nextId": 246,
+ "nextId": 247,
  "channelId": -1005952009708,
  "groupId": null,
  "posts": {
@@ -8780,6 +8822,11 @@
    "rubric": "news",
    "at": "2027-01-02T08:31:20.031Z",
    "title": "Escalation ‘upended outlook’: oil surges, bitcoin tumbles after strikes on Iran"
+  },
+  {
+   "rubric": "poll",
+   "at": "2027-01-02T09:01:36.405Z",
+   "title": "Опрос: где будет биткоин"
   }
  ],
  "plan": {
